@@ -2217,6 +2217,241 @@ Q("gr26","groups",1,"lec10","Which of the following indicates that an investor h
  "Признаки significant influence (IAS 28): **место в совете директоров**, участие в выработке политики, существенные сделки, обмен менеджерами, важная техническая информация.");
 
 </script>
+<script>/* Lesson translations: English and Uzbek */
+/* ===== intro ===== */
+LESSONS_I18N.en.intro = {
+lead:`What a business is and what accounting does, the three forms of business, who reads the accounts and why, financial vs management accounting, and the elements of the financial statements.`,
+sections:[
+{h:'Key points', html:`<ul>
+<li><b>Business</b>: an organisation that exchanges goods and services for money. The aim is <b>profit</b> = income − expenditure. If expenditure is higher than income, the result is a <b>loss</b>.</li>
+<li><b>Accounting</b>: the systematic recording, summarising and analysis of financial transactions.</li>
+<li><b>Transaction</b>: an event that can be measured in money and changes the financial position of the business, such as a sale, a purchase or a payment.</li>
+<li>The main statements: the <b>statement of financial position</b> (balance sheet) shows assets, liabilities and capital <i>at a date</i>; the <b>statement of profit or loss</b> (income statement) shows the result <i>for a period</i>; the <b>statement of cash flows</b> shows the movement of cash.</li>
+</ul>`},
+{h:'Three forms of business', html:`<div class="tw"><table class="tbl">
+<tr><th></th><th>Sole trader</th><th>Partnership</th><th>Limited company</th></tr>
+<tr><th>Owners</th><td>one person</td><td>2 or more, with a partnership agreement</td><td>shareholders (usually many)</td></tr>
+<tr><th>Liability</th><td><b>unlimited</b>: personal assets are at risk</td><td><b>unlimited</b>, including for the other partners’ debts (except an LLP)</td><td><b>limited</b>: shareholders lose only what they paid for their shares</td></tr>
+<tr><th>Profit</th><td>all to the owner</td><td>equally or as agreed</td><td>dividends to shareholders</td></tr>
+<tr><th>Decisions</th><td>the owner</td><td>the partners</td><td>board of directors and shareholders</td></tr>
+<tr><th>Separate legal entity?</th><td>no</td><td>no</td><td>yes</td></tr>
+<tr><th>Advantages</th><td>full control, privacy, cheap to set up and close</td><td>more capital, knowledge and skills</td><td>easier to raise money (by issuing shares), less risk for owners, the business can continue for a long time</td></tr>
+<tr><th>Disadvantages</th><td>personal risk, little money for growth, the business depends on one person</td><td>personal risk, ends when a partner dies</td><td>must <b>publish</b> its accounts (competitors can see them), more regulation and cost, double taxation</td></tr>
+</table></div>`},
+{h:'Who uses the accounts (users)', html:`<div class="tw"><table class="tbl">
+<tr><th>User</th><th>What they want to know</th></tr>
+<tr><td>Managers</td><td>how to plan, control and make decisions</td></tr>
+<tr><td>Shareholders / investors</td><td>return and risk: whether to buy, hold or sell</td></tr>
+<tr><td>Lenders (bank)</td><td>whether the loan and interest will be repaid</td></tr>
+<tr><td>Suppliers</td><td>whether they will be paid on time</td></tr>
+<tr><td>Customers</td><td>whether the business will keep supplying them</td></tr>
+<tr><td>Employees</td><td>job security and pay</td></tr>
+<tr><td>Government, tax authorities</td><td>tax, statistics, regulation</td></tr>
+<tr><td>Analysts, rating agencies</td><td>mainly listed companies</td></tr>
+</table></div>
+<p class="note">A sole trader has <b>no shareholders</b>. The main readers of a sole trader’s accounts are the <b>bank</b> and the <b>tax authorities</b>.</p>`},
+{h:'Financial vs management accounting', html:`<div class="tw"><table class="tbl">
+<tr><th></th><th>Financial accounting</th><th>Management accounting</th></tr>
+<tr><th>For whom</th><td>mainly external users</td><td>internal users (managers)</td></tr>
+<tr><th>Purpose</th><td>decisions by investors and lenders</td><td>planning and control</td></tr>
+<tr><th>Focus</th><td>reliability, objectivity, the <b>past</b></td><td>relevance, the <b>future</b></td></tr>
+<tr><th>Rules</th><td>governed by <b>IFRS</b></td><td>not governed by IFRS</td></tr>
+<tr><th>Checking</th><td>annual independent audit</td><td>no audit</td></tr>
+<tr><th>Detail</th><td>whole company, by year or quarter</td><td>detailed, by department</td></tr>
+</table></div>
+<p>Two more branches: <b>auditing</b>, which covers <i>external audit</i> (an independent examination of the financial statements and an opinion on them) and <i>internal audit</i> (a team inside the company that reviews the system of internal control); and <b>tax accounting</b>, which deals with tax returns.</p>`},
+{h:'Elements of the financial statements', html:`<ul>
+<li><b>Assets</b>: resources the business owns or controls, either non-current (buildings, vehicles, equipment) or current (inventory, trade receivables, cash).</li>
+<li><b>Liabilities</b>: amounts the business <i>owes</i> to others, such as trade payables, loans and tax payable.</li>
+<li><b>Capital (equity)</b>: the owner’s investment; it equals assets − liabilities.</li>
+<li><b>Income / revenue</b>: sales and other income. <b>Expenses</b>: the costs of earning that income.</li>
+</ul>
+<p>Quick check from Workshop 1: a cash register, land, inventory, an amount owed by a customer and petty cash are <b>assets</b>; an amount owed to a wholesaler, a bank loan and an amount owed to the tax authority are <b>liabilities</b>.</p>`},
+{h:'Traps', html:`<div class="trap"><ul>
+<li>A loan is a <b>liability</b>, not income. Repaying a loan is not an expense.</li>
+<li>Buying equipment creates an <b>asset</b>, not an expense. In the Zero seminar the café made a profit of $7,000, not a loss of $23,000.</li>
+<li>A partnership is not a separate legal entity and does not have to publish its accounts; partners have unlimited liability.</li>
+<li>“Shareholders of a limited company are liable for all the company’s debts” is <b>false</b>.</li>
+</ul></div>`},
+{h:'Glossary', html:gl([['sole trader','a business owned and run by one person'],['partnership','a business owned by two or more people'],['limited liability','owners can lose only what they invested'],['shareholder','an owner of shares in a company'],['trade receivables','amounts customers owe the business'],['trade payables','amounts the business owes suppliers'],['drawings','cash or goods the owner takes out for personal use'],['statement of financial position','balance sheet'],['statement of profit or loss','income statement']])}
+]};
+LESSONS_I18N.uz.intro = {
+lead:`Biznes va buxgalteriya hisobi nima, biznesning uch shakli, hisobotni kim va nima uchun o‘qiydi, financial va management accounting farqi, hisobot elementlari.`,
+sections:[
+{h:'Asosiysi', html:`<ul>
+<li><b>Business</b> — tovar va xizmatlar pulga almashtiriladigan tashkilot. Maqsad — <b>profit</b> (foyda) = income − expenditure. Xarajatlar daromaddan ko‘p bo‘lsa — <b>loss</b> (zarar).</li>
+<li><b>Accounting</b> — moliyaviy operatsiyalarni tizimli yozib borish (recording), umumlashtirish (summarising) va tahlil qilish.</li>
+<li><b>Transaction</b> — pulda o‘lchanadigan va biznesning moliyaviy holatini o‘zgartiradigan hodisa: sotish, sotib olish, to‘lov.</li>
+<li>Asosiy hisobotlar: <b>statement of financial position</b> (balance sheet) — <i>ma’lum sanadagi</i> aktivlar, majburiyatlar va kapital; <b>statement of profit or loss</b> (income statement) — <i>davr uchun</i> natija; <b>statement of cash flows</b> — pul harakati.</li>
+</ul>`},
+{h:'Biznesning uch shakli', html:`<div class="tw"><table class="tbl">
+<tr><th></th><th>Sole trader</th><th>Partnership</th><th>Limited company</th></tr>
+<tr><th>Egalari</th><td>bir kishi</td><td>2 va undan ko‘p, partnership agreement bor</td><td>shareholders (odatda ko‘p)</td></tr>
+<tr><th>Javobgarlik</th><td><b>unlimited</b>: shaxsiy mol-mulki bilan javob beradi</td><td><b>unlimited</b>, sheriklarning qarzlari uchun ham (LLP bundan mustasno)</td><td><b>limited</b>: faqat aksiyalarga qo‘ygan pulini yo‘qotadi</td></tr>
+<tr><th>Foyda</th><td>hammasi egasiga</td><td>teng yoki shartnoma bo‘yicha</td><td>aksiyadorlarga dividends</td></tr>
+<tr><th>Qarorlar</th><td>egasi</td><td>sheriklar</td><td>board of directors va aksiyadorlar</td></tr>
+<tr><th>Alohida yuridik shaxsmi?</th><td>yo‘q</td><td>yo‘q</td><td>ha (separate legal entity)</td></tr>
+<tr><th>Afzalliklari</th><td>to‘liq nazorat, maxfiylik, ochish va yopish arzon</td><td>ko‘proq kapital, bilim va ko‘nikma</td><td>pul jalb qilish osonroq (aksiya chiqarish), egalari uchun risk kamroq, firma uzoq yashaydi</td></tr>
+<tr><th>Kamchiliklari</th><td>shaxsiy risk, o‘sish uchun pul kam, biznes bir kishiga bog‘liq</td><td>shaxsiy risk, sherik vafot etsa tarqaladi</td><td>hisobotni <b>e’lon qilishi</b> shart (raqobatchilar ko‘radi), tartibga solish va xarajatlar ko‘proq, ikki marta soliq</td></tr>
+</table></div>`},
+{h:'Hisobotdan kimlar foydalanadi (users)', html:`<div class="tw"><table class="tbl">
+<tr><th>Foydalanuvchi</th><th>Nimani bilmoqchi</th></tr>
+<tr><td>Managers</td><td>qanday rejalashtirish, nazorat qilish, qaror qabul qilish</td></tr>
+<tr><td>Shareholders / investors</td><td>daromadlilik va risk: sotib olish, saqlash yoki sotish</td></tr>
+<tr><td>Lenders (bank)</td><td>kredit va foizlar qaytariladimi</td></tr>
+<tr><td>Suppliers</td><td>ularga o‘z vaqtida to‘lanadimi</td></tr>
+<tr><td>Customers</td><td>biznes yetkazib berishni davom ettiradimi</td></tr>
+<tr><td>Employees</td><td>ish va maosh barqarorligi</td></tr>
+<tr><td>Government, tax authorities</td><td>soliqlar, statistika, tartibga solish</td></tr>
+<tr><td>Analysts, rating agencies</td><td>asosan ommaviy kompaniyalar</td></tr>
+</table></div>
+<p class="note">Sole traderda <b>aksiyadorlar yo‘q</b>. Uning hisobotini birinchi navbatda <b>bank</b> va <b>soliq idorasi</b> o‘qiydi.</p>`},
+{h:'Financial va management accounting', html:`<div class="tw"><table class="tbl">
+<tr><th></th><th>Financial accounting</th><th>Management accounting</th></tr>
+<tr><th>Kim uchun</th><td>asosan tashqi foydalanuvchilar</td><td>ichki (menejerlar)</td></tr>
+<tr><th>Nima uchun</th><td>investorlar va kreditorlar qarorlari</td><td>rejalashtirish va nazorat</td></tr>
+<tr><th>Diqqat markazi</th><td>ishonchlilik, xolislik, <b>o‘tmish</b></td><td>tegishlilik, <b>kelajak</b></td></tr>
+<tr><th>Qoidalar</th><td><b>IFRS</b> bilan cheklangan</td><td>IFRS bilan cheklanmagan</td></tr>
+<tr><th>Tekshiruv</th><td>har yili mustaqil audit</td><td>auditsiz</td></tr>
+<tr><th>Batafsillik</th><td>kompaniya bo‘yicha umumlashgan, yil yoki chorak</td><td>bo‘linmalar bo‘yicha batafsil</td></tr>
+</table></div>
+<p>Yana ikki yo‘nalish: <b>auditing</b> — <i>external audit</i> (hisobotni mustaqil tekshirish va u haqda fikr bildirish) va <i>internal audit</i> (kompaniya ichidagi xizmat, ichki nazorat tizimini baholaydi); <b>tax accounting</b> — soliq deklaratsiyalari.</p>`},
+{h:'Hisobot elementlari', html:`<ul>
+<li><b>Assets</b> — biznesga tegishli yoki u nazorat qiladigan resurslar: non-current (binolar, mashinalar, uskunalar) va current (inventory, trade receivables, cash).</li>
+<li><b>Liabilities</b> — biznes boshqalarga <i>qarzdor</i> bo‘lgan summalar: trade payables, kreditlar, to‘lanadigan soliqlar.</li>
+<li><b>Capital (equity)</b> — egasining qo‘ygan mablag‘i; assets − liabilities ga teng.</li>
+<li><b>Income / revenue</b> — sales va boshqa daromadlar. <b>Expenses</b> — daromad olish uchun xarajatlar.</li>
+</ul>
+<p>Workshop 1 dan tezkor tekshiruv: kassa (cash register), yer, zaxiralar, xaridorning qarzi, petty cash — <b>assets</b>; ulgurji sotuvchiga qarz, bank krediti, soliq idorasiga qarz — <b>liabilities</b>.</p>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul>
+<li>Kredit (loan) — bu <b>liability</b>, daromad emas. Kreditni qaytarish — xarajat emas.</li>
+<li>Uskuna sotib olish — <b>aktiv</b>, xarajat emas. Zero seminarida kafe foydasi $7,000, $23,000 zarar emas.</li>
+<li>Partnership alohida yuridik shaxs emas va hisobotni e’lon qilishi shart emas; sheriklarda unlimited liability.</li>
+<li>«Limited company aksiyadorlari barcha qarzlar uchun javob beradi» degan gap — <b>yolg‘on</b>.</li>
+</ul></div>`},
+{h:'Lug‘at', html:gl([['sole trader','yakka tartibdagi tadbirkor'],['partnership','sheriklik'],['limited liability','cheklangan javobgarlik'],['shareholder','aksiyador'],['trade receivables','xaridorlarning bizga qarzi'],['trade payables','bizning yetkazib beruvchilarga qarzimiz'],['drawings','egasining biznesdan olgan mablag‘i'],['statement of financial position','balans (moliyaviy holat hisoboti)'],['statement of profit or loss','foyda va zararlar to‘g‘risidagi hisobot']])}
+]};
+
+/* ===== reg ===== */
+LESSONS_I18N.en.reg = {
+lead:`Who writes IFRS and who is responsible for what: the IFRS Foundation, the IASB, the Advisory Council and the Interpretations Committee; corporate governance and directors’ duties.`,
+sections:[
+{h:'The IFRS structure', html:`<div class="org">
+<div class="org-top"><b>IFRS Foundation</b><span>oversight, governance and funding; trustees and a monitoring board</span></div>
+<div class="org-row">
+<div><b>IASB</b><span>an independent body that <b>develops and issues IFRS</b></span></div>
+<div><b>IFRS Advisory Council</b><span>a forum for consultation with outside parties; advises the IASB on priorities and application</span></div>
+<div><b>IFRS Interpretations Committee</b><span>gives guidance on practical issues in applying IFRS (IFRIC Interpretations)</span></div>
+<div><b>ISSB</b> (2021)<span>sustainability disclosure standards</span></div>
+</div></div>`},
+{h:'How to spot the answer in a test', html:`<div class="tw"><table class="tbl">
+<tr><th>Key words in the question</th><th>Answer</th></tr>
+<tr><td>develops, issues, formulates, publishes IFRS</td><td><b>IASB</b></td></tr>
+<tr><td>oversees, governance, funding, appoints</td><td><b>IFRS Foundation</b></td></tr>
+<tr><td>forum, consults with outside parties, advises on work programme</td><td><b>IFRS Advisory Council</b></td></tr>
+<tr><td>guidance on practical issues, interpretation, newly identified or conflicting issues</td><td><b>IFRS Interpretations Committee</b></td></tr>
+</table></div>
+<p class="note">Memory aid: the <b>Foundation</b> oversees, the <b>Board</b> writes, the <b>Council</b> advises, the <b>Committee</b> interprets.</p>`},
+{h:'Why standards are needed', html:`<ul>
+<li>Many figures in the accounts need judgement, which makes them <b>subjective</b>. Standards reduce this and make accounts more comparable.</li>
+<li>The IASB’s aims: to improve the quality of financial reporting and achieve <b>global harmonisation</b> of standards, taking account of small companies and emerging economies.</li>
+<li>The process: <b>discussion paper</b> (ideas for debate) → <b>exposure draft</b> (a draft standard for public comment) → <b>IFRS</b>.</li>
+</ul>`},
+{h:'Corporate governance and directors', html:`<p><b>Corporate governance</b> is the system by which companies are <b>directed and controlled</b>. Those charged with governance are the <b>board of directors</b>.</p>
+<p>Directors are responsible for:</p>
+<ol><li>preparing the financial statements under the applicable rules (IFRS);</li><li>internal controls, so the statements are free from material misstatement caused by error or fraud;</li><li>preventing and detecting fraud;</li><li>complying with laws and regulations.</li></ol>
+<div class="trap"><ul><li>Responsibility stays with the directors even if the finance department prepared the accounts and even if they were <b>audited</b>. The auditor only gives an opinion.</li><li>Directors’ duties are <b>set by law</b>.</li><li>“IFRS Advisory <i>Committee</i>” is a trap name; standards are issued by the IASB.</li></ul></div>`},
+{h:'Glossary', html:gl([['standard-setter','a body that sets accounting standards'],['exposure draft','a draft standard published for comment'],['oversight','supervision'],['harmonisation','bringing standards closer together'],['material misstatement','an error big enough to affect decisions'],['fraud','deliberate deception'],['those charged with governance','the people who direct and control the company']])}
+]};
+LESSONS_I18N.uz.reg = {
+lead:`IFRS ni kim yozadi va kim nima uchun javob beradi: IFRS Foundation, IASB, Advisory Council, Interpretations Committee; corporate governance va direktorlar majburiyatlari.`,
+sections:[
+{h:'IFRS tuzilmasi', html:`<div class="org">
+<div class="org-top"><b>IFRS Foundation</b><span>nazorat (oversight), boshqaruv, moliyalashtirish; trustees va monitoring board</span></div>
+<div class="org-row">
+<div><b>IASB</b><span>mustaqil organ: <b>IFRS ni ishlab chiqadi va chiqaradi</b></span></div>
+<div><b>IFRS Advisory Council</b><span>tashqi tomonlar bilan maslahatlashish forumi; IASB ga ustuvorliklar va qo‘llash bo‘yicha maslahat beradi</span></div>
+<div><b>IFRS Interpretations Committee</b><span>IFRS ni qo‘llashdagi amaliy savollarni tushuntiradi (IFRIC Interpretations)</span></div>
+<div><b>ISSB</b> (2021)<span>barqaror rivojlanish bo‘yicha ma’lumot ochish standartlari</span></div>
+</div></div>`},
+{h:'Testda javobni qanday topish', html:`<div class="tw"><table class="tbl">
+<tr><th>Savoldagi kalit so‘zlar</th><th>Javob</th></tr>
+<tr><td>develops, issues, formulates, publishes IFRS</td><td><b>IASB</b></td></tr>
+<tr><td>oversees, governance, funding, appoints</td><td><b>IFRS Foundation</b></td></tr>
+<tr><td>forum, consults with outside parties, advises on work programme</td><td><b>IFRS Advisory Council</b></td></tr>
+<tr><td>guidance on practical issues, interpretation, newly identified or conflicting issues</td><td><b>IFRS Interpretations Committee</b></td></tr>
+</table></div>
+<p class="note">Eslab qolish uchun: <b>Foundation</b> kuzatadi, <b>Board</b> yozadi, <b>Council</b> maslahat beradi, <b>Committee</b> izohlaydi.</p>`},
+{h:'Standartlar nima uchun kerak', html:`<ul>
+<li>Hisobotdagi ko‘p raqamlar mulohaza (judgement) talab qiladi, shuning uchun <b>subyektivlik</b> paydo bo‘ladi. Standartlar uni kamaytiradi va solishtirishni osonlashtiradi.</li>
+<li>IASB maqsadlari: hisobot sifatini oshirish va standartlarning <b>global harmonisation</b>iga erishish; kichik kompaniyalar va rivojlanayotgan iqtisodiyotlar manfaatlarini hisobga olish.</li>
+<li>Jarayon: <b>discussion paper</b> (g‘oyalarni muhokama qilish) → <b>exposure draft</b> (jamoatchilik fikri uchun standart loyihasi) → <b>IFRS</b>.</li>
+</ul>`},
+{h:'Corporate governance va direktorlar', html:`<p><b>Corporate governance</b> — kompaniyalar <b>yo‘naltiriladigan va nazorat qilinadigan</b> (directed and controlled) tizim. Those charged with governance — <b>board of directors</b>.</p>
+<p>Direktorlar quyidagilar uchun javob beradi:</p>
+<ol><li>hisobotni amaldagi qoidalar (IFRS) bo‘yicha tayyorlash;</li><li>hisobotda xato yoki firibgarlik tufayli muhim buzilishlar (material misstatement) bo‘lmasligi uchun internal controls;</li><li>firibgarlikning (fraud) oldini olish va aniqlash;</li><li>qonun va qoidalarga rioya qilish.</li></ol>
+<div class="trap"><ul><li>Hisobotni finance department tayyorlagan bo‘lsa ham, <b>audit</b> o‘tkazilgan bo‘lsa ham, javobgarlik direktorlarda qoladi. Auditor faqat fikr bildiradi.</li><li>Direktorlar majburiyatlari <b>qonun bilan belgilanadi</b>.</li><li>«IFRS Advisory <i>Committee</i>» — tuzoq nom; standartlarni IASB chiqaradi.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['standard-setter','standartlarni belgilovchi organ'],['exposure draft','standart loyihasi'],['oversight','nazorat'],['harmonisation','yaqinlashtirish, unifikatsiya'],['material misstatement','muhim buzilish'],['fraud','firibgarlik'],['those charged with governance','boshqaruv uchun mas’ul shaxslar']])}
+]};
+
+/* ===== concepts ===== */
+LESSONS_I18N.en.concepts = {
+lead:`The 10 accounting concepts and the 6 qualitative characteristics (QCs). Tests usually describe a situation, and you identify the concept from the key words.`,
+sections:[
+{h:'Concepts: spot them from the situation', html:`<div class="tw"><table class="tbl">
+<tr><th>Concept</th><th>Meaning</th><th>Signal in the question</th></tr>
+<tr><td><b>Business entity</b></td><td>the business is separate from its owner</td><td>owner takes goods, private car, owner’s house</td></tr>
+<tr><td><b>Money measurement</b></td><td>only items that can be measured in money are recorded</td><td>skilled staff, hiring or retirement of employees</td></tr>
+<tr><td><b>Going concern</b></td><td>the business will continue trading for the foreseeable future (at least 12 months)</td><td>continue to trade in the foreseeable future; liquidation</td></tr>
+<tr><td><b>Time period</b></td><td>accounts are prepared for regular periods, usually 12 months</td><td>designated periods of time</td></tr>
+<tr><td><b>Objectivity</b></td><td>records are based on verifiable documents, not opinions</td><td>verifiable, unbiased evidence</td></tr>
+<tr><td><b>Duality</b></td><td>every transaction has two effects</td><td>two effects, double entry</td></tr>
+<tr><td><b>Historic cost</b></td><td>assets are recorded at their original cost</td><td>original cost, not market value</td></tr>
+<tr><td><b>Consistency</b></td><td>the same policies are used every year</td><td>FIFO every year</td></tr>
+<tr><td><b>Matching (accruals)</b></td><td>expenses are recognised in the same period as the income they helped to earn</td><td><b>depreciation</b>, accruals and prepayments</td></tr>
+<tr><td><b>Prudence</b></td><td>do not overstate profit and assets: recognise losses at once, profits only when earned</td><td><b>allowance for receivables</b>, inventory at lower of cost and NRV</td></tr>
+</table></div>`},
+{h:'Qualitative characteristics (QCs)', html:`<p><b>Fundamental</b>:</p><ul>
+<li><b>Relevance</b>: the information can affect users’ decisions; information that is useless for decisions is irrelevant.</li>
+<li><b>Faithful representation</b> = <b>complete</b> (everything needed is disclosed) + <b>neutral</b> (no bias towards any group) + <b>free from material error</b>.</li></ul>
+<p><b>Enhancing</b>: <b>comparability</b> (with other companies and earlier periods), <b>verifiability</b> (it can be checked), <b>timeliness</b> (the sooner, the more useful), <b>understandability</b> (clear and concise).</p>
+<p class="note">Memory aid: <b>R + F</b>, then <b>C · V · T · U</b>.</p>`},
+{h:'Traps', html:`<div class="trap"><ul>
+<li><b>Money measurement</b> and <b>going concern</b> are concepts, <b>not</b> QCs. “Which is NOT a qualitative characteristic?” → money measurement.</li>
+<li>Depreciation → <b>matching</b>, not prudence. An allowance for doubtful debts → <b>prudence</b>, not matching.</li>
+<li>The owner takes goods for personal use → <b>business entity</b> (these are drawings), not accruals.</li>
+</ul></div>`},
+{h:'Glossary', html:gl([['going concern','the business will keep operating'],['prudence','caution: do not overstate profit or assets'],['matching','expenses matched with the income they earn'],['consistency','using the same methods every year'],['historic cost','the original purchase cost'],['faithful representation','a true, complete and neutral picture'],['comparability','can be compared with others and over time'],['timeliness','available in time to affect decisions']])}
+]};
+LESSONS_I18N.uz.concepts = {
+lead:`Hisobning 10 ta konsepsiyasi va 6 ta sifat xususiyati (QCs). Testda odatda vaziyat beriladi va konsepsiyani kalit so‘zlar bo‘yicha aniqlash kerak.`,
+sections:[
+{h:'Konsepsiyalar: vaziyatdan tani', html:`<div class="tw"><table class="tbl">
+<tr><th>Concept</th><th>Mohiyati</th><th>Savoldagi belgi</th></tr>
+<tr><td><b>Business entity</b></td><td>biznes egasidan alohida</td><td>owner takes goods, private car, owner’s house</td></tr>
+<tr><td><b>Money measurement</b></td><td>faqat pulda o‘lchanadigan narsalar hisobga olinadi</td><td>skilled staff, hiring or retirement of employees</td></tr>
+<tr><td><b>Going concern</b></td><td>biznes yaqin kelajakda (≥ 12 oy) ishlashda davom etadi</td><td>continue to trade in the foreseeable future; liquidation</td></tr>
+<tr><td><b>Time period</b></td><td>hisobot muntazam davrlar uchun, odatda 12 oy</td><td>designated periods of time</td></tr>
+<tr><td><b>Objectivity</b></td><td>yozuvlar fikrlarga emas, tekshiriladigan hujjatlarga asoslanadi</td><td>verifiable, unbiased evidence</td></tr>
+<tr><td><b>Duality</b></td><td>har bir operatsiyaning ikki ta’siri bor</td><td>two effects, double entry</td></tr>
+<tr><td><b>Historic cost</b></td><td>aktivlar boshlang‘ich qiymatda</td><td>original cost, not market value</td></tr>
+<tr><td><b>Consistency</b></td><td>har yili bir xil siyosat</td><td>FIFO every year</td></tr>
+<tr><td><b>Matching (accruals)</b></td><td>xarajatlar ular yordamida olingan daromad bilan bir davrda tan olinadi</td><td><b>depreciation</b>, accruals and prepayments</td></tr>
+<tr><td><b>Prudence</b></td><td>foyda va aktivlarni oshirib ko‘rsatmaslik: zararlar darhol, foyda esa olinganda tan olinadi</td><td><b>allowance for receivables</b>, inventory at lower of cost and NRV</td></tr>
+</table></div>`},
+{h:'Sifat xususiyatlari (QCs)', html:`<p><b>Fundamental</b>:</p><ul>
+<li><b>Relevance</b> — ma’lumot foydalanuvchilar qarorlariga ta’sir qiladi; qaror uchun foydasiz ma’lumot — irrelevant.</li>
+<li><b>Faithful representation</b> = <b>complete</b> (keraklisi to‘liq ochilgan) + <b>neutral</b> (biror guruhga xayrixohliksiz) + <b>free from material error</b>.</li></ul>
+<p><b>Enhancing</b>: <b>comparability</b> (boshqa kompaniyalar va o‘tgan davrlar bilan solishtirish), <b>verifiability</b> (tekshirish mumkin), <b>timeliness</b> (qancha erta bo‘lsa, shuncha foydali), <b>understandability</b> (aniq va qisqa).</p>
+<p class="note">Eslab qolish uchun: <b>R + F</b>, keyin <b>C · V · T · U</b>.</p>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul>
+<li><b>Money measurement</b> va <b>going concern</b> — konsepsiyalar, QCs <b>emas</b>. «Which is NOT a qualitative characteristic?» → money measurement.</li>
+<li>Amortizatsiya → <b>matching</b>, prudence emas. Shubhali qarzlar zaxirasi → <b>prudence</b>, matching emas.</li>
+<li>Egasi tovarni o‘ziga oldi → <b>business entity</b> (bu drawings), accruals emas.</li>
+</ul></div>`},
+{h:'Lug‘at', html:gl([['going concern','faoliyatning uzluksizligi'],['prudence','ehtiyotkorlik (konservatizm)'],['matching','daromad va xarajatlar mosligi'],['consistency','izchillik'],['historic cost','boshlang‘ich qiymat'],['faithful representation','haqqoniy aks ettirish'],['comparability','solishtiriluvchanlik'],['timeliness','o‘z vaqtidalik']])}
+]};
+</script>
 <script>/* Seeded question generators: the same seed always rebuilds the same question,
    so a generated question can be stored as "g:<generator>:<seed>" and shown again later. */
 
