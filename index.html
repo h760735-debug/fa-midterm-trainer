@@ -2315,13 +2315,13 @@ GENS.cogs = { t:'inventory', f:function(R){
   if (R.int(0,1) === 0){
     return withOpts({
       s: 'The figures below relate to ' + nm + "'s trading business for the year. What is the cost of goods sold?", x:{tbl:tbl},
-      e: 'COGS = opening inventory + purchases − returns outwards + carriage inwards − closing inventory = ' + work + ' = **' + usd(C) + '**. Carriage outwards — коммерческий расход, в COGS не входит.'
+      e: 'COGS = opening inventory + purchases − returns outwards + carriage inwards − closing inventory = ' + work + ' = **' + usd(C) + '**. ' + tr('Carriage outwards — коммерческий расход, в COGS не входит.', 'Carriage outwards — sotish xarajati, COGS ga kirmaydi.', 'Carriage outwards is a selling (distribution) expense and is not part of COGS.')
     }, opts(R, C, [C + CO, C + 2*RO, C - CI, PU - RO + CI + CL - OI], usd));
   }
   var G = S - C;
   return withOpts({
     s: 'The figures below relate to ' + nm + "'s trading business for the year. What is the gross profit?", x:{tbl:tbl},
-    e: 'COGS = ' + work + ' = ' + usd(C) + '. Gross profit = sales − COGS = ' + num(S) + ' − ' + num(C) + ' = **' + usd(G) + '**. Carriage outwards вычитают позже, при расчёте net profit.'
+    e: 'COGS = ' + work + ' = ' + usd(C) + '. Gross profit = sales − COGS = ' + num(S) + ' − ' + num(C) + ' = **' + usd(G) + '**. ' + tr('Carriage outwards вычитают позже, при расчёте net profit.', 'Carriage outwards keyinroq, net profit hisoblanayotganda ayiriladi.', 'Carriage outwards is deducted later, when you work out net profit.')
   }, opts(R, G, [G - CO, G - 2*RO, G + CI, S - PU], usd));
 }};
 
@@ -2353,7 +2353,7 @@ function invData(R){
     ['1 Sep','Purchased',num(u2),String(c2)],
     ['15 Dec','Sold for ' + usd(s2*p2),num(s2),'']
   ]};
-  d.unitsLine = 'Остаток: ' + u0 + ' + ' + u1 + ' − ' + s1 + ' + ' + u2 + ' − ' + s2 + ' = ' + Q + ' ед. ';
+  d.unitsLine = tr('Остаток: ', 'Qoldiq: ', 'Units left: ') + u0 + ' + ' + u1 + ' − ' + s1 + ' + ' + u2 + ' − ' + s2 + ' = ' + Q + tr(' ед. ', ' dona. ', ' units. ');
   return d;
 }
 
@@ -2364,13 +2364,13 @@ GENS.fifo = { t:'inventory', f:function(R){
   if (R.int(0,1) === 0){
     return withOpts({
       s: head + ' What is the value of closing inventory at 31 December?', x:{tbl:d.tbl},
-      e: d.unitsLine + 'По FIFO в остатке самые новые единицы: ' + d.newQ.parts.join(' + ') + ' = **' + usd(fifoCl) + '**.'
+      e: d.unitsLine + tr('По FIFO в остатке самые новые единицы: ', 'FIFO bo‘yicha qoldiqda eng yangi birliklar qoladi: ', 'Under FIFO the units left are the newest ones: ') + d.newQ.parts.join(' + ') + ' = **' + usd(fifoCl) + '**.'
     }, opts(R, fifoCl, [lifoCl, avcoCl, d.TC - fifoCl, d.Q * d.c0, d.Q * d.c1], usd));
   }
   var cogs = d.TC - fifoCl;
   return withOpts({
     s: head + ' What is the cost of goods sold for the year?', x:{tbl:d.tbl},
-    e: d.unitsLine + 'Closing по FIFO (самые новые): ' + d.newQ.parts.join(' + ') + ' = ' + usd(fifoCl) + '. Все товары стоили ' + usd(d.TC) + '. COGS = ' + num(d.TC) + ' − ' + num(fifoCl) + ' = **' + usd(cogs) + '**.'
+    e: d.unitsLine + tr('Closing по FIFO (самые новые): ', 'FIFO bo‘yicha closing (eng yangilari): ', 'Closing inventory under FIFO (newest units): ') + d.newQ.parts.join(' + ') + ' = ' + usd(fifoCl) + '. ' + tr('Все товары стоили ', 'Barcha tovarlar narxi: ', 'All the goods cost ') + usd(d.TC) + '. COGS = ' + num(d.TC) + ' − ' + num(fifoCl) + ' = **' + usd(cogs) + '**.'
   }, opts(R, cogs, [d.TC - lifoCl, d.TC - avcoCl, fifoCl, d.TC], usd));
 }};
 
@@ -2380,16 +2380,16 @@ GENS.avco = { t:'inventory', f:function(R){
   var cogs = Math.round(sold * avg), cl = Math.round(d.Q * avg);
   var simple = (d.c0 + d.c1 + d.c2) / 3;
   var head = 'A company uses the weighted average cost method (AVCO) with a periodic system, so one average cost is used for the whole year. Its transactions are shown below.';
-  var w = 'Всего ' + num(d.tot) + ' ед. за ' + usd(d.TC) + ', средняя = ' + num(d.TC) + ' ÷ ' + num(d.tot) + ' ≈ $' + avg.toFixed(2) + '. ';
+  var w = tr('Всего ' + num(d.tot) + ' ед. за ' + usd(d.TC) + ', средняя = ', 'Jami ' + num(d.tot) + ' dona, ' + usd(d.TC) + '; o‘rtacha = ', 'In total ' + num(d.tot) + ' units cost ' + usd(d.TC) + '; average = ') + num(d.TC) + ' ÷ ' + num(d.tot) + ' ≈ $' + avg.toFixed(2) + '. ';
   if (R.int(0,1) === 0){
     return withOpts({
       s: head + ' What is the cost of goods sold for the year (nearest $)?', x:{tbl:d.tbl},
-      e: w + 'Продано ' + num(sold) + ' ед.: COGS = ' + num(sold) + ' × ' + avg.toFixed(2) + ' ≈ **' + usd(cogs) + '**. Средняя взвешивается по количеству, а не (' + d.c0 + ' + ' + d.c1 + ' + ' + d.c2 + ') ÷ 3.'
+      e: w + tr('Продано ' + num(sold) + ' ед.: ', num(sold) + ' dona sotilgan: ', num(sold) + ' units sold: ') + 'COGS = ' + num(sold) + ' × ' + avg.toFixed(2) + ' ≈ **' + usd(cogs) + '**. ' + tr('Средняя взвешивается по количеству, а не ', 'O‘rtacha miqdor bo‘yicha tortiladi, ', 'The average is weighted by quantity, not ') + '(' + d.c0 + ' + ' + d.c1 + ' + ' + d.c2 + ') ÷ 3' + tr('.', ' emas.', '.')
     }, opts(R, cogs, [d.TC - d.newQ.val, d.TC - d.oldQ.val, Math.round(sold * simple), cl], usd));
   }
   return withOpts({
     s: head + ' What is the value of closing inventory (nearest $)?', x:{tbl:d.tbl},
-    e: w + 'Остаток ' + num(d.Q) + ' ед. × ' + avg.toFixed(2) + ' ≈ **' + usd(cl) + '**.'
+    e: w + tr('Остаток ' + num(d.Q) + ' ед. × ', 'Qoldiq ' + num(d.Q) + ' dona × ', 'Closing ' + num(d.Q) + ' units × ') + avg.toFixed(2) + ' ≈ **' + usd(cl) + '**.'
   }, opts(R, cl, [d.newQ.val, d.oldQ.val, Math.round(d.Q * simple), cogs], usd));
 }};
 
@@ -2407,19 +2407,19 @@ GENS.sl = { t:'depr', f:function(R){
   if (v === 0){
     return withOpts({
       s: base + ' What is the depreciation charge for 2024?',
-      e: annual + 'В 2024 актив использовался ' + mo + ' мес. (с 1 ' + G_MONTHS[m-1] + ' по 31 December): ' + num(A) + ' × ' + mo + '/12 = **' + usd(y1) + '**.'
+      e: annual + tr('В 2024 актив использовался ' + mo + ' мес. (с 1 ' + G_MONTHS[m-1] + ' по 31 December): ', '2024-yilda aktiv ' + mo + ' oy ishlatilgan (1 ' + G_MONTHS[m-1] + ' dan 31 December gacha): ', 'In 2024 the asset was owned for ' + mo + ' months (1 ' + G_MONTHS[m-1] + ' to 31 December): ') + num(A) + ' × ' + mo + '/12 = **' + usd(y1) + '**.'
     }, opts(R, y1, [A, C/L*mo/12, A*(mo-1)/12, A*(mo+1)/12], usd));
   }
   if (v === 1){
     return withOpts({
       s: base + ' What is the accumulated depreciation at 31 December 2025?',
-      e: annual + '2024: ' + mo + ' мес. = ' + usd(y1) + '; 2025: полный год ' + usd(A) + '. Accumulated = **' + usd(acc) + '**.'
+      e: annual + '2024: ' + mo + tr(' мес. = ', ' oy = ', ' months = ') + usd(y1) + '; 2025: ' + tr('полный год ', 'to‘liq yil ', 'full year ') + usd(A) + '. Accumulated = **' + usd(acc) + '**.'
     }, opts(R, acc, [2*A, y1, C/L*mo/12 + C/L, acc - A/12], usd));
   }
   var ca = C - acc;
   return withOpts({
     s: base + ' What is the carrying amount (net book value) at 31 December 2025?',
-    e: annual + 'Accumulated = ' + usd(y1) + ' (' + mo + ' мес. в 2024) + ' + usd(A) + ' (2025) = ' + usd(acc) + '. Carrying amount = ' + num(C) + ' − ' + num(acc) + ' = **' + usd(ca) + '**.'
+    e: annual + 'Accumulated = ' + usd(y1) + ' (' + mo + tr(' мес. в 2024) + ', ' oy, 2024) + ', ' months in 2024) + ') + usd(A) + ' (2025) = ' + usd(acc) + '. Carrying amount = ' + num(C) + ' − ' + num(acc) + ' = **' + usd(ca) + '**.'
   }, opts(R, ca, [C - 2*A, C - RV - acc, acc, C - y1], usd));
 }};
 
@@ -2432,16 +2432,16 @@ GENS.rb = { t:'depr', f:function(R){
   var asset = R.pick(['A delivery van','A lorry','A computer system','A machine']);
   var base = asset + ' costing ' + usd(C) + ' is depreciated using the reducing balance method at ' + r + '% per year, with a full year\'s charge in the year of purchase.';
   var chain = [];
-  for (var k = 1; k <= n; k++) chain.push('Год ' + k + ': ' + num(nbv(k-1)) + ' × ' + r + '% = ' + num(ch(k)) + ', NBV ' + num(nbv(k)));
+  for (var k = 1; k <= n; k++) chain.push(tr('Год ' + k, k + '-yil', 'Year ' + k) + ': ' + num(nbv(k-1)) + ' × ' + r + '% = ' + num(ch(k)) + ', NBV ' + num(nbv(k)));
   if (R.int(0,1) === 0){
     return withOpts({
       s: base + ' What is the depreciation charge for year ' + n + ' (nearest $)?',
-      e: chain.join('\n') + '\nCharge за год ' + n + ' = **' + usd(ch(n)) + '**. Процент применяют к NBV на начало года, а не к cost.'
+      e: chain.join('\n') + '\n' + tr('Charge за год ' + n, n + '-yil uchun charge', 'Charge for year ' + n) + ' = **' + usd(ch(n)) + '**. ' + tr('Процент применяют к NBV на начало года, а не к cost.', 'Foiz cost ga emas, yil boshidagi NBV ga qo‘llaniladi.', 'The rate is applied to the NBV at the start of the year, not to cost.')
     }, opts(R, Math.round(ch(n)), [C*r/100, ch(n-1), ch(n+1), nbv(n)].map(Math.round), usd));
   }
   return withOpts({
     s: base + ' What is the carrying amount (net book value) at the end of year ' + n + ' (nearest $)?',
-    e: chain.join('\n') + '\nCarrying amount на конец года ' + n + ' = **' + usd(nbv(n)) + '**.'
+    e: chain.join('\n') + '\n' + tr('Carrying amount на конец года ' + n, n + '-yil oxiridagi carrying amount', 'Carrying amount at the end of year ' + n) + ' = **' + usd(nbv(n)) + '**.'
   }, opts(R, Math.round(nbv(n)), [C - C*r/100*n, nbv(n-1), C - nbv(n), nbv(n+1)].map(Math.round), usd));
 }};
 
@@ -2455,7 +2455,7 @@ GENS.disp = { t:'depr', f:function(R){
   var asset = R.pick(['A machine','A vehicle','A printing press','A forklift truck']);
   return withOpts({
     s: asset + ' was bought on 1 January 20X1 for ' + usd(C) + '. It was depreciated on the straight-line basis over ' + L + ' years with no residual value. It was sold on 31 December 20X' + k + ' for ' + usd(P) + ', after ' + k + ' full years of depreciation. What is the profit or loss on disposal?',
-    e: 'Depreciation = ' + num(C) + ' ÷ ' + L + ' = ' + usd(A) + ' в год. Accumulated = ' + num(A) + ' × ' + k + ' = ' + usd(A*k) + '. Carrying amount = ' + num(C) + ' − ' + num(A*k) + ' = ' + usd(ca) + '. Proceeds − carrying amount = ' + num(P) + ' − ' + num(ca) + ' = **' + pl(res) + '**.'
+    e: 'Depreciation = ' + num(C) + ' ÷ ' + L + ' = ' + usd(A) + tr(' в год. ', ' yiliga. ', ' a year. ') + 'Accumulated = ' + num(A) + ' × ' + k + ' = ' + usd(A*k) + '. Carrying amount = ' + num(C) + ' − ' + num(A*k) + ' = ' + usd(ca) + '. Proceeds − carrying amount = ' + num(P) + ' − ' + num(ca) + ' = **' + pl(res) + '**.'
   }, opts(R, res, [P - C, -res, P - (C - A*(k-1)), P - (C - A*(k+1))], pl, true));
 }};
 
@@ -2469,19 +2469,19 @@ GENS.allow = { t:'debts', f:function(R){
   if (W + A1 - A0 <= 0) A0 = A1 - 100;
   var mv = A1 - A0;
   var base = 'At the year end ' + nm + "'s trade receivables are " + usd(RB) + ' before any adjustments. A debt of ' + usd(W) + ' is to be written off as irrecoverable. An allowance for receivables of ' + p + '% of the remaining receivables is required. The allowance brought forward from last year is ' + usd(A0) + '.';
-  var step = 'Receivables после списания: ' + num(RB) + ' − ' + num(W) + ' = ' + num(RB - W) + '. Новый резерв: ' + p + '% × ' + num(RB - W) + ' = ' + usd(A1) + '. Изменение: ' + num(A1) + ' − ' + num(A0) + ' = ' + (mv >= 0 ? '+' : '−') + num(Math.abs(mv)) + '. ';
+  var step = tr('Receivables после списания: ', 'Hisobdan chiqarilgandan keyingi receivables: ', 'Receivables after the write-off: ') + num(RB) + ' − ' + num(W) + ' = ' + num(RB - W) + '. ' + tr('Новый резерв: ', 'Yangi zaxira: ', 'New allowance: ') + p + '% × ' + num(RB - W) + ' = ' + usd(A1) + '. ' + tr('Изменение: ', 'O‘zgarish: ', 'Change: ') + num(A1) + ' − ' + num(A0) + ' = ' + (mv >= 0 ? '+' : '−') + num(Math.abs(mv)) + '. ';
   var v = R.int(0,2);
   if (v === 0){
     return withOpts({
       s: base + ' What is the total charge to profit or loss for irrecoverable debts and the allowance?',
-      e: step + 'Charge = списание ' + num(W) + (mv >= 0 ? ' + рост резерва ' : ' − уменьшение резерва ') + num(Math.abs(mv)) + ' = **' + usd(W + mv) + '**.'
+      e: step + 'Charge = ' + tr('списание ', 'hisobdan chiqarish ', 'write-off ') + num(W) + (mv >= 0 ? tr(' + рост резерва ', ' + zaxiraning oshishi ', ' + increase in allowance ') : tr(' − уменьшение резерва ', ' − zaxiraning kamayishi ', ' − decrease in allowance ')) + num(Math.abs(mv)) + ' = **' + usd(W + mv) + '**.'
     }, opts(R, W + mv, [W + Math.round(RB*p/100) - A0, W + A1, mv, W], usd));
   }
   if (v === 1){
     var mvShow = function(x){ return x >= 0 ? 'Increase of ' + usd(x) + '; profit decreases' : 'Decrease of ' + usd(-x) + '; profit increases'; };
     return withOpts({
       s: base + ' What is the change in the allowance, and its effect on profit?',
-      e: step + (mv >= 0 ? 'Резерв растёт, это расход: прибыль **уменьшается на ' + usd(mv) + '**.' : 'Резерв уменьшается (Dr Allowance / Cr Irrecoverable debts expense): прибыль **увеличивается на ' + usd(-mv) + '**.')
+      e: step + (mv >= 0 ? tr('Резерв растёт, это расход: прибыль **уменьшается на ' + usd(mv) + '**.', 'Zaxira oshadi, bu xarajat: foyda **' + usd(mv) + ' ga kamayadi**.', 'The allowance goes up, which is an expense: profit **falls by ' + usd(mv) + '**.') : tr('Резерв уменьшается (Dr Allowance / Cr Irrecoverable debts expense): прибыль **увеличивается на ' + usd(-mv) + '**.', 'Zaxira kamayadi (Dr Allowance / Cr Irrecoverable debts expense): foyda **' + usd(-mv) + ' ga oshadi**.', 'The allowance goes down (Dr Allowance / Cr Irrecoverable debts expense): profit **rises by ' + usd(-mv) + '**.'))
     }, opts(R, mv, [-mv, A1, Math.round(RB*p/100) - A0, -A1], mvShow, true));
   }
   var net = RB - W - A1;
@@ -2499,9 +2499,9 @@ GENS.bal = { t:'ledger', f:function(R){
     if (B0 + r1 + r2 === p1 + p2 + p3) p3 += 500;
     var dr = B0 + r1 + r2, cr = p1 + p2 + p3, bal = dr - cr;
     var tbl = {h:['Dr','$','Cr','$'], r:[['1 May Balance b/d',num(B0),'8 May Purchases',num(p1)],['12 May Sales',num(r1),'15 May Rent',num(p2)],['20 May Trade receivables',num(r2),'28 May Wages',num(p3)]], t:1, open:1};
-    var e = 'Дебет: ' + [B0, r1, r2].map(num).join(' + ') + ' = ' + num(dr) + '. Кредит: ' + [p1, p2, p3].map(num).join(' + ') + ' = ' + num(cr) + '. ' +
-      (bal > 0 ? 'Дебет больше на ' + num(bal) + ': balance c/d пишем на кредите, а b/d на 1 June — на дебете: **' + drcr(bal) + '**.'
-               : 'Кредит больше на ' + num(-bal) + ': balance c/d пишем на дебете, а b/d — на кредите: **' + drcr(bal) + '**. Кредитовое сальдо банка — это овердрафт (liability).');
+    var e = tr('Дебет: ', 'Debet: ', 'Debit side: ') + [B0, r1, r2].map(num).join(' + ') + ' = ' + num(dr) + '. ' + tr('Кредит: ', 'Kredit: ', 'Credit side: ') + [p1, p2, p3].map(num).join(' + ') + ' = ' + num(cr) + '. ' +
+      (bal > 0 ? tr('Дебет больше на ' + num(bal) + ': balance c/d пишем на кредите, а b/d на 1 June — на дебете: **', 'Debet ' + num(bal) + ' ga ko‘p: balance c/d kreditga yoziladi, 1 June dagi b/d esa debetga: **', 'Debits exceed credits by ' + num(bal) + ': balance c/d goes on the credit side and b/d on 1 June on the debit side: **') + drcr(bal) + '**.'
+               : tr('Кредит больше на ' + num(-bal) + ': balance c/d пишем на дебете, а b/d — на кредите: **', 'Kredit ' + num(-bal) + ' ga ko‘p: balance c/d debetga, b/d esa kreditga yoziladi: **', 'Credits exceed debits by ' + num(-bal) + ': balance c/d goes on the debit side and b/d on the credit side: **') + drcr(bal) + '**. ' + tr('Кредитовое сальдо банка — это овердрафт (liability).', 'Bankning kredit qoldig‘i — bu overdraft (liability).', 'A credit balance on the bank account is an overdraft (a liability).'));
     return withOpts({ s: 'The bank account of ' + nm + "'s business for May is shown below (before balancing). What is the balance brought down on 1 June?", x:{tbl:tbl}, e:e },
       opts(R, bal, [-bal, dr, bal - B0, -cr], drcr, true));
   }
@@ -2510,7 +2510,7 @@ GENS.bal = { t:'ledger', f:function(R){
   var pay = Math.min(R.int(4,30)*500, crT - ret - disc - 500);
   var drT = pay + ret + disc, b = -(crT - drT);
   var tbl2 = {h:['Dr','$','Cr','$'], r:[['10 May Bank',num(pay),'1 May Balance b/d',num(O)],['14 May Purchase returns',num(ret),'6 May Purchases',num(u1)],['10 May Discounts received',num(disc),'22 May Purchases',num(u2)]], t:1, open:1};
-  var e2 = 'Кредит: ' + [O, u1, u2].map(num).join(' + ') + ' = ' + num(crT) + '. Дебет: ' + [pay, ret, disc].map(num).join(' + ') + ' = ' + num(drT) + '. Кредит больше на ' + num(crT - drT) + ': balance c/d пишем на дебете, а b/d на 1 June — на кредите: **' + drcr(b) + '**. Обязательство — кредитовое сальдо.';
+  var e2 = tr('Кредит: ', 'Kredit: ', 'Credit side: ') + [O, u1, u2].map(num).join(' + ') + ' = ' + num(crT) + '. ' + tr('Дебет: ', 'Debet: ', 'Debit side: ') + [pay, ret, disc].map(num).join(' + ') + ' = ' + num(drT) + '. ' + tr('Кредит больше на ' + num(crT - drT) + ': balance c/d пишем на дебете, а b/d на 1 June — на кредите: **', 'Kredit ' + num(crT - drT) + ' ga ko‘p: balance c/d debetga, 1 June dagi b/d esa kreditga yoziladi: **', 'Credits exceed debits by ' + num(crT - drT) + ': balance c/d goes on the debit side and b/d on 1 June on the credit side: **') + drcr(b) + '**. ' + tr('Обязательство — кредитовое сальдо.', 'Majburiyat — kredit qoldiq.', 'A liability has a credit balance.');
   return withOpts({ s: 'The trade payables account of ' + nm + "'s business for May is shown below (before balancing). What is the balance brought down on 1 June?", x:{tbl:tbl2}, e:e2 },
     opts(R, b, [-b, -crT, -(u1 + u2 - drT), -(crT - pay)], drcr, true));
 }};
@@ -2557,7 +2557,7 @@ GENS.sgp = { t:'sopl', f:function(R){
   var RO = rnd(R, 500, 6000, 50), CI = rnd(R, 500, 5000, 10), CO = rnd(R, 500, 5000, 10), C = rnd(R, 10000, 65000, 10);
   var cos = O + P - RO + CI - C, gp = S - RI - cos;
   var stem = 'A trader has the following figures for the year: sales ' + usd(S) + ', returns inwards ' + usd(RI) + ', opening inventory ' + usd(O) + ', purchases ' + usd(P) + ', returns outwards ' + usd(RO) + ', carriage inwards ' + usd(CI) + ', carriage outwards ' + usd(CO) + ' and closing inventory ' + usd(C) + '.';
-  var work = 'Cost of sales = ' + num(O) + ' + ' + num(P) + ' − ' + num(RO) + ' + ' + num(CI) + ' − ' + num(C) + ' = ' + usd(cos) + '. Carriage outwards — distribution expense, в cost of sales не входит.';
+  var work = 'Cost of sales = ' + num(O) + ' + ' + num(P) + ' − ' + num(RO) + ' + ' + num(CI) + ' − ' + num(C) + ' = ' + usd(cos) + '. ' + tr('Carriage outwards — distribution expense, в cost of sales не входит.', 'Carriage outwards — distribution expense, cost of sales ga kirmaydi.', 'Carriage outwards is a distribution expense, not part of cost of sales.');
   if (R.int(0, 1) === 0){
     return withOpts({ s: stem + ' What is the cost of sales?', e: work.replace(usd(cos), '**' + usd(cos) + '**') },
       opts(R, cos, [O + P + RO + CI - C, cos + CO, C + P - RO + CI - O, O + P - RO - C], usd));
@@ -2571,8 +2571,8 @@ GENS.sret = { t:'sopl', f:function(R){
   var nm = R.pick(CO_NAMES) + ' Ltd';
   var prefCap = rnd(R, 50000, 300000, 25000), prefPct = R.pick([5, 6, 7, 8]), prefDiv = prefCap * prefPct / 100;
   var ordCap = rnd(R, 100000, 500000, 25000), nom = R.pick([0.5, 0.25, 1]), ordPct = R.pick([5, 8, 10, 12]), ordDiv = ordCap * ordPct / 100;
-  var div = prefDiv + ordDiv, tr = R.pick([20, 25]);
-  var pat0 = div * (1.4 + R.r() * 1.6), pbt = Math.round(pat0 / (1 - tr / 100) / 100) * 100, tax = Math.round(pbt * tr / 100), pat = pbt - tax;
+  var div = prefDiv + ordDiv, taxR = R.pick([20, 25]);
+  var pat0 = div * (1.4 + R.r() * 1.6), pbt = Math.round(pat0 / (1 - taxR / 100) / 100) * 100, tax = Math.round(pbt * taxR / 100), pat = pbt - tax;
   var deb = rnd(R, 50000, 200000, 10000), dr = R.pick([5, 8, 10]), intr = deb * dr / 100, op = pbt + intr;
   var bf = rnd(R, 10000, 150000, 100), ret = pat - div, cf = bf + ret;
   var sh = nom === 1 ? '$1' : '$' + nom.toFixed(2);
@@ -2580,7 +2580,7 @@ GENS.sret = { t:'sopl', f:function(R){
   if (R.int(0, 1) === 0){
     return withOpts({
       s: stem + 'The preference dividend for the year is to be paid and an ordinary dividend of ' + ordPct + '% is proposed. What are the total dividends for the year?',
-      e: 'Preference: ' + prefPct + '% × ' + num(prefCap) + ' = ' + usd(prefDiv) + '. Ordinary: ' + ordPct + '% × ' + num(ordCap) + ' (номинал share capital) = ' + usd(ordDiv) + '. Всего **' + usd(div) + '**.'
+      e: 'Preference: ' + prefPct + '% × ' + num(prefCap) + ' = ' + usd(prefDiv) + '. Ordinary: ' + ordPct + '% × ' + num(ordCap) + tr(' (номинал share capital) = ', ' (share capital nominali) = ', ' (nominal value of share capital) = ') + usd(ordDiv) + '. ' + tr('Всего **', 'Jami **', 'Total **') + usd(div) + '**.'
     }, opts(R, div, [prefDiv + ordCap / nom * ordPct / 100, ordDiv, prefDiv + ordCap * prefPct / 100, prefCap * ordPct / 100 + ordDiv], usd));
   }
   return withOpts({
@@ -2621,7 +2621,7 @@ GENS.ratio = { t:'ratios', f:function(R){
   var tbl = {h:['Item', '$'], r:[['Sales (all on credit)', num(S)], ['Cost of sales', num(C)], ['Operating profit', num(OP)], ['Interest expense', num(intr)], ['Inventory at start of year', num(I0)], ['Inventory at end of year', num(I1)], ['Trade receivables', num(Rv)], ['Cash', num(cash)], ['Trade payables', num(Pv)], ['Other current liabilities', num(oth)], [rate + '% debentures', num(D)], ['Equity (share capital and reserves)', num(E)]]};
   var base = 'The following information is available for ' + nm + ' for the year. ', k = R.int(0, 8), v, q, o;
   if (k === 0){ v = CA / CL; q = {s: base + 'What is the current ratio?', e: 'Current assets = ' + num(I1) + ' + ' + num(Rv) + ' + ' + num(cash) + ' = ' + num(CA) + '. Current liabilities = ' + num(Pv) + ' + ' + num(oth) + ' = ' + num(CL) + '. Current ratio = **' + rat(v) + '**.'}; o = optsS(R, v, [(CA - I1) / CL, CL / CA, CA / (CL + D)], rat); }
-  else if (k === 1){ v = (CA - I1) / CL; q = {s: base + 'What is the quick (acid-test) ratio?', e: 'Quick ratio = (' + num(CA) + ' − inventory ' + num(I1) + ') ÷ ' + num(CL) + ' = **' + rat(v) + '**. Inventory исключаем: его труднее всего быстро превратить в деньги.'}; o = optsS(R, v, [CA / CL, I1 / CL, (CA - I1) / (CL + D)], rat); }
+  else if (k === 1){ v = (CA - I1) / CL; q = {s: base + 'What is the quick (acid-test) ratio?', e: 'Quick ratio = (' + num(CA) + ' − inventory ' + num(I1) + ') ÷ ' + num(CL) + ' = **' + rat(v) + '**. ' + tr('Inventory исключаем: его труднее всего быстро превратить в деньги.', 'Inventory chiqarib tashlanadi: uni tezda pulga aylantirish eng qiyin.', 'Inventory is left out because it is the hardest current asset to turn into cash quickly.')}; o = optsS(R, v, [CA / CL, I1 / CL, (CA - I1) / (CL + D)], rat); }
   else if (k === 2){ v = Rv / S * 365; q = {s: base + 'What is the trade receivables collection period?', e: 'Receivables days = ' + num(Rv) + ' ÷ ' + num(S) + ' × 365 = **' + dys(v) + '**.'}; o = optsS(R, v, [Rv / C * 365, Pv / S * 365, (Rv + cash) / S * 365], dys); }
   else if (k === 3){ var P = C - I0 + I1; v = Pv / P * 365; q = {s: base + 'What is the trade payables payment period, calculated using purchases?', e: 'Purchases = cost of sales − opening inventory + closing inventory = ' + num(C) + ' − ' + num(I0) + ' + ' + num(I1) + ' = ' + num(P) + '. Payables days = ' + num(Pv) + ' ÷ ' + num(P) + ' × 365 = **' + dys(v) + '**.'}; o = optsS(R, v, [Pv / C * 365, Pv / S * 365, Pv / (C + I0 - I1) * 365], dys); }
   else if (k === 4){ var av = (I0 + I1) / 2; v = av / C * 365; q = {s: base + 'What is the inventory holding period, based on average inventory?', e: 'Average inventory = (' + num(I0) + ' + ' + num(I1) + ') ÷ 2 = ' + num(av) + '. Inventory days = ' + num(av) + ' ÷ ' + num(C) + ' × 365 = **' + dys(v) + '**.'}; o = optsS(R, v, [I1 / C * 365, av / S * 365, I0 / C * 365], dys); }
@@ -2641,7 +2641,7 @@ GENS.cfop = { t:'cashflow', f:function(R){
   var adj = function(x){ return (x >= 0 ? '+ ' : '− ') + num(Math.abs(x)); };
   return withOpts({
     s: 'Profit before tax is ' + usd(NI) + '. Depreciation for the year was ' + usd(Dp) + ', and there was a ' + (gl > 0 ? 'profit' : 'loss') + ' on disposal of equipment of ' + usd(gl) + '. During the year trade receivables ' + up(dR) + ', inventory ' + up(dI) + ' and trade payables ' + up(dP) + '. What is cash generated from operations under the indirect method?',
-    e: num(NI) + ' + depreciation ' + num(Dp) + ' ' + adj(-gl) + (gl > 0 ? ' (profit on disposal вычитаем)' : ' (loss on disposal прибавляем)') + ' ' + adj(-dR) + ' (receivables) ' + adj(-dI) + ' (inventory) ' + adj(dP) + ' (payables) = **' + sgd(v) + '**.\nРост актива — минус, рост обязательства — плюс.'
+    e: num(NI) + ' + depreciation ' + num(Dp) + ' ' + adj(-gl) + (gl > 0 ? tr(' (profit on disposal вычитаем)', ' (profit on disposal ayiriladi)', ' (deduct the profit on disposal)') : tr(' (loss on disposal прибавляем)', ' (loss on disposal qo‘shiladi)', ' (add back the loss on disposal)')) + ' ' + adj(-dR) + ' (receivables) ' + adj(-dI) + ' (inventory) ' + adj(dP) + ' (payables) = **' + sgd(v) + '**.\n' + tr('Рост актива — минус, рост обязательства — плюс.', 'Aktivning oshishi — minus, majburiyatning oshishi — plyus.', 'An increase in an asset is a minus; an increase in a liability is a plus.')
   }, opts(R, v, [v + 2 * gl, v + 2 * dR + 2 * dI - 2 * dP, v - 2 * Dp, v - Dp], sgd, true));
 }};
 
@@ -2661,7 +2661,7 @@ GENS.cfsec = { t:'cashflow', f:function(R){
   var list = all.map(function(x){ return x[0] + ' ' + usd(x[2]); }).join('; ');
   return withOpts({
     s: 'The following data are available for ' + R.pick(CO_NAMES) + ' Corporation: ' + list + '. What is the net cash flow from ' + (isInv ? 'investing' : 'financing') + ' activities?',
-    e: (isInv ? 'Investing' : 'Financing') + ': ' + main.map(function(x){ return (x[1] > 0 ? '+' : '−') + num(x[2]) + ' (' + x[0].toLowerCase() + ')'; }).join(' ') + ' = **' + sgd(v) + '**.\n' + T[0] + ' — это не ' + (isInv ? 'investing' : 'financing') + ' (operating или неденежная статья). ' + (isInv ? 'Акции, кредиты и дивиденды — financing.' : 'Покупка и продажа активов — investing.')
+    e: (isInv ? 'Investing' : 'Financing') + ': ' + main.map(function(x){ return (x[1] > 0 ? '+' : '−') + num(x[2]) + ' (' + x[0].toLowerCase() + ')'; }).join(' ') + ' = **' + sgd(v) + '**.\n' + T[0] + tr(' — это не ' + (isInv ? 'investing' : 'financing') + ' (operating или неденежная статья). ', ' — ' + (isInv ? 'investing' : 'financing') + ' emas (operating yoki pulsiz modda). ', ' is not ' + (isInv ? 'investing' : 'financing') + ' (it is operating or a non-cash item). ') + (isInv ? tr('Акции, кредиты и дивиденды — financing.', 'Aksiyalar, kreditlar va dividendlar — financing.', 'Shares, loans and dividends are financing.') : tr('Покупка и продажа активов — investing.', 'Aktivlarni sotib olish va sotish — investing.', 'Buying and selling assets is investing.'))
   }, opts(R, v, [v + T[2], main.reduce(function(s, x){ return s + x[2]; }, 0), tot(other), v + tot(other)], sgd, true));
 }};
 
@@ -2703,7 +2703,7 @@ GENS.ggw = { t:'groups', f:function(R){
   return withOpts({
     s: P + ' acquired ' + pct + '% of the ' + num(shares) + ' $1 ordinary shares of ' + S + ' for ' + usd(cons) + ' in cash. At the acquisition date ' + S + ' had share capital of ' + usd(SC) + (SPm ? ', share premium of ' + usd(SPm) : '') + ' and retained earnings of ' + usd(REa) + ' (its retained earnings are now ' + usd(REn) + '). ' +
        (byPrice ? 'The market price of the shares held by the non-controlling shareholders just before the acquisition was $' + price.toFixed(2) + '.' : 'The fair value of the non-controlling interest at acquisition was ' + usd(nci) + '.') + ' Book values equal fair values. What is goodwill?',
-    e: (byPrice ? 'NCI = ' + num(nciSh) + ' акций × $' + price.toFixed(2) + ' = ' + num(nci) + '. ' : '') + 'Net assets at acquisition = ' + num(SC) + (SPm ? ' + ' + num(SPm) : '') + ' + ' + num(REa) + ' = ' + num(NA) + '. Goodwill = ' + num(cons) + ' + ' + num(nci) + ' − ' + num(NA) + ' = **' + usd(gw) + '**. Retained earnings берём на дату покупки.'
+    e: (byPrice ? 'NCI = ' + num(nciSh) + tr(' акций × $', ' ta aksiya × $', ' shares × $') + price.toFixed(2) + ' = ' + num(nci) + '. ' : '') + 'Net assets at acquisition = ' + num(SC) + (SPm ? ' + ' + num(SPm) : '') + ' + ' + num(REa) + ' = ' + num(NA) + '. Goodwill = ' + num(cons) + ' + ' + num(nci) + ' − ' + num(NA) + ' = **' + usd(gw) + '**. ' + tr('Retained earnings берём на дату покупки.', 'Retained earnings sotib olingan sanadagi qiymatda olinadi.', 'Use the retained earnings at the date of acquisition.')
   }, opts(R, gw, [cons - NA, cons + nci - (SC + SPm + REn), cons - Math.round(NA * pct / 100), cons + nci - SC], sgd, true));
 }};
 
@@ -2733,14 +2733,14 @@ GENS.gintra = { t:'groups', f:function(R){
     var v = a + b - x;
     return withOpts({
       s: P + ' owns ' + pct + '% of ' + S + '. ' + P + ' has trade ' + w + ' of ' + usd(a) + ' and ' + S + ' has trade ' + w + ' of ' + usd(b) + '. ' + (k === 0 ? S + ' owes ' + P + ' ' + usd(x) + ' (included in ' + P + "'s receivables)." : usd(x) + ' of ' + S + "'s payables is owed to " + P + '.') + ' What are consolidated trade ' + w + '?',
-      e: 'Складываем 100% и убираем внутригрупповой долг: ' + num(a) + ' + ' + num(b) + ' − ' + num(x) + ' = **' + usd(v) + '**. Процент владения не применяется.'
+      e: tr('Складываем 100% и убираем внутригрупповой долг: ', '100% qo‘shiladi va guruh ichidagi qarz chiqariladi: ', 'Add 100% of both and cancel the intra-group balance: ') + num(a) + ' + ' + num(b) + ' − ' + num(x) + ' = **' + usd(v) + '**. ' + tr('Процент владения не применяется.', 'Egalik foizi qo‘llanilmaydi.', 'The ownership percentage is not applied.')
     }, opts(R, v, [a + b, a + Math.round(b * pct / 100) - x, a + b - 2 * x, a + Math.round(b * pct / 100)], usd));
   }
   var sales = rnd(R, 10000, 80000, 1000), mk = R.pick([20, 25, 33.3333, 50]), margin = R.chance(0.35), unsold = rnd(R, 2000, Math.round(sales * 0.6 / 1000) * 1000, 1000);
   var frac = margin ? mk / 100 : mk / (100 + mk), urp = Math.round(unsold * frac), lbl = mk > 33 && mk < 34 ? '33⅓%' : mk + '%';
   return withOpts({
     s: S + ' (a ' + pct + '% subsidiary of ' + P + ') sold goods to ' + P + ' for ' + usd(sales) + ' at a ' + (margin ? 'gross profit margin' : 'mark-up on cost') + ' of ' + lbl + '. At the year end goods costing ' + P + ' ' + usd(unsold) + ' were still in inventory. By how much is consolidated gross profit reduced (unrealised profit)?',
-    e: (margin ? 'Margin — доля прибыли в цене продажи: ' + lbl + '.' : 'Mark-up считают от себестоимости, поэтому в цене продажи прибыль = ' + (mk > 33 && mk < 34 ? '33⅓/133⅓ = 1/4' : mk + '/' + (100 + mk)) + '.') + ' Unrealised profit = ' + num(unsold) + ' × ' + (margin ? lbl : 'эта доля') + ' = **' + usd(urp) + '**. Revenue и cost of sales уменьшают ещё и на все внутригрупповые продажи ' + num(sales) + '.'
+    e: (margin ? tr('Margin — доля прибыли в цене продажи: ', 'Margin — sotish narxidagi foyda ulushi: ', 'Margin is profit as a share of the selling price: ') + lbl + '.' : tr('Mark-up считают от себестоимости, поэтому в цене продажи прибыль = ', 'Mark-up tannarxdan hisoblanadi, shuning uchun sotish narxidagi foyda = ', 'Mark-up is based on cost, so the profit in the selling price = ') + (mk > 33 && mk < 34 ? '33⅓/133⅓ = 1/4' : mk + '/' + (100 + mk)) + '.') + ' Unrealised profit = ' + num(unsold) + ' × ' + (margin ? lbl : tr('эта доля', 'shu ulush', 'that fraction')) + ' = **' + usd(urp) + '**. ' + tr('Revenue и cost of sales уменьшают ещё и на все внутригрупповые продажи ', 'Revenue va cost of sales barcha guruh ichidagi sotuvlarga ham kamaytiriladi: ', 'Revenue and cost of sales are also reduced by all intra-group sales of ') + num(sales) + '.'
   }, opts(R, urp, [Math.round(unsold * (margin ? mk / (100 + mk) : mk / 100)), Math.round(sales * frac), Math.round(urp * pct / 100)], usd));
 }};
 
@@ -2770,7 +2770,7 @@ function fracTxt(f){ return f === 0.75 ? '¾ distribution, ¼ administration' : 
 
 /* ---- Case 1: sole trader, statement of profit or loss and statement of financial position ---- */
 CASES.st = {
-  title:'Sole trader: SoPL и баланс', topic:'sopl', src:'Section B · ревизия, вопрос 1 (Maralene)',
+  topic:'sopl',
   fixed:function(){ return {nm:'Maralene', ye:'31 December 2018', sales:591620, retIn:0, purch:487936, retOut:0, carrIn:0, openInv:18460, closeInv:19926, discRec:1175,
     exps:[['Lighting and heating', 6184], ['Motor expenses', 2862], ['Rent', 8841], ['General expenses', 7413]], accI:1, acc:218, preI:2, pre:680,
     mv:{cost:45730, ad:15292, rate:20}, ff:{cost:52200, ad:2200, rate:10}, rec:42737, allowBF:0, allowPct:0, cash:1411, bank:-18557, pay:35404, draw:26568, cap:36094}; },
@@ -2838,27 +2838,27 @@ CASES.st = {
       e:'Cost of sales = opening inventory ' + num(d.openInv) + ' + purchases ' + num(d.purch) + (d.retOut ? ' − returns outwards ' + num(d.retOut) : '') + (d.carrIn ? ' + carriage inwards ' + num(d.carrIn) : '') + ' − closing inventory ' + num(d.closeInv) + ' = **' + usd(c.cos) + '**.'},
       opts(R, c.cos, [c.cos + 2 * d.retOut, d.closeInv + d.purch - d.retOut + d.carrIn - d.openInv, c.cos - d.carrIn, d.purch - d.retOut + d.carrIn, c.cos + d.closeInv], usd)); },
     function(d, c, R){ return withOpts({t:'sopl', s:'What is the gross profit?',
-      e:(d.retIn ? 'Net sales = ' + num(d.sales) + ' − returns inwards ' + num(d.retIn) + ' = ' + num(c.netSales) + '. ' : '') + 'Gross profit = ' + num(c.netSales) + ' − cost of sales ' + num(c.cos) + ' = **' + usd(c.gp) + '**. Discounts received прибавляют уже после gross profit.'},
+      e:(d.retIn ? 'Net sales = ' + num(d.sales) + ' − returns inwards ' + num(d.retIn) + ' = ' + num(c.netSales) + '. ' : '') + 'Gross profit = ' + num(c.netSales) + ' − cost of sales ' + num(c.cos) + ' = **' + usd(c.gp) + '**. ' + tr('Discounts received прибавляют уже после gross profit.', 'Discounts received gross profitdan keyin qo‘shiladi.', 'Discounts received are added after gross profit.')},
       opts(R, c.gp, [d.sales - c.cos, c.netSales - d.purch, c.gp + d.discRec, c.netSales - (d.closeInv + d.purch - d.retOut + d.carrIn - d.openInv)], usd)); },
     function(d, c, R){ return withOpts({t:'sopl', s:'What is the total depreciation charge for the year?',
-      e:'Motor vehicles (straight line, on cost): ' + d.mv.rate + '% × ' + num(d.mv.cost) + ' = ' + num(c.depMV) + '. Fixtures and fittings (reducing balance): ' + d.ff.rate + '% × (' + num(d.ff.cost) + ' − ' + num(d.ff.ad) + ') = ' + num(c.depFF) + '. Всего **' + usd(c.dep) + '**.'},
+      e:'Motor vehicles (straight line, on cost): ' + d.mv.rate + '% × ' + num(d.mv.cost) + ' = ' + num(c.depMV) + '. Fixtures and fittings (reducing balance): ' + d.ff.rate + '% × (' + num(d.ff.cost) + ' − ' + num(d.ff.ad) + ') = ' + num(c.depFF) + '. ' + tr('Всего **', 'Jami **', 'Total **') + usd(c.dep) + '**.'},
       opts(R, c.dep, [c.depMV + Math.round(d.ff.cost * d.ff.rate / 100), Math.round((d.mv.cost - d.mv.ad) * d.mv.rate / 100) + c.depFF, c.depMV, Math.round((d.mv.cost - d.mv.ad) * d.mv.rate / 100) + Math.round(d.ff.cost * d.ff.rate / 100)], usd)); },
     function(d, c, R){
       var ex = d.exps.map(function(e, i){ return e[0] + ' ' + num(e[1]) + (i === d.accI ? ' + ' + num(d.acc) : '') + (i === d.preI ? ' − ' + num(d.pre) : '') + (i === d.accI || i === d.preI ? ' = ' + num(c.expAdj[i]) : ''); }).join('; ');
       return withOpts({t:'sopl', s:'What is the net profit for the year?',
-        e:'Gross profit ' + num(c.gp) + (d.discRec ? ' + discounts received ' + num(d.discRec) : '') + ' = ' + num(c.gp + d.discRec) + '.\nРасходы: ' + ex + '; depreciation ' + num(c.dep) + (c.allowCh ? '; ' + (c.allowCh > 0 ? 'рост' : 'уменьшение') + ' allowance ' + num(Math.abs(c.allowCh)) : '') + '. Итого ' + num(c.expTot) + '.\nNet profit = **' + usd(c.np) + '**. Drawings — не расход.'},
+        e:'Gross profit ' + num(c.gp) + (d.discRec ? ' + discounts received ' + num(d.discRec) : '') + ' = ' + num(c.gp + d.discRec) + '.\n' + tr('Расходы: ', 'Xarajatlar: ', 'Expenses: ') + ex + '; depreciation ' + num(c.dep) + (c.allowCh ? '; ' + (c.allowCh > 0 ? tr('рост allowance ', 'allowance oshishi ', 'increase in allowance ') : tr('уменьшение allowance ', 'allowance kamayishi ', 'decrease in allowance ')) + num(Math.abs(c.allowCh)) : '') + '. ' + tr('Итого ', 'Jami ', 'Total ') + num(c.expTot) + '.\nNet profit = **' + usd(c.np) + '**. ' + tr('Drawings — не расход.', 'Drawings — xarajat emas.', 'Drawings are not an expense.')},
         opts(R, c.np, [c.np + d.acc - d.pre, c.np - d.draw, c.np + c.dep, c.np + 2 * d.acc - 2 * d.pre], sgd, true)); },
     function(d, c, R){ return withOpts({t:'sofp', s:'What capital is shown in the statement of financial position at the year end?',
       e:'Capital = opening ' + num(d.cap) + ' + profit for the year ' + num(c.np) + ' − drawings ' + num(d.draw) + ' = **' + usd(c.capCF) + '**.'},
       opts(R, c.capCF, [d.cap + c.np + d.draw, d.cap + c.gp - d.draw, d.cap + c.np, d.cap - d.draw], sgd, true)); },
     function(d, c, R){ return withOpts({t:'sofp', s:'What are total current assets?',
-      e:'Inventory ' + num(d.closeInv) + ' + receivables ' + num(d.rec) + (c.allowNew ? ' − allowance ' + num(c.allowNew) : '') + ' + prepayment ' + num(d.pre) + ' + cash ' + num(d.cash) + (d.bank > 0 ? ' + bank ' + num(d.bank) : '') + ' = **' + usd(c.ca) + '**.' + (d.bank < 0 ? ' Overdraft — current liability, его не вычитают из активов.' : '')},
+      e:'Inventory ' + num(d.closeInv) + ' + receivables ' + num(d.rec) + (c.allowNew ? ' − allowance ' + num(c.allowNew) : '') + ' + prepayment ' + num(d.pre) + ' + cash ' + num(d.cash) + (d.bank > 0 ? ' + bank ' + num(d.bank) : '') + ' = **' + usd(c.ca) + '**.' + (d.bank < 0 ? ' ' + tr('Overdraft — current liability, его не вычитают из активов.', 'Overdraft — current liability, u aktivlardan ayirilmaydi.', 'The overdraft is a current liability; it is not deducted from assets.') : '')},
       opts(R, c.ca, [c.ca - d.pre, c.ca - d.closeInv + d.openInv, d.bank < 0 ? c.ca + d.bank : c.ca - d.bank, c.ca + c.allowNew, c.ca + d.acc], usd)); },
     function(d, c, R){ return withOpts({t:'sofp', s:'What are total current liabilities?',
-      e:'Payables ' + num(d.pay) + ' + accrual ' + num(d.acc) + (d.bank < 0 ? ' + bank overdraft ' + num(-d.bank) : '') + ' = **' + usd(c.cl) + '**. Prepayment — актив, не обязательство.'},
+      e:'Payables ' + num(d.pay) + ' + accrual ' + num(d.acc) + (d.bank < 0 ? ' + bank overdraft ' + num(-d.bank) : '') + ' = **' + usd(c.cl) + '**. ' + tr('Prepayment — актив, не обязательство.', 'Prepayment — aktiv, majburiyat emas.', 'A prepayment is an asset, not a liability.')},
       opts(R, c.cl, [c.cl - d.acc, c.cl + d.pre, d.bank < 0 ? c.cl + d.bank : c.cl + d.cash, c.cl - d.acc + d.pre], usd)); },
     function(d, c, R){ return withOpts({t:'sofp', s:'What is the total of the statement of financial position (total assets = capital + liabilities)?',
-      e:'Non-current assets: motor vehicles ' + num(d.mv.cost) + ' − ' + num(d.mv.ad + c.depMV) + ' = ' + num(c.nbvMV) + '; fixtures ' + num(d.ff.cost) + ' − ' + num(d.ff.ad + c.depFF) + ' = ' + num(c.nbvFF) + '; итого ' + num(c.nca) + '.\nTotal assets = ' + num(c.nca) + ' + ' + num(c.ca) + ' = **' + usd(c.ta) + '**.\nПроверка: capital ' + num(c.capCF) + ' + current liabilities ' + num(c.cl) + ' = ' + num(c.capCF + c.cl) + '.'},
+      e:'Non-current assets: motor vehicles ' + num(d.mv.cost) + ' − ' + num(d.mv.ad + c.depMV) + ' = ' + num(c.nbvMV) + '; fixtures ' + num(d.ff.cost) + ' − ' + num(d.ff.ad + c.depFF) + ' = ' + num(c.nbvFF) + '; ' + tr('итого ', 'jami ', 'total ') + num(c.nca) + '.\nTotal assets = ' + num(c.nca) + ' + ' + num(c.ca) + ' = **' + usd(c.ta) + '**.\n' + tr('Проверка: ', 'Tekshiruv: ', 'Check: ') + 'capital ' + num(c.capCF) + ' + current liabilities ' + num(c.cl) + ' = ' + num(c.capCF + c.cl) + '.'},
       opts(R, c.ta, [c.ta + c.dep, c.ta + d.mv.ad + d.ff.ad + c.dep, c.capCF + d.pay, c.ta - d.pre], usd)); }
   ],
   sol:function(d){
@@ -2882,7 +2882,7 @@ CASES.st = {
 
 /* ---- Case 2: limited company, statement of profit or loss and statement of financial position ---- */
 CASES.co = {
-  title:'Компания: SoPL и баланс', topic:'sopl', src:'Section B · ревизия, вопрос 2 (Village Drivers Co)',
+  topic:'sopl',
   fixed:function(){ return {nm:'Village Drivers Co', ye:'31 December 2020', sales:449110, retIn:11380, purch:218940, carrIn:5571, openInv:107143, closeInv:144081,
     inc:[['Commissions received', 4179], ['Discounts received', 4092]], dist:[['Wages and salaries: sales staff', 28161], ['General distribution expenses', 8061]],
     adm:[['Wages and salaries: administrative staff', 74500], ['General administrative expenses', 7914], ["Directors' remuneration", 18450], ['Bad debts', 3050], ['Discounts allowed', 5164]],
@@ -2967,7 +2967,7 @@ CASES.co = {
       e:'Gross profit ' + num(c.gp) + ' + other income ' + num(c.inc) + ' − distribution ' + num(c.dist) + ' − administrative ' + num(c.adm) + ' = **' + sgd(c.op) + '**.\nAdministrative: ' + d.adm.map(function(e){ return num(e[1]); }).join(' + ') + ' + motor ' + num(c.mA) + ' + depreciation ' + num(c.aMV) + ' + ' + num(c.aPM) + ' = ' + num(c.adm) + '.'},
       opts(R, c.op, [c.op - c.inc, c.op - c.fin, c.op + c.depPM + c.depMV, c.op - c.div], sgd, true)); },
     function(d, c, R){ return withOpts({t:'sopl', s:'What is the profit for the year (after finance cost and tax)?',
-      e:'Finance cost = ' + (d.debRate ? d.debRate + '% × ' + num(d.deb) + ' = ' + num(c.fin) + (c.finAcc ? ' (заплачено ' + num(d.debPaid) + ', доначисляем ' + num(c.finAcc) + ')' : '') : 'debenture interest ' + num(c.fin)) + '. PBT = ' + num(c.op) + ' − ' + num(c.fin) + ' = ' + num(c.pbt) + '. Profit for the year = ' + num(c.pbt) + ' − tax ' + num(d.tax) + ' = **' + sgd(c.pat) + '**. Дивиденды вычитают уже после этой строки.'},
+      e:'Finance cost = ' + (d.debRate ? d.debRate + '% × ' + num(d.deb) + ' = ' + num(c.fin) + (c.finAcc ? tr(' (заплачено ' + num(d.debPaid) + ', доначисляем ' + num(c.finAcc) + ')', ' (' + num(d.debPaid) + ' to‘langan, ' + num(c.finAcc) + ' hisoblab qo‘shiladi)', ' (' + num(d.debPaid) + ' paid, accrue ' + num(c.finAcc) + ')') : '') : 'debenture interest ' + num(c.fin)) + '. PBT = ' + num(c.op) + ' − ' + num(c.fin) + ' = ' + num(c.pbt) + '. Profit for the year = ' + num(c.pbt) + ' − tax ' + num(d.tax) + ' = **' + sgd(c.pat) + '**. ' + tr('Дивиденды вычитают уже после этой строки.', 'Dividendlar shu satrdan keyin ayiriladi.', 'Dividends are deducted after this line.')},
       opts(R, c.pat, [c.pbt, c.pat + c.finAcc, c.pat - c.div, c.op - d.tax], sgd, true)); },
     function(d, c, R){ return withOpts({t:'sopl', s:'What are retained earnings carried forward?',
       e:'Dividends = ' + (d.prefPct ? d.prefPct + '% × ' + num(d.prefCap) + ' = ' : '') + num(d.prefDiv) + ' + ' + (d.ordPct ? d.ordPct + '% × ' + num(d.ordCap) + ' = ' : '') + num(d.ordDiv) + ' = ' + num(c.div) + '. Retained for the year = ' + num(c.pat) + ' − ' + num(c.div) + ' = ' + num(c.retYear) + '. C/f = ' + num(d.reBF) + ' + ' + num(c.retYear) + ' = **' + usd(c.reCF) + '**.'},
@@ -3011,7 +3011,7 @@ function raCalc(x){
   return c;
 }
 CASES.ra = {
-  title:'Коэффициенты двух компаний', topic:'ratios', src:'Section B · ревизия, вопрос 4 (Mickey и Donald)',
+  topic:'ratios',
   fixed:function(){ return {a:'Mickey', b:'Donald', ye:'31.12.2020',
     A:{S:2150, C:1430, OE:250, I:20, T:100, Dv:200, FA:2750, AD:980, inv:420, rec:900, cash:40, cred:360, dvp:200, od:200, deb:200, sc:1200},
     B:{S:1512, C:1148, OE:190, I:60, T:30, Dv:80, FA:3420, AD:2524, inv:340, rec:680, cash:0, cred:400, dvp:80, od:560, deb:600, sc:200}}; },
@@ -3063,7 +3063,7 @@ CASES.ra = {
         function(d, a, b){ return d.a + ': ' + num(a.CA) + ' ÷ ' + num(a.CL) + ' = **' + rat(a.cur) + '**. ' + d.b + ': ' + num(b.CA) + ' ÷ ' + num(b.CL) + ' = **' + rat(b.cur) + '**.'; }),
       step('ratios', 'Calculate the quick (acid-test) ratio for both companies.', 'quick', rat,
         function(a, b, A, B){ return [[a.cur, b.cur], [A.inv / a.CL, B.inv / b.CL], [(a.CA - A.inv) / (a.CL + A.deb), (b.CA - B.inv) / (b.CL + B.deb)]]; },
-        function(d, a, b, A, B){ return d.a + ': (' + num(a.CA) + ' − ' + num(A.inv) + ') ÷ ' + num(a.CL) + ' = **' + rat(a.quick) + '**. ' + d.b + ': (' + num(b.CA) + ' − ' + num(B.inv) + ') ÷ ' + num(b.CL) + ' = **' + rat(b.quick) + '**. Ниже 1 — возможны трудности с краткосрочными платежами.'; }),
+        function(d, a, b, A, B){ return d.a + ': (' + num(a.CA) + ' − ' + num(A.inv) + ') ÷ ' + num(a.CL) + ' = **' + rat(a.quick) + '**. ' + d.b + ': (' + num(b.CA) + ' − ' + num(B.inv) + ') ÷ ' + num(b.CL) + ' = **' + rat(b.quick) + '**. ' + tr('Ниже 1 — возможны трудности с краткосрочными платежами.', '1 dan past bo‘lsa, qisqa muddatli to‘lovlarda qiyinchilik bo‘lishi mumkin.', 'Below 1 suggests the company may struggle to pay its short-term debts.'); }),
       step('ratios', 'Calculate the trade receivables collection period (debtors ÷ sales × 365) for both companies.', 'recD', dys,
         function(a, b, A, B){ return [[A.rec / A.C * 365, B.rec / B.C * 365], [A.cred / A.S * 365, B.cred / B.S * 365], [(A.rec + A.cash) / A.S * 365, (B.rec + B.cash) / B.S * 365]]; },
         function(d, a, b, A, B){ return d.a + ': ' + num(A.rec) + ' ÷ ' + num(A.S) + ' × 365 = **' + dys(a.recD) + '**. ' + d.b + ': ' + num(B.rec) + ' ÷ ' + num(B.S) + ' × 365 = **' + dys(b.recD) + '**.'; }),
@@ -3081,7 +3081,7 @@ CASES.ra = {
         var other = function(n){ return n === d.a ? d.b : d.a; };
         var st = function(q, g){ return q + ' has the stronger liquidity (higher quick ratio), and ' + g + ' has the higher gearing, so ' + g + ' carries more financial risk.'; };
         return withOpts({t:'ratios', s:'Which conclusion is supported by your ratios?',
-          e:'Quick ratio: ' + d.a + ' ' + rat(a.quick) + ', ' + d.b + ' ' + rat(b.quick) + ' → ликвиднее **' + qH + '**. Gearing: ' + d.a + ' ' + pc1(a.gear) + ', ' + d.b + ' ' + pc1(b.gear) + ' → больше долга у **' + gH + '**; interest cover ' + tms(a.ic) + ' и ' + tms(b.ic) + '.\nВ письменном ответе называй цифры и объясняй причину (овердрафт, debentures, медленные дебиторы).'},
+          e:'Quick ratio: ' + d.a + ' ' + rat(a.quick) + ', ' + d.b + ' ' + rat(b.quick) + tr(' → ликвиднее **', ' → likvidroq: **', ' → more liquid: **') + qH + '**. Gearing: ' + d.a + ' ' + pc1(a.gear) + ', ' + d.b + ' ' + pc1(b.gear) + tr(' → больше долга у **', ' → qarzi ko‘proq: **', ' → more debt: **') + gH + '**; interest cover ' + tms(a.ic) + tr(' и ', ' va ', ' and ') + tms(b.ic) + '.\n' + tr('В письменном ответе называй цифры и объясняй причину (овердрафт, debentures, медленные дебиторы).', 'Yozma javobda raqamlarni keltir va sababini tushuntir (overdraft, debentures, sekin to‘laydigan debitorlar).', 'In a written answer, quote the figures and explain the reason (overdraft, debentures, slow-paying receivables).')},
           optsS(R, st(qH, gH), [st(other(qH), gH), st(qH, other(gH)), st(other(qH), other(gH))], function(s){ return s; }));
       }
     ];
@@ -3094,7 +3094,7 @@ CASES.ra = {
 
 /* ---- Case 4: statement of cash flows, indirect method ---- */
 CASES.cf = {
-  title:'Cash flow statement (indirect)', topic:'cashflow', src:'Section B · ревизия, вопрос 5 (Kosinski Company)',
+  topic:'cashflow',
   fixed:function(){ return {nm:'Kosinski Company', yr:'2014', py:'2013', sales:6583000, opex:4920000, dep:880000, fin:0, tax:353000, gl:-24000, proceeds:270000, buy:750000,
     bal:[['Inventory', 834000, 867000, 'a'], ['Accounts receivable', 775000, 610000, 'a'], ['Accounts payable', 521000, 501000, 'l']], cash0:130000, intPaid:0, taxPaid:353000, borrow:0, repay:0, shares:0, divs:200000}; },
   make:function(R){
@@ -3150,24 +3150,24 @@ CASES.cf = {
   },
   steps:[
     function(d, c, R){
-      var ex = d.bal.map(function(x){ var ch = x[1] - x[2], s = x[3] === 'a' ? -ch : ch; return x[0] + ': ' + (ch > 0 ? 'increase' : 'decrease') + ' ' + num(Math.abs(ch)) + ' → ' + (s >= 0 ? '+' : '−') + num(Math.abs(s)); }).join('; ');
+      var ex = d.bal.map(function(x){ var ch = x[1] - x[2], s = x[3] === 'a' ? -ch : ch; return x[0] + ': ' + (ch > 0 ? tr('increase', 'oshish', 'increase') : tr('decrease', 'kamayish', 'decrease')) + ' ' + num(Math.abs(ch)) + ' → ' + (s >= 0 ? '+' : '−') + num(Math.abs(s)); }).join('; ');
       return withOpts({t:'cashflow', s:'What is the total adjustment for changes in working capital in the reconciliation of profit to cash generated from operations?',
-        e:ex + '.\nИтого **' + sgd(c.wc) + '**. Рост актива — минус, рост обязательства — плюс.'},
+        e:ex + '.\n' + tr('Итого **', 'Jami **', 'Total **') + sgd(c.wc) + '**. ' + tr('Рост актива — минус, рост обязательства — плюс.', 'Aktivning oshishi — minus, majburiyatning oshishi — plyus.', 'An increase in an asset is a minus; an increase in a liability is a plus.')},
         opts(R, c.wc, [-c.wc, d.bal.reduce(function(s, x){ return s + (x[1] - x[2]); }, 0), d.bal.reduce(function(s, x){ return s - Math.abs(x[1] - x[2]); }, 0), c.wc - 2 * d.bal.filter(function(x){ return x[3] === 'l'; }).reduce(function(s, x){ return s + x[1] - x[2]; }, 0)], sgd, true)); },
     function(d, c, R){ return withOpts({t:'cashflow', s:'What is cash generated from operations?',
       e:'Profit before tax ' + num(c.pbt) + ' + depreciation ' + num(d.dep) + (d.gl < 0 ? ' + loss on disposal ' + num(-d.gl) : ' − gain on disposal ' + num(d.gl)) + (d.fin ? ' + finance cost ' + num(d.fin) : '') + ' ' + (c.wc >= 0 ? '+ ' : '− ') + num(Math.abs(c.wc)) + ' (working capital) = **' + sgd(c.cgo) + '**.'},
       opts(R, c.cgo, [c.cgo + 2 * d.gl, c.cgo - 2 * c.wc, d.fin ? c.cgo - d.fin : c.cgo - d.dep, c.cgo - c.pbt + c.np], sgd, true)); },
     function(d, c, R){ return withOpts({t:'cashflow', s:'What is net cash from operating activities?',
-      e:'Cash generated from operations ' + num(c.cgo) + (d.intPaid ? ' − interest paid ' + num(d.intPaid) : '') + ' − tax paid ' + num(d.taxPaid) + ' = **' + sgd(c.opNet) + '**. Дивиденды — в financing.'},
+      e:'Cash generated from operations ' + num(c.cgo) + (d.intPaid ? ' − interest paid ' + num(d.intPaid) : '') + ' − tax paid ' + num(d.taxPaid) + ' = **' + sgd(c.opNet) + '**. ' + tr('Дивиденды — в financing.', 'Dividendlar — financing da.', 'Dividends paid go in financing.')},
       opts(R, c.opNet, [c.cgo, c.opNet - d.divs, d.intPaid ? c.opNet - d.intPaid : c.opNet + d.dep, c.opNet - d.taxPaid], sgd, true)); },
     function(d, c, R){ return withOpts({t:'cashflow', s:'What is net cash from investing activities?',
-      e:'Proceeds from sale of equipment ' + num(d.proceeds) + ' − purchase of equipment ' + num(d.buy) + ' = **' + sgd(c.invNet) + '**. ' + (d.gl < 0 ? 'Loss' : 'Gain') + ' не деньги: он корректирует operating.'},
+      e:'Proceeds from sale of equipment ' + num(d.proceeds) + ' − purchase of equipment ' + num(d.buy) + ' = **' + sgd(c.invNet) + '**. ' + (d.gl < 0 ? 'Loss' : 'Gain') + tr(' не деньги: он корректирует operating.', ' pul emas: u operating ni tuzatadi.', ' is not cash: it is an adjustment in operating activities.')},
       opts(R, c.invNet, [c.invNet + d.gl, -d.buy, d.proceeds + d.buy, c.invNet - d.dep], sgd, true)); },
     function(d, c, R){ return withOpts({t:'cashflow', s:'What is net cash from financing activities?',
       e:[d.borrow ? '+ borrowings ' + num(d.borrow) : '', d.shares ? '+ shares ' + num(d.shares) : '', d.repay ? '− repayment ' + num(d.repay) : '', '− dividends ' + num(d.divs)].filter(Boolean).join(' ') + ' = **' + sgd(c.finNet) + '**.'},
       opts(R, c.finNet, [c.finNet + 2 * d.divs, c.finNet + d.divs, c.finNet - d.intPaid - d.taxPaid, c.finNet + 2 * d.repay], sgd, true)); },
     function(d, c, R){ return withOpts({t:'cashflow', s:'What is the net increase (or decrease) in cash for the year?',
-      e:'Operating ' + par(c.opNet) + ' + investing ' + par(c.invNet) + ' + financing ' + par(c.finNet) + ' = **' + sgd(c.net) + '**. Проверка: ' + num(d.cash0) + ' + ' + par(c.net) + ' = ' + num(c.cash1) + ' — сходится с остатком на конец года.'},
+      e:'Operating ' + par(c.opNet) + ' + investing ' + par(c.invNet) + ' + financing ' + par(c.finNet) + ' = **' + sgd(c.net) + '**. ' + tr('Проверка: ', 'Tekshiruv: ', 'Check: ') + num(d.cash0) + ' + ' + par(c.net) + ' = ' + num(c.cash1) + tr(' — сходится с остатком на конец года.', ' — yil oxiridagi qoldiq bilan mos keladi.', ', which agrees with the closing cash balance.')},
       opts(R, c.net, [c.cash1, c.opNet + c.invNet, c.net + 2 * d.divs, c.net - c.invNet], sgd, true)); }
   ],
   sol:function(d){
@@ -3187,7 +3187,7 @@ CASES.cf = {
 
 /* ---- Case 5: consolidated statement of financial position ---- */
 CASES.gp = {
-  title:'Консолидированный баланс', topic:'groups', src:'Section B · ревизия, вопрос 8 (Sun Co и Run Co)',
+  topic:'groups',
   fixed:function(){ return {p:'Sun Co', s:'Run Co', date:'31 December 2020', acq:'1 January 2020', pct:75, cons:60000, nciFV:15000, reAcq:5000, intra:0,
     P:{tnca:50000, ca:45000, cl:20000, sc:80000, re:55000}, S:{tnca:35000, ca:40000, cl:20000, sc:40000, re:15000}}; },
   make:function(R){
@@ -3236,16 +3236,16 @@ CASES.gp = {
       e:'Group RE = ' + num(d.P.re) + ' + ' + d.pct + '% × ' + num(c.post) + ' = **' + usd(c.gre) + '**.'},
       opts(R, c.gre, [d.P.re + d.S.re, d.P.re + d.S.re * d.pct / 100, d.P.re + c.post, d.P.re], usd)); },
     function(d, c, R){ return withOpts({t:'groups', s:'What are total non-current assets in the consolidated statement of financial position?',
-      e:'Tangible: ' + num(d.P.tnca) + ' + ' + num(d.S.tnca) + ' (100%) = ' + num(d.P.tnca + d.S.tnca) + '; goodwill ' + num(c.gw) + '. Итого **' + usd(c.nca) + '**. Investment in ' + d.s + ' убирается.'},
+      e:'Tangible: ' + num(d.P.tnca) + ' + ' + num(d.S.tnca) + ' (100%) = ' + num(d.P.tnca + d.S.tnca) + '; goodwill ' + num(c.gw) + '. ' + tr('Итого **', 'Jami **', 'Total **') + usd(c.nca) + '**. ' + tr('Investment in ' + d.s + ' убирается.', 'Investment in ' + d.s + ' chiqarib tashlanadi.', 'The investment in ' + d.s + ' is cancelled.')},
       opts(R, c.nca, [c.nca - c.gw, c.nca + d.cons, d.P.tnca + Math.round(d.S.tnca * d.pct / 100) + c.gw, c.nca + d.cons - c.gw], usd)); },
     function(d, c, R){ return withOpts({t:'groups', s:'What are consolidated current assets?',
-      e:num(d.P.ca) + ' + ' + num(d.S.ca) + (d.intra ? ' − внутригрупповой долг ' + num(d.intra) : '') + ' = **' + usd(c.ca) + '**.'},
+      e:num(d.P.ca) + ' + ' + num(d.S.ca) + (d.intra ? tr(' − внутригрупповой долг ', ' − guruh ichidagi qarz ', ' − intra-group balance ') + num(d.intra) : '') + ' = **' + usd(c.ca) + '**.'},
       opts(R, c.ca, [d.intra ? d.P.ca + d.S.ca : d.P.ca + Math.round(d.S.ca * d.pct / 100), d.P.ca + Math.round(d.S.ca * d.pct / 100) - d.intra, d.intra ? c.ca - d.intra : d.P.ca, d.P.ca], usd)); },
     function(d, c, R){ return withOpts({t:'groups', s:'What is total equity (including the non-controlling interest)?',
       e:'Share capital (' + d.p + ' only) ' + num(d.P.sc) + ' + group retained earnings ' + num(c.gre) + ' + NCI ' + num(c.nci) + ' = **' + usd(c.eq) + '**.'},
       opts(R, c.eq, [c.eq - c.nci, c.eq + d.S.sc, d.P.sc + d.P.re + d.S.re + c.nci, c.eq - c.nci + d.nciFV], usd)); },
     function(d, c, R){ return withOpts({t:'groups', s:'What is the total of the consolidated statement of financial position (total assets)?',
-      e:'Total assets = ' + num(c.nca) + ' + ' + num(c.ca) + ' = **' + usd(c.ta) + '**. Проверка: equity ' + num(c.eq) + ' + current liabilities ' + num(d.P.cl) + ' + ' + num(d.S.cl) + (d.intra ? ' − ' + num(d.intra) : '') + ' = ' + num(c.eq + c.cl) + '.'},
+      e:'Total assets = ' + num(c.nca) + ' + ' + num(c.ca) + ' = **' + usd(c.ta) + '**. ' + tr('Проверка: ', 'Tekshiruv: ', 'Check: ') + 'equity ' + num(c.eq) + ' + current liabilities ' + num(d.P.cl) + ' + ' + num(d.S.cl) + (d.intra ? ' − ' + num(d.intra) : '') + ' = ' + num(c.eq + c.cl) + '.'},
       opts(R, c.ta, [c.ta + d.cons, c.ta - c.gw, d.intra ? c.ta + d.intra : c.ta + d.S.sc, c.ta + d.cons - c.gw], usd)); }
   ],
   sol:function(d){
