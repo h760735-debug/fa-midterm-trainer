@@ -12,6 +12,9 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
+<script>/* Apply the saved light/dark choice before anything is drawn; remember the host's own theme for "auto". */
+try { window.FA_HOST_THEME = document.documentElement.getAttribute('data-theme'); var __t = JSON.parse(localStorage.getItem('fa-trainer-theme')); if (__t === 'light' || __t === 'dark') document.documentElement.setAttribute('data-theme', __t); } catch (e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=PT+Serif:wght@400;700&display=swap">
@@ -180,7 +183,19 @@ b{ font-weight:600; }
 .copybox textarea{ width:100%; font:.85rem/1.45 var(--f-mono); background:var(--paper); color:var(--ink); border:1px solid var(--rule-2); border-radius:6px; padding:.5rem .6rem; resize:vertical; }
 
 /* topic page */
-.crumbs{ margin-bottom:-6px; }
+.crumbs{ margin-bottom:-6px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+
+/* theme switch */
+:root[data-theme="light"]{ color-scheme:light; }
+.hctl{ display:flex; gap:8px; align-items:center; }
+.thbtn{ appearance:none; display:inline-grid; place-items:center; width:36px; height:36px; border-radius:999px; border:1px solid var(--rule-2); background:var(--sheet); color:var(--ink); cursor:pointer; padding:0; flex:none; }
+.thbtn:hover{ border-color:var(--accent); color:var(--accent); }
+.thbtn svg{ width:18px; height:18px; }
+.thbtn.sm{ width:32px; height:32px; }
+.seg{ display:inline-flex; border:1px solid var(--rule-2); border-radius:999px; overflow:hidden; }
+.seg button{ appearance:none; border:0; background:transparent; color:var(--ink); font:500 .82rem var(--f-body); padding:.35rem .8rem; cursor:pointer; min-height:32px; }
+.seg button.on{ background:var(--accent); color:var(--on-accent); }
+.thbtn:focus-visible, .seg button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 .topic-h{ display:grid; gap:6px; }
 .topic-h .en{ color:var(--muted); font-style:italic; }
 .lesson{ gap:0; }
@@ -3272,7 +3287,36 @@ var GEN_BY_TOPIC = {};
 Object.keys(GENS).forEach(function(g){ var t = GENS[g].t; (GEN_BY_TOPIC[t] = GEN_BY_TOPIC[t] || []).push(g); });
 var LETTERS = 'ABCD';
 var IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
-var LS_STATE = 'fa-trainer-v1', LS_SESS = 'fa-trainer-session-v1', LS_LAST = 'fa-trainer-last-v1';
+var LS_STATE = 'fa-trainer-v1', LS_SESS = 'fa-trainer-session-v1', LS_LAST = 'fa-trainer-last-v1', LS_THEME = 'fa-trainer-theme';
+
+/* ---------- light / dark theme (a per-device preference) ---------- */
+var HOST_THEME = window.FA_HOST_THEME !== undefined ? window.FA_HOST_THEME : document.documentElement.getAttribute('data-theme');
+function themePref(){ var t = null; try { t = JSON.parse(localStorage.getItem(LS_THEME)); } catch (e){} return t === 'light' || t === 'dark' ? t : 'auto'; }
+function applyTheme(){
+  var p = themePref(), r = document.documentElement;
+  if (p !== 'auto') r.setAttribute('data-theme', p);
+  else if (HOST_THEME === 'light' || HOST_THEME === 'dark') r.setAttribute('data-theme', HOST_THEME);
+  else r.removeAttribute('data-theme');
+}
+function isDark(){
+  var a = document.documentElement.getAttribute('data-theme');
+  if (a === 'dark') return true;
+  if (a === 'light') return false;
+  try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e){ return false; }
+}
+var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function themeBtn(cls){
+  var d = isDark(), lbl = d ? 'Включить светлую тему' : 'Включить тёмную тему';
+  return '<button class="thbtn' + (cls ? ' ' + cls : '') + '" data-act="theme-toggle" aria-label="' + lbl + '" title="' + lbl + '">' + (d ? ICON_SUN : ICON_MOON) + '</button>';
+}
+function themeSeg(){
+  var p = themePref();
+  return '<div class="row"><span class="muted small">Тема:</span><div class="seg" role="group" aria-label="Тема">' + [['auto', 'Авто'], ['light', 'Светлая'], ['dark', 'Тёмная']].map(function(o){
+    return '<button class="' + (p === o[0] ? 'on' : '') + '" data-act="theme-set" data-arg="' + o[0] + '" aria-pressed="' + (p === o[0]) + '">' + o[1] + '</button>';
+  }).join('') + '</div></div>';
+}
+applyTheme();
 var MODE_TITLE = {diag:'Диагностика', mock:'Пробный экзамен', practice:'Тренировка', mixed:'Тренировка по слабым местам', mistakes:'Работа над ошибками', revision:'Вопросы из ревизии', caseb:'Задача Section B'};
 
 /* ---------- helpers ---------- */
@@ -3718,7 +3762,7 @@ function examCard(ex){
     '<span class="pm">' + n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов') + (isF ? ' + 5 задач Section B' : '') + (any ? ' · готовность ' + pct(readiness(ex.topics)) : '') + '</span></button>';
 }
 function viewPick(){
-  var h = '<header class="top"><div class="eyebrow">Financial Accounting · 4ACCN008C · WIUT</div><h1>Тренажёр FA: мидтерм и файнал</h1><p class="byline">' + AUTHOR + '</p>' +
+  var h = '<header class="top"><div class="hrow"><div class="eyebrow">Financial Accounting · 4ACCN008C · WIUT</div>' + themeBtn() + '</div><h1>Тренажёр FA: мидтерм и файнал</h1><p class="byline">' + AUTHOR + '</p>' +
     '<p class="sub">К какому экзамену готовишься? Выбор можно поменять в любой момент вверху главной страницы.</p></header>';
   h += '<section class="picks">' + examCard(EXAMS.final) + examCard(EXAMS.midterm) + '</section>';
   h += '<p class="note">Темы недель 1–5 входят в оба экзамена, поэтому прогресс по ним общий: всё, что ты решал к мидтерму, уже учтено в готовности к файналу.</p>';
@@ -3758,7 +3802,7 @@ function viewCases(){
 
 function viewHome(){
   var ex = EX(), isF = ex.id === 'final', prof = S.profile || {}, h = '';
-  h += '<header class="top"><div class="hrow"><div class="eyebrow">Financial Accounting · 4ACCN008C · WIUT</div>' + examSwitch() + '</div>' +
+  h += '<header class="top"><div class="hrow"><div class="eyebrow">Financial Accounting · 4ACCN008C · WIUT</div><div class="hctl">' + examSwitch() + themeBtn() + '</div></div>' +
        '<h1>' + ex.title + '</h1><p class="byline">' + AUTHOR + '</p>' +
        '<p class="sub">' + ex.sub + '</p>' +
        (prof.name && !ui.editProfile ? '<p class="hello">Привет, <b>' + esc(prof.name) + '</b>' + (prof.group ? ' · ' + esc(prof.group) : '') + ' · <button class="link" data-act="account">Мой кабинет</button></p>' : '') +
@@ -3845,7 +3889,7 @@ function viewHome(){
       '</div></details>';
   }
 
-  h += '<section class="settings"><div class="row">' +
+  h += '<section class="settings">' + themeSeg() + '<div class="row">' +
     '<button class="link" data-act="toggle-timer">Таймер в пробном экзамене: <b>' + (S.settings.timer ? 'включён' : 'выключен') + '</b></button>' +
     '<button class="link" data-act="pick-exam">Выбор экзамена</button>' +
     (ui.confirmReset ? '' : '<button class="link danger" data-act="reset-ask">Сбросить прогресс</button>') + '</div>' +
@@ -3902,7 +3946,7 @@ function viewQuiz(){
   var exam = isExam(), chosen = s.ans[i], checked = !exam && s.chk[i], corr = perm.indexOf(q.a), T = TMAP[q.t];
   var left = s.limit ? Math.max(0, s.limit - Math.floor((Date.now() - s.start) / 1000)) : null;
   var h = '<div class="qbar"><button class="link" data-act="quit">← Выйти</button><div class="qtitle">' + esc(s.title) + (s.topic ? ' · ' + esc(TMAP[s.topic].ru) : '') + '</div>' +
-          '<div class="qmeta"><span>' + (i + 1) + '/' + n + '</span>' + (left != null ? '<span id="timer"' + (left < 300 ? ' class="low"' : '') + '>' + mmss(left) + '</span>' : '') + '</div></div>';
+          '<div class="qmeta"><span>' + (i + 1) + '/' + n + '</span>' + (left != null ? '<span id="timer"' + (left < 300 ? ' class="low"' : '') + '>' + mmss(left) + '</span>' : '') + '</div>' + themeBtn('sm') + '</div>';
   var done = exam ? s.ans.filter(function(a){ return a != null; }).length : s.chk.filter(Boolean).length;
   h += '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + done + '"><span style="width:' + Math.round(done / n * 100) + '%"></span></div>';
   if (exam){
@@ -3988,6 +4032,7 @@ function render(){
   else if (route.v === 'cases') html = viewCases();
   else if (route.v === 'pick' || !S.exam){ route = {v:'pick'}; html = viewPick(); }
   else { route = {v:'home'}; html = viewHome(); }
+  if (/^(topic|account|results|cases)$/.test(route.v)) html = html.replace('</nav>', themeBtn() + '</nav>');
   app.innerHTML = html;
   app.setAttribute('data-view', route.v);
   renderedKey = route.v + ':' + (route.t || '');
@@ -4071,6 +4116,8 @@ var ACT = {
   },
   'stop-ask': function(t){ var st = ui.ask[t]; if (st && st.ctl) st.ctl.abort(); },
   'toggle-timer': function(){ S.settings.timer = !S.settings.timer; save(); render(); },
+  'theme-toggle': function(){ lsSet(LS_THEME, isDark() ? 'light' : 'dark'); applyTheme(); render(); },
+  'theme-set': function(v){ if (v === 'auto') lsDel(LS_THEME); else if (v === 'light' || v === 'dark') lsSet(LS_THEME, v); applyTheme(); render(); },
   'reset-ask': function(){ ui.confirmReset = true; render(); },
   'reset-no': function(){ ui.confirmReset = false; render(); },
   'reset-yes': function(){
@@ -4137,6 +4184,10 @@ setInterval(function(){
 }, 1000);
 
 render();
+try {
+  var themeMQ = window.matchMedia('(prefers-color-scheme: dark)'), onThemeMQ = function(){ if (themePref() === 'auto') render(); };
+  if (themeMQ.addEventListener) themeMQ.addEventListener('change', onThemeMQ); else if (themeMQ.addListener) themeMQ.addListener(onThemeMQ);
+} catch (e){}
 initSync();
 initSample();
 })();
