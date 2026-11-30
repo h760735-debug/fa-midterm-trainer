@@ -187,7 +187,9 @@ b{ font-weight:600; }
 
 /* theme switch */
 :root[data-theme="light"]{ color-scheme:light; }
-.hctl{ display:flex; gap:8px; align-items:center; }
+.hctl{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; }
+.seg.lang button{ padding:.35rem .7rem; }
+.hctl .seg.lang button{ padding:.35rem .55rem; font-weight:600; font-size:.78rem; }
 .thbtn{ appearance:none; display:inline-grid; place-items:center; width:36px; height:36px; border-radius:999px; border:1px solid var(--rule-2); background:var(--sheet); color:var(--ink); cursor:pointer; padding:0; flex:none; }
 .thbtn:hover{ border-color:var(--accent); color:var(--accent); }
 .thbtn svg{ width:18px; height:18px; }
@@ -312,6 +314,16 @@ b{ font-weight:600; }
    Source: WIUT Financial Accounting 4ACCN008C lectures 1-5, seminars 1-5, workshops 1-5,
    Revision for Midterm, Kaplan/BPP study text chapters. */
 
+/* ---------- language: Russian, Uzbek (Latin) or English; a per-device choice ---------- */
+var LANG = (function(){
+  try { var l = JSON.parse(localStorage.getItem('fa-trainer-lang')); if (l === 'ru' || l === 'uz' || l === 'en') return l; } catch (e){}
+  try { if (/^uz/i.test(navigator.language || '')) return 'uz'; } catch (e){}
+  return 'ru';
+})();
+function tr(ru, uz, en){ return LANG === 'uz' ? (uz == null ? ru : uz) : LANG === 'en' ? (en == null ? ru : en) : ru; }
+var LESSONS_I18N = {en:{}, uz:{}};
+var E_I18N = {en:{}, uz:{}};
+
 const TOPICS = [
   {id:'intro', n:1, en:'Business & users of accounts', ru:'Бизнес и пользователи отчётности', lec:'Лекция 1 · Семинар 1 · Workshop 1'},
   {id:'reg', n:2, en:'IFRS regulation & governance', ru:'Регулирование IFRS и управление', lec:'Лекция 1 · Семинар 1 · Kaplan гл. 2'},
@@ -331,6 +343,11 @@ const TOPICS = [
   {id:'cashflow', n:16, en:'Statement of cash flows (IAS 7)', ru:'Отчёт о движении денежных средств', lec:'Лекция 9 · Семинар 9 · Workshops 9–10 · Dyson гл. 7', fin:true},
   {id:'groups', n:17, en:'Consolidated financial statements', ru:'Консолидированная отчётность групп', lec:'Лекция 10 · Семинар 10 · BPP гл. 23–25', fin:true}
 ];
+var TOPIC_UZ = {intro:'Biznes va hisobot foydalanuvchilari', reg:'IFRS: tartibga solish va boshqaruv', concepts:'Tamoyillar va sifat xususiyatlari', docs:'Birlamchi hujjatlar va dastlabki yozuv kitoblari',
+  equation:'Buxgalteriya tenglamasi va kapital', double:'Ikki yoqlama yozuv: debet va kredit', ledger:'Hisoblar, qoldiqlar va sinov balansi', errors:'Xatolar va suspense account',
+  inventory:'Zaxiralar: COGS, FIFO, AVCO', depr:'Asosiy vositalar va amortizatsiya', debts:'Umidsiz qarzlar va zaxira (allowance)', accruals:'Hisoblangan xarajatlar va oldindan to‘lovlar',
+  sopl:'Foyda va zararlar to‘g‘risidagi hisobot', sofp:'Balans (moliyaviy holat hisoboti)', ratios:'Koeffitsiyentlar tahlili', cashflow:'Pul oqimlari to‘g‘risidagi hisobot', groups:'Guruhlarning konsolidatsiyalangan hisoboti'};
+TOPICS.forEach(function(t){ t.uz = TOPIC_UZ[t.id]; });
 
 const SRC_LABEL = {
   rev:'Ревизия к мидтерму', sem1:'Семинар 1', sem2:'Семинар 2', sem3:'Семинар 3', sem4:'Семинар 4', sem5:'Семинар 5',
@@ -3242,6 +3259,15 @@ CASES.gp = {
 };
 
 var CASE_ORDER = ['st', 'co', 'ra', 'cf', 'gp'];
+var CASE_I18N = {
+  st:{t:['Sole trader: SoPL и баланс', 'Sole trader: SoPL va balans', 'Sole trader: SoPL and balance sheet'], s:['Section B · ревизия, вопрос 1 (Maralene)', 'Section B · reviziya, 1-savol (Maralene)', 'Section B · revision, question 1 (Maralene)']},
+  co:{t:['Компания: SoPL и баланс', 'Kompaniya: SoPL va balans', 'Company: SoPL and balance sheet'], s:['Section B · ревизия, вопрос 2 (Village Drivers Co)', 'Section B · reviziya, 2-savol (Village Drivers Co)', 'Section B · revision, question 2 (Village Drivers Co)']},
+  ra:{t:['Коэффициенты двух компаний', 'Ikki kompaniya koeffitsiyentlari', 'Ratios for two companies'], s:['Section B · ревизия, вопрос 4 (Mickey и Donald)', 'Section B · reviziya, 4-savol (Mickey va Donald)', 'Section B · revision, question 4 (Mickey and Donald)']},
+  cf:{t:['Cash flow statement (indirect)', 'Cash flow statement (bilvosita usul)', 'Cash flow statement (indirect method)'], s:['Section B · ревизия, вопрос 5 (Kosinski Company)', 'Section B · reviziya, 5-savol (Kosinski Company)', 'Section B · revision, question 5 (Kosinski Company)']},
+  gp:{t:['Консолидированный баланс', 'Konsolidatsiyalangan balans', 'Consolidated balance sheet'], s:['Section B · ревизия, вопрос 8 (Sun Co и Run Co)', 'Section B · reviziya, 8-savol (Sun Co va Run Co)', 'Section B · revision, question 8 (Sun Co and Run Co)']}
+};
+function caseTitleOf(cid){ var m = CASE_I18N[cid]; return m ? tr(m.t[0], m.t[1], m.t[2]) : ''; }
+function caseSrcOf(cid){ var m = CASE_I18N[cid]; return m ? tr(m.s[0], m.s[1], m.s[2]) : ''; }
 function caseData(cid, seed){
   var key = cid + ':' + seed;
   if (caseCache[key]) return caseCache[key];
@@ -3256,7 +3282,7 @@ function caseQ(cid, seed, k){
   var c = C.calc(d), st = C.steps[k](d, c, mkR(seed * 31 + k * 7 + 11)), n = C.steps.length;
   var intro = C.intro(d);
   return {id:'c:' + cid + ':' + seed + ':' + k, t:st.t, d:3, src:seed === 0 ? 'revf' : 'caseb', s:intro + '\n\n**' + st.s + '**', intro:intro, ask:st.s, o:st.o, a:st.a, e:st.e,
-    x:C.data(d), xs:k === n - 1 ? C.sol(d) : null, gen:true, cs:{id:cid, k:k, n:n, title:C.title}};
+    x:C.data(d), xs:k === n - 1 ? C.sol(d) : null, gen:true, cs:{id:cid, k:k, n:n, title:caseTitleOf(cid)}};
 }
 </script>
 <script>(function(){
@@ -3266,16 +3292,14 @@ function caseQ(cid, seed, k){
 var TMAP = {}; TOPICS.forEach(function(t){ TMAP[t.id] = t; });
 /* Two exams share one progress log per topic: the final covers all midterm topics plus weeks 6-10. */
 var EXAMS = {
-  midterm: {id:'midterm', ru:'Мидтерм', to:'к мидтерму', title:'Тренажёр к мидтерму', weeks:'недели 1–5',
+  midterm: {id:'midterm',
     topics:TOPICS.filter(function(t){ return !t.bonus && !t.fin; }), bonus:TOPICS.filter(function(t){ return t.bonus; }),
     mockPlan:{intro:2, reg:2, concepts:2, docs:2, equation:2, double:2, ledger:2, errors:1, inventory:2, depr:2, debts:1}, mockMin:60, diagPer:3,
-    rev:function(q){ return q.src === 'rev'; }, revLabel:'Официальная ревизия к мидтерму, с разбором',
-    sub:'20 MCQ × 3 балла + 2 задачи × 20 баллов · 2 часа · калькулятор можно'},
-  final: {id:'final', ru:'Файнал', to:'к файналу', title:'Тренажёр к файналу', weeks:'недели 1–10',
+    rev:function(q){ return q.src === 'rev'; }},
+  final: {id:'final',
     topics:TOPICS.slice(), bonus:[],
     mockPlan:{intro:1, reg:1, concepts:2, docs:1, equation:1, double:1, ledger:1, errors:1, inventory:1, depr:1, debts:1, accruals:1, sopl:1, sofp:1, ratios:1, cashflow:2, groups:2}, mockMin:90, diagPer:2,
-    rev:function(q){ return q.src === 'revf' || REVF_IDS.indexOf(q.id) >= 0; }, revLabel:'MCQ из ревизии к файналу, с разбором',
-    sub:'20 MCQ × 3 балла + 2 задачи × 20 баллов · 3 часа · калькулятор можно'}
+    rev:function(q){ return q.src === 'revf' || REVF_IDS.indexOf(q.id) >= 0; }}
 };
 function EX(){ return EXAMS[S.exam] || EXAMS.final; }
 function CORE(){ return EX().topics; }
@@ -3287,7 +3311,76 @@ var GEN_BY_TOPIC = {};
 Object.keys(GENS).forEach(function(g){ var t = GENS[g].t; (GEN_BY_TOPIC[t] = GEN_BY_TOPIC[t] || []).push(g); });
 var LETTERS = 'ABCD';
 var IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
-var LS_STATE = 'fa-trainer-v1', LS_SESS = 'fa-trainer-session-v1', LS_LAST = 'fa-trainer-last-v1', LS_THEME = 'fa-trainer-theme';
+var LS_STATE = 'fa-trainer-v1', LS_SESS = 'fa-trainer-session-v1', LS_LAST = 'fa-trainer-last-v1', LS_THEME = 'fa-trainer-theme', LS_LANG = 'fa-trainer-lang';
+
+/* ---------- words that depend on the language ---------- */
+function plural(n, one, few, many){ var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
+/* n + noun: Russian has three forms, Uzbek takes "ta" and no plural, English singular/plural */
+function cnt(n, ru, uz, en){ return n + ' ' + (LANG === 'uz' ? 'ta ' + uz : LANG === 'en' ? (n === 1 ? en[0] : en[1]) : plural(n, ru[0], ru[1], ru[2])); }
+function nQ(n){ return cnt(n, ['вопрос', 'вопроса', 'вопросов'], 'savol', ['question', 'questions']); }
+function exName(ex){ return ex.id === 'final' ? tr('Файнал', 'Final', 'Final') : tr('Мидтерм', 'Midterm', 'Midterm'); }
+function exTitle(ex){ return ex.id === 'final' ? tr('Тренажёр к файналу', 'Finalga tayyorgarlik', 'Final exam trainer') : tr('Тренажёр к мидтерму', 'Midtermga tayyorgarlik', 'Midterm trainer'); }
+function exReady(ex){ return ex.id === 'final' ? tr('Готовность к файналу', 'Finalga tayyorlik', 'Readiness for the final') : tr('Готовность к мидтерму', 'Midtermga tayyorlik', 'Readiness for the midterm'); }
+function exSub(ex){
+  var f = ex.id === 'final';
+  return tr('20 MCQ × 3 балла + 2 задачи × 20 баллов · ' + (f ? '3 часа' : '2 часа') + ' · калькулятор можно',
+            '20 MCQ × 3 ball + 2 masala × 20 ball · ' + (f ? '3 soat' : '2 soat') + ' · kalkulyator mumkin',
+            '20 MCQs × 3 marks + 2 questions × 20 marks · ' + (f ? '3 hours' : '2 hours') + ' · calculator allowed');
+}
+function exRevLabel(ex){
+  return ex.id === 'final' ? tr('MCQ из ревизии к файналу, с разбором', 'Final reviziyasidagi MCQ, tahlili bilan', 'MCQs from the final revision, with solutions')
+                           : tr('Официальная ревизия к мидтерму, с разбором', 'Midterm bo‘yicha rasmiy reviziya, tahlili bilan', 'The official midterm revision, with solutions');
+}
+function modeTitle(m){
+  return ({diag:tr('Диагностика', 'Diagnostika', 'Diagnostic test'), mock:tr('Пробный экзамен', 'Sinov imtihoni', 'Mock exam'), practice:tr('Тренировка', 'Mashq', 'Practice'),
+    mixed:tr('Тренировка по слабым местам', 'Zaif joylar bo‘yicha mashq', 'Practice on weak areas'), mistakes:tr('Работа над ошибками', 'Xatolar ustida ishlash', 'Mistakes review'),
+    revision:tr('Вопросы из ревизии', 'Reviziya savollari', 'Revision questions'), caseb:tr('Задача Section B', 'Section B masalasi', 'Section B question')})[m] || tr('Тест', 'Test', 'Test');
+}
+function sessTitle(o){
+  var t = modeTitle(o.mode);
+  if (o.caseId && CASES[o.caseId]) t += ' · ' + caseTitleOf(o.caseId) + (o.caseRev ? tr(' (как в ревизии)', ' (reviziyadagi raqamlar)', ' (revision figures)') : '');
+  return t;
+}
+function tName(t){ return tr(t.ru, t.uz, t.en); }
+function tSub(t){ return LANG === 'en' ? '' : t.en; }
+function lecTr(s){
+  if (LANG === 'ru') return s;
+  var en = LANG === 'en';
+  return s.replace(/Лекции/g, en ? 'Lectures' : 'Ma’ruzalar').replace(/Лекция/g, en ? 'Lecture' : 'Ma’ruza')
+    .replace(/Семинары/g, en ? 'Seminars' : 'Seminarlar').replace(/Семинар/g, 'Seminar')
+    .replace(/гл\. (\d+(?:–\d+)?)/g, en ? 'ch. $1' : '$1-bob').replace(/Неделя/g, en ? 'Week' : 'Hafta')
+    .replace(/ревизия к файналу/g, en ? 'final revision' : 'final reviziyasi').replace(/бонус/g, 'bonus');
+}
+function srcLabel(src){
+  var ru = SRC_LABEL[src] || '';
+  if (LANG === 'ru' || !ru) return ru;
+  var en = LANG === 'en';
+  var m = {rev:['Midterm reviziyasi', 'Midterm revision'], revf:['Final reviziyasi', 'Final revision'], new:['Yangi savol', 'New question'], gen:['Yangi raqamlar', 'New numbers'], caseb:['Section B masalasi', 'Section B question']};
+  if (m[src]) return m[src][en ? 1 : 0];
+  return ru.replace(/Семинар/, 'Seminar').replace(/Лекция/, en ? 'Lecture' : 'Ma’ruza');
+}
+function getLesson(t){ var L = LANG !== 'ru' && LESSONS_I18N[LANG] && LESSONS_I18N[LANG][t]; return L || LESSONS[t]; }
+function qExp(q){
+  if (!q) return '';
+  if (!q.gen && LANG !== 'ru' && E_I18N[LANG] && E_I18N[LANG][q.id]) return E_I18N[LANG][q.id];
+  return q.e;
+}
+
+/* ---------- language switch (a per-device preference) ---------- */
+var LANGS = [['uz', 'O‘zbekcha', 'UZ'], ['ru', 'Русский', 'RU'], ['en', 'English', 'EN']];
+function langSeg(compact){
+  return '<div class="seg lang" role="group" aria-label="' + tr('Язык', 'Til', 'Language') + '">' + LANGS.map(function(l){
+    var on = LANG === l[0];
+    return '<button class="' + (on ? 'on' : '') + '" data-act="set-lang" data-arg="' + l[0] + '" lang="' + l[0] + '" aria-pressed="' + on + '"' + (compact ? ' title="' + l[1] + '"' : '') + '>' + (compact ? l[2] : l[1]) + '</button>';
+  }).join('') + '</div>';
+}
+function setLang(l){
+  if (l !== 'ru' && l !== 'uz' && l !== 'en') return;
+  LANG = l; lsSet(LS_LANG, l);
+  try { document.documentElement.lang = l; } catch (e){}
+  genCache = {}; ui.explain = {}; ui.ask = {};
+  render();
+}
 
 /* ---------- light / dark theme (a per-device preference) ---------- */
 var HOST_THEME = window.FA_HOST_THEME !== undefined ? window.FA_HOST_THEME : document.documentElement.getAttribute('data-theme');
@@ -3307,17 +3400,18 @@ function isDark(){
 var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
 var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 function themeBtn(cls){
-  var d = isDark(), lbl = d ? 'Включить светлую тему' : 'Включить тёмную тему';
+  var d = isDark(), lbl = d ? tr('Включить светлую тему', 'Yorug‘ mavzuni yoqish', 'Switch to light theme') : tr('Включить тёмную тему', 'Qorong‘i mavzuni yoqish', 'Switch to dark theme');
   return '<button class="thbtn' + (cls ? ' ' + cls : '') + '" data-act="theme-toggle" aria-label="' + lbl + '" title="' + lbl + '">' + (d ? ICON_SUN : ICON_MOON) + '</button>';
 }
 function themeSeg(){
   var p = themePref();
-  return '<div class="row"><span class="muted small">Тема:</span><div class="seg" role="group" aria-label="Тема">' + [['auto', 'Авто'], ['light', 'Светлая'], ['dark', 'Тёмная']].map(function(o){
-    return '<button class="' + (p === o[0] ? 'on' : '') + '" data-act="theme-set" data-arg="' + o[0] + '" aria-pressed="' + (p === o[0]) + '">' + o[1] + '</button>';
-  }).join('') + '</div></div>';
+  return '<div class="row"><span class="muted small">' + tr('Тема:', 'Ko‘rinish:', 'Theme:') + '</span><div class="seg" role="group" aria-label="' + tr('Тема', 'Ko‘rinish', 'Theme') + '">' +
+    [['auto', tr('Авто', 'Avto', 'Auto')], ['light', tr('Светлая', 'Yorug‘', 'Light')], ['dark', tr('Тёмная', 'Qorong‘i', 'Dark')]].map(function(o){
+      return '<button class="' + (p === o[0] ? 'on' : '') + '" data-act="theme-set" data-arg="' + o[0] + '" aria-pressed="' + (p === o[0]) + '">' + o[1] + '</button>';
+    }).join('') + '</div></div>';
 }
 applyTheme();
-var MODE_TITLE = {diag:'Диагностика', mock:'Пробный экзамен', practice:'Тренировка', mixed:'Тренировка по слабым местам', mistakes:'Работа над ошибками', revision:'Вопросы из ревизии', caseb:'Задача Section B'};
+try { document.documentElement.lang = LANG; } catch (e){}
 
 /* ---------- helpers ---------- */
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -3338,10 +3432,10 @@ function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(
 function pct(x){ return Math.round(x * 100) + '%'; }
 function mmss(s){ var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
 function fmtDate(ts){
-  try { var d = new Date(ts); return d.toLocaleDateString('ru-RU', {day:'numeric', month:'short'}) + ', ' + d.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}); }
+  var loc = LANG === 'en' ? 'en-GB' : LANG === 'uz' ? 'uz-Latn-UZ' : 'ru-RU';
+  try { var d = new Date(ts); return d.toLocaleDateString(loc, {day:'numeric', month:'short'}) + ', ' + d.toLocaleTimeString(loc, {hour:'2-digit', minute:'2-digit'}); }
   catch (e){ return ''; }
 }
-function plural(n, one, few, many){ var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
 
 /* ---------- storage ---------- */
 function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e){ return null; } }
@@ -3378,7 +3472,10 @@ var sampleFn = null;
 /* ---------- account sync (per-person db doc) with browser fallback ---------- */
 var sync = {ref:null, mode:'pending', busy:false, dirty:false, timer:null, retried:false};
 function syncChip(){
-  var tx = {pending:'Подключаю сохранение…', cloud:'Прогресс сохраняется в твоём аккаунте', local:'Прогресс сохраняется в этом браузере', err:'Не удалось сохранить в аккаунт, сохраняю в браузере'}[sync.mode];
+  var tx = {pending:tr('Подключаю сохранение…', 'Saqlash ulanmoqda…', 'Connecting storage…'),
+    cloud:tr('Прогресс сохраняется в твоём аккаунте', 'Natijalar akkauntingda saqlanadi', 'Progress is saved to your account'),
+    local:tr('Прогресс сохраняется в этом браузере', 'Natijalar shu brauzerda saqlanadi', 'Progress is saved in this browser'),
+    err:tr('Не удалось сохранить в аккаунт, сохраняю в браузере', 'Akkauntga saqlab bo‘lmadi, brauzerda saqlanmoqda', 'Could not save to your account; saving in this browser')}[sync.mode];
   return '<span id="sync" class="sync sync-' + sync.mode + '">' + tx + '</span>';
 }
 function setSync(m){ sync.mode = m; var el = document.getElementById('sync'); if (el) el.outerHTML = syncChip(); }
@@ -3439,14 +3536,14 @@ function initSample(){
   c.use('sample').then(function(s){ if (s){ sampleFn = s; render(); } }).catch(function(){});
 }
 
-/* ---------- questions ---------- */
+/* ---------- questions (generated ones are cached per language) ---------- */
 var genCache = {};
 function genQ(g, seed){
-  var key = g + ':' + seed;
+  var key = LANG + '|' + g + ':' + seed;
   if (genCache[key]) return genCache[key];
   var G = GENS[g]; if (!G) return null;
   var r = G.f(mkR(seed));
-  var q = {id:'g:' + key, t:G.t, d:2, src:'gen', s:r.s, o:r.o, a:r.a, e:r.e, x:r.x || null, gen:true};
+  var q = {id:'g:' + g + ':' + seed, t:G.t, d:2, src:'gen', s:r.s, o:r.o, a:r.a, e:r.e, x:r.x || null, gen:true};
   genCache[key] = q;
   return q;
 }
@@ -3455,10 +3552,11 @@ function getQ(id){
   if (typeof id !== 'string') return null;
   if (id.indexOf('g:') === 0){ var p = id.split(':'); return genQ(p[1], Number(p[2])); }
   if (id.indexOf('c:') === 0){
-    if (genCache[id]) return genCache[id];
+    var key = LANG + '|' + id;
+    if (genCache[key]) return genCache[key];
     var c = id.split(':'), cq = null;
     try { cq = caseQ(c[1], Number(c[2]), Number(c[3])); } catch (e){ cq = null; }
-    if (cq) genCache[id] = cq;
+    if (cq) genCache[key] = cq;
     return cq;
   }
   return QMAP[id] || null;
@@ -3481,10 +3579,10 @@ function topicStats(t){
   return {m: n >= 2 ? sc / sw : null, n: n, all: all};
 }
 function level(m){
-  if (m === null) return {k:'none', t:'Нет данных'};
-  if (m < 0.55) return {k:'weak', t:'Слабо'};
-  if (m < 0.8) return {k:'mid', t:'Средне'};
-  return {k:'good', t:'Хорошо'};
+  if (m === null) return {k:'none', t:tr('Нет данных', 'Ma’lumot yo‘q', 'No data')};
+  if (m < 0.55) return {k:'weak', t:tr('Слабо', 'Zaif', 'Weak')};
+  if (m < 0.8) return {k:'mid', t:tr('Средне', 'O‘rtacha', 'Fair')};
+  return {k:'good', t:tr('Хорошо', 'Yaxshi', 'Good')};
 }
 function readiness(list){ list = list || CORE(); var s = 0; list.forEach(function(t){ var m = topicStats(t.id).m; s += m === null ? 0 : m; }); return list.length ? s / list.length : 0; }
 function mistakeIds(topic){
@@ -3560,7 +3658,7 @@ function pickMock(){
 function isExam(){ return !!sess && (sess.mode === 'diag' || sess.mode === 'mock'); }
 function startSession(mode, ids, extra){
   if (!(S.profile && S.profile.name)){
-    ui.regErr = 'Сначала представься: так результаты будут сохраняться в твоей истории.';
+    ui.regErr = tr('Сначала представься: так результаты будут сохраняться в твоей истории.', 'Avval ismingni yoz: shunda natijalar tarixingda saqlanadi.', 'Enter your name first, so your results are saved in your history.');
     go('home');
     var el = document.getElementById('reg-name'); if (el) el.focus();
     return;
@@ -3568,7 +3666,7 @@ function startSession(mode, ids, extra){
   ids = ids.filter(function(id){ return getQ(id); });
   if (!ids.length) return;
   var qs = ids.map(getQ);
-  sess = {mode:mode, title:MODE_TITLE[mode], exam:EX().id, ids:ids, perm:qs.map(permFor), ans:ids.map(function(){ return null; }), chk:ids.map(function(){ return false; }), i:0, start:Date.now(), limit:null, topic:null};
+  sess = {mode:mode, exam:EX().id, ids:ids, perm:qs.map(permFor), ans:ids.map(function(){ return null; }), chk:ids.map(function(){ return false; }), i:0, start:Date.now(), limit:null, topic:null};
   if (extra) Object.keys(extra).forEach(function(k){ sess[k] = extra[k]; });
   if (mode === 'mock' && S.settings.timer) sess.limit = EX().mockMin * 60;
   saveSess();
@@ -3586,7 +3684,7 @@ function finishSession(){
     var b = by[q.t] || (by[q.t] = [0, 0]); b[1]++; if (ok){ b[0]++; c++; } n++;
   });
   var ex = EXAMS[sess.exam] ? sess.exam : 'midterm';
-  var res = {mode:sess.mode, title:sess.title, exam:ex, topic:sess.topic || null, ts:Date.now(), n:n, c:c, by:by, items:items};
+  var res = {mode:sess.mode, caseId:sess.caseId || null, caseRev:!!sess.caseRev, exam:ex, topic:sess.topic || null, ts:Date.now(), n:n, c:c, by:by, items:items};
   if (sess.mode === 'diag') S.diag.push({ts:res.ts, exam:ex, n:n, c:c, by:by});
   if (sess.mode === 'mock') S.mock.push({ts:res.ts, exam:ex, n:n, c:c, by:by});
   if (S.diag.length > 20) S.diag.splice(0, S.diag.length - 20);
@@ -3596,53 +3694,65 @@ function finishSession(){
   sess = null; saveSess();
   if (n){ last = res; lsSet(LS_LAST, last); go('results'); } else go('home');
 }
-
 /* ---------- Claude explanations (viewer's own account, on request only) ---------- */
 function stripTags(h){ return String(h).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
 function tableText(x){
   if (!x) return '';
   var list = x.tbls || (x.tbl ? [x.tbl] : []);
-  return list.map(function(T){ return '\nТаблица к вопросу' + (T.cap ? ' (' + T.cap + ')' : '') + ':\n' + [T.h.join(' | ')].concat(T.r.map(function(r){ return r.join(' | '); })).join('\n'); }).join('\n');
+  return list.map(function(T){ return '\nTable' + (T.cap ? ' (' + T.cap + ')' : '') + ':\n' + [T.h.join(' | ')].concat(T.r.map(function(r){ return r.join(' | '); })).join('\n'); }).join('\n');
 }
+function langName(){ return LANG === 'uz' ? 'Uzbek (Latin script)' : LANG === 'en' ? 'English' : 'Russian'; }
 function explainPrompt(q, perm, chosen){
   var corr = perm.indexOf(q.a);
   var opts = perm.map(function(oi, k){ return LETTERS[k] + ') ' + q.o[oi]; }).join('\n');
   var wrong = chosen != null && chosen !== corr;
-  return 'Ты репетитор по курсу Financial Accounting (WIUT 4ACCN008C, уровень ACCA FA). Студент готовится ' + EX().to + ': вопросы на английском, объяснение нужно на русском.\n' +
-    'Объясни простыми словами и по шагам, почему правильный ответ именно такой' + (wrong ? ', и в чём ошибка варианта, который выбрал студент' : '') + '. Английские термины пиши в скобках, например «дебиторская задолженность (trade receivables)». Если есть расчёт, покажи каждый шаг с числами. В конце дай одно короткое правило, как не ошибиться в похожих вопросах. 120–220 слов, без приветствий и без таблиц.\n\n' +
-    'Вопрос:\n' + q.s + tableText(q.x) + '\n\nВарианты:\n' + opts + '\n\nПравильный ответ: ' + LETTERS[corr] + ') ' + q.o[q.a] + '\n' +
-    (wrong ? 'Ответ студента: ' + LETTERS[chosen] + ') ' + q.o[perm[chosen]] : (chosen == null ? 'Студент не ответил на этот вопрос.' : 'Студент ответил верно, но хочет понять глубже.')) +
-    '\nВерное объяснение из курса (опирайся на него): ' + q.e.replace(/\*\*/g, '');
+  var exEn = EX().id === 'final' ? 'the final exam' : 'the midterm';
+  if (LANG === 'ru'){
+    return 'Ты репетитор по курсу Financial Accounting (WIUT 4ACCN008C, уровень ACCA FA). Студент готовится к ' + (EX().id === 'final' ? 'файналу' : 'мидтерму') + ': вопросы на английском, объяснение нужно на русском.\n' +
+      'Объясни простыми словами и по шагам, почему правильный ответ именно такой' + (wrong ? ', и в чём ошибка варианта, который выбрал студент' : '') + '. Английские термины пиши в скобках, например «дебиторская задолженность (trade receivables)». Если есть расчёт, покажи каждый шаг с числами. В конце дай одно короткое правило, как не ошибиться в похожих вопросах. 120–220 слов, без приветствий и без таблиц.\n\n' +
+      'Вопрос:\n' + q.s + tableText(q.x) + '\n\nВарианты:\n' + opts + '\n\nПравильный ответ: ' + LETTERS[corr] + ') ' + q.o[q.a] + '\n' +
+      (wrong ? 'Ответ студента: ' + LETTERS[chosen] + ') ' + q.o[perm[chosen]] : (chosen == null ? 'Студент не ответил на этот вопрос.' : 'Студент ответил верно, но хочет понять глубже.')) +
+      '\nВерное объяснение из курса (опирайся на него): ' + qExp(q).replace(/\*\*/g, '');
+  }
+  return 'You are a tutor for the Financial Accounting course (WIUT 4ACCN008C, ACCA FA level). The student is preparing for ' + exEn + '. The questions are in English; write your explanation in ' + langName() + '.\n' +
+    'Explain simply and step by step why the correct answer is right' + (wrong ? ', and what is wrong with the option the student chose' : '') + '. ' + (LANG === 'uz' ? 'Put the English accounting terms in brackets, for example "debitorlik qarzi (trade receivables)". ' : '') + 'If there is a calculation, show every step with the numbers. Finish with one short rule for avoiding mistakes in similar questions. 120–220 words, no greetings and no tables.\n\n' +
+    'Question:\n' + q.s + tableText(q.x) + '\n\nOptions:\n' + opts + '\n\nCorrect answer: ' + LETTERS[corr] + ') ' + q.o[q.a] + '\n' +
+    (wrong ? 'Student’s answer: ' + LETTERS[chosen] + ') ' + q.o[perm[chosen]] : (chosen == null ? 'The student did not answer this question.' : 'The student answered correctly but wants to understand it better.')) +
+    '\nThe course’s explanation (base your answer on it): ' + qExp(q).replace(/\*\*/g, '');
 }
 function askPrompt(t, question){
-  var L = LESSONS[t], topic = TMAP[t];
+  var L = getLesson(t), topic = TMAP[t];
   var text = L.lead + '\n' + L.sections.map(function(s){ return s.h + ': ' + stripTags(s.html); }).join('\n');
-  return 'Ты репетитор по курсу Financial Accounting (WIUT 4ACCN008C, уровень ACCA FA). Ответь на вопрос студента по-русски, понятно и кратко (до 200 слов). Английские термины пиши в скобках. Если нужен пример, используй простые цифры и проводки Dr/Cr. Если вопрос не про финансовый учёт, мягко верни разговор к теме.\n\n' +
-    'Тема: ' + topic.en + ' (' + topic.ru + ')\nКонспект темы:\n' + text.slice(0, 6000) + '\n\nВопрос студента: ' + question;
+  if (LANG === 'ru'){
+    return 'Ты репетитор по курсу Financial Accounting (WIUT 4ACCN008C, уровень ACCA FA). Ответь на вопрос студента по-русски, понятно и кратко (до 200 слов). Английские термины пиши в скобках. Если нужен пример, используй простые цифры и проводки Dr/Cr. Если вопрос не про финансовый учёт, мягко верни разговор к теме.\n\n' +
+      'Тема: ' + topic.en + ' (' + topic.ru + ')\nКонспект темы:\n' + text.slice(0, 6000) + '\n\nВопрос студента: ' + question;
+  }
+  return 'You are a tutor for the Financial Accounting course (WIUT 4ACCN008C, ACCA FA level). Answer the student’s question in ' + langName() + ', clearly and briefly (up to 200 words).' + (LANG === 'uz' ? ' Put the English terms in brackets.' : '') + ' If an example helps, use simple numbers and Dr/Cr entries. If the question is not about financial accounting, gently bring the conversation back to the topic.\n\n' +
+    'Topic: ' + topic.en + '\nTopic notes:\n' + text.slice(0, 6000) + '\n\nStudent’s question: ' + question;
 }
 var HIDE_CODES = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
 function errText(code){
   if (code === 'cancelled') return '';
-  if (code === 'rate_limited') return 'Слишком много запросов подряд. Попробуй через минуту.';
-  if (HIDE_CODES.indexOf(code) >= 0) return 'Объяснения Claude недоступны на этой странице.';
-  if (code === 'session_expired') return 'Нужно заново войти в аккаунт Claude.';
-  if (code === 'refused') return 'Claude не стал отвечать на этот запрос. Попробуй переформулировать.';
-  return 'Не получилось получить ответ. Попробуй ещё раз.';
+  if (code === 'rate_limited') return tr('Слишком много запросов подряд. Попробуй через минуту.', 'So‘rovlar juda ko‘p. Bir daqiqadan keyin urinib ko‘r.', 'Too many requests in a row. Try again in a minute.');
+  if (HIDE_CODES.indexOf(code) >= 0) return tr('Объяснения Claude недоступны на этой странице.', 'Bu sahifada Claude tushuntirishlari mavjud emas.', 'Claude explanations are not available on this page.');
+  if (code === 'session_expired') return tr('Нужно заново войти в аккаунт Claude.', 'Claude akkauntiga qaytadan kirish kerak.', 'You need to sign in to Claude again.');
+  if (code === 'refused') return tr('Claude не стал отвечать на этот запрос. Попробуй переформулировать.', 'Claude bu so‘rovga javob bermadi. Boshqacha so‘rab ko‘r.', 'Claude declined this request. Try rephrasing it.');
+  return tr('Не получилось получить ответ. Попробуй ещё раз.', 'Javob olinmadi. Yana urinib ko‘r.', 'Could not get an answer. Please try again.');
 }
 function aiBox(st, stopAct, stopArg){
   if (!st) return '';
   var h = '';
-  if (st.busy && !st.text) h += '<p class="muted">Claude думает…</p>';
+  if (st.busy && !st.text) h += '<p class="muted">' + tr('Claude думает…', 'Claude o‘ylayapti…', 'Claude is thinking…') + '</p>';
   if (st.text) h += md(st.text);
-  if (st.busy) h += '<button class="btn small ghost" data-act="' + stopAct + '" data-arg="' + esc(stopArg) + '">Остановить</button>';
+  if (st.busy) h += '<button class="btn small ghost" data-act="' + stopAct + '" data-arg="' + esc(stopArg) + '">' + tr('Остановить', 'To‘xtatish', 'Stop') + '</button>';
   if (st.err) h += '<p class="err">' + esc(st.err) + '</p>';
-  return h ? '<div class="ai"><div class="ai-h">Claude объясняет</div>' + h + '</div>' : '';
+  return h ? '<div class="ai"><div class="ai-h">' + tr('Claude объясняет', 'Claude tushuntiradi', 'Claude explains') + '</div>' + h + '</div>' : '';
 }
 function runSample(st, prompt, opts, paint){
   st.busy = true; st.err = ''; st.text = ''; st.ctl = new AbortController(); paint();
   opts.signal = st.ctl.signal;
   opts.onText = function(u){ st.text = u.text; paint(); };
-  sampleFn(prompt, opts).then(function(res){ st.text = res.text; if (res.truncated) st.err = 'Ответ обрезан по длине.'; })
+  sampleFn(prompt, opts).then(function(res){ st.text = res.text; if (res.truncated) st.err = tr('Ответ обрезан по длине.', 'Javob uzunligi sababli qisqartirildi.', 'The answer was cut off for length.'); })
     .catch(function(e){
       st.text = (e && e.text) || (e && e.code === 'refused' ? '' : st.text);
       st.err = errText(e && e.code);
@@ -3670,7 +3780,7 @@ function toast(msg){
 function showCopyBox(text){
   var box = document.getElementById('copybox');
   if (!box){ box = document.createElement('div'); box.id = 'copybox'; box.className = 'copybox'; document.body.appendChild(box); }
-  box.innerHTML = '<p class="small">Автоматически скопировать не получилось. Выдели текст ниже и скопируй его вручную.</p><textarea readonly rows="7" aria-label="Текст для копирования"></textarea><div class="row"><button type="button" class="btn small ghost">Закрыть</button></div>';
+  box.innerHTML = '<p class="small">' + tr('Автоматически скопировать не получилось. Выдели текст ниже и скопируй его вручную.', 'Avtomatik nusxalab bo‘lmadi. Quyidagi matnni belgilab, qo‘lda nusxala.', 'Automatic copying did not work. Select the text below and copy it yourself.') + '</p><textarea readonly rows="7" aria-label="' + tr('Текст для копирования', 'Nusxalash uchun matn', 'Text to copy') + '"></textarea><div class="row"><button type="button" class="btn small ghost">' + tr('Закрыть', 'Yopish', 'Close') + '</button></div>';
   var ta = box.querySelector('textarea'); ta.value = text; box.hidden = false;
   box.querySelector('button').onclick = function(){ box.hidden = true; };
   try { ta.focus(); ta.select(); } catch (e){}
@@ -3678,15 +3788,15 @@ function showCopyBox(text){
 function copyText(text, okMsg){
   try {
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ toast(okMsg || 'Скопировано.'); }, function(){ showCopyBox(text); });
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg || tr('Скопировано.', 'Nusxalandi.', 'Copied.')); }, function(){ showCopyBox(text); });
       return;
     }
   } catch (e){}
   showCopyBox(text);
 }
 var AUTHOR = 'by Saidjonov Diyorbek';
-function whoLine(){ var p = S.profile || {}; return (p.name || 'Без имени') + (p.group ? ' (' + p.group + ')' : ''); }
-function histLabel(e, withExam){ return (withExam ? EXAMS[examOf(e)].ru + ' · ' : '') + (MODE_TITLE[e.mode] || 'Тест') + (e.topic && TMAP[e.topic] ? ' · ' + TMAP[e.topic].ru : ''); }
+function whoLine(){ var p = S.profile || {}; return (p.name || tr('Без имени', 'Ismsiz', 'No name')) + (p.group ? ' (' + p.group + ')' : ''); }
+function histLabel(e, withExam){ return (withExam ? exName(EXAMS[examOf(e)]) + ' · ' : '') + modeTitle(e.mode) + (e.topic && TMAP[e.topic] ? ' · ' + tName(TMAP[e.topic]) : ''); }
 function histRowX(e){ return histRow(e, true); }
 function histRow(e, withExam){
   return '<li><span class="hl">' + esc(histLabel(e, withExam)) + '</span><span class="muted small">' + fmtDate(e.ts) + '</span><b class="mono">' + e.c + '/' + e.n +
@@ -3694,32 +3804,32 @@ function histRow(e, withExam){
 }
 function stat(label, val){ return '<div class="stat"><span class="eyebrow">' + label + '</span><b class="mono">' + val + '</b></div>'; }
 function summaryText(kind){
-  var lines = ['Тренажёр FA ' + EX().to + ' (' + AUTHOR + ') · ' + whoLine()];
+  var lines = [exTitle(EX()) + ' (' + AUTHOR + ') · ' + whoLine()];
   if (kind === 'result' && last){
-    lines.push(last.title + (last.topic ? ' · ' + TMAP[last.topic].ru : '') + ', ' + fmtDate(last.ts) + ': ' + last.c + '/' + last.n + ' (' + pct(last.n ? last.c / last.n : 0) + ')' + (last.mode === 'mock' && last.n === 20 ? ', ' + last.c * 3 + ' из 60 баллов' : ''));
-    var weak = Object.keys(last.by).filter(function(t){ return last.by[t][0] / last.by[t][1] < 0.67; }).map(function(t){ return TMAP[t].ru; });
-    lines.push(weak.length ? 'Слабые темы: ' + weak.join(', ') : 'Слабых тем в этом тесте нет');
+    lines.push(sessTitle(last) + (last.topic ? ' · ' + tName(TMAP[last.topic]) : '') + ', ' + fmtDate(last.ts) + ': ' + last.c + '/' + last.n + ' (' + pct(last.n ? last.c / last.n : 0) + ')' + (last.mode === 'mock' && last.n === 20 ? ', ' + last.c * 3 + tr(' из 60 баллов', ' / 60 ball', ' of 60 marks') : ''));
+    var weak = Object.keys(last.by).filter(function(t){ return last.by[t][0] / last.by[t][1] < 0.67; }).map(function(t){ return tName(TMAP[t]); });
+    lines.push(weak.length ? tr('Слабые темы: ', 'Zaif mavzular: ', 'Weak topics: ') + weak.join(', ') : tr('Слабых тем в этом тесте нет', 'Bu testda zaif mavzular yo‘q', 'No weak topics in this test'));
   } else {
-    lines.push('Готовность: ' + pct(readiness()) + ' · ответов: ' + S.total.n + (S.total.n ? ', верных ' + pct(S.total.c / S.total.n) : ''));
-    CORE().forEach(function(t){ var s = topicStats(t.id); lines.push(t.n + '. ' + t.ru + ': ' + (s.m === null ? 'нет данных' : pct(s.m))); });
+    lines.push(tr('Готовность: ', 'Tayyorlik: ', 'Readiness: ') + pct(readiness()) + tr(' · ответов: ', ' · javoblar: ', ' · answers: ') + S.total.n + (S.total.n ? tr(', верных ', ', to‘g‘ri ', ', correct ') + pct(S.total.c / S.total.n) : ''));
+    CORE().forEach(function(t){ var s = topicStats(t.id); lines.push(t.n + '. ' + tName(t) + ': ' + (s.m === null ? tr('нет данных', 'ma’lumot yo‘q', 'no data') : pct(s.m))); });
     var lm = S.mock.filter(function(e){ return examOf(e) === EX().id; }).pop();
-    if (lm) lines.push('Последний пробный экзамен: ' + lm.c + '/' + lm.n + (lm.n === 20 ? ' (' + lm.c * 3 + '/60)' : ''));
+    if (lm) lines.push(tr('Последний пробный экзамен: ', 'Oxirgi sinov imtihoni: ', 'Last mock exam: ') + lm.c + '/' + lm.n + (lm.n === 20 ? ' (' + lm.c * 3 + '/60)' : ''));
   }
   return lines.join('\n');
 }
 function reportText(tg){
   var q = tg.q, ch = tg.chosen;
-  return 'Тренажёр FA (' + AUTHOR + ') · ошибка в вопросе ' + q.id + ' · ' + whoLine() + '\n' + (q.cs ? q.cs.title + ', шаг ' + (q.cs.k + 1) + ': ' + q.ask : q.s.split('\n')[0]).slice(0, 260) +
-    '\nМой ответ: ' + (ch != null ? LETTERS[ch] + ') ' + q.o[tg.perm[ch]] : 'нет') + '\nОтвет тренажёра: ' + q.o[q.a] + '\nЧто не так: ';
+  return tr('Тренажёр FA', 'FA trenajyori', 'FA trainer') + ' (' + AUTHOR + ') · ' + tr('ошибка в вопросе ', 'savoldagi xato ', 'error in question ') + q.id + ' · ' + whoLine() + '\n' + (q.cs ? q.cs.title + ', ' + tr('шаг ', 'qadam ', 'step ') + (q.cs.k + 1) + ': ' + q.ask : q.s.split('\n')[0]).slice(0, 260) +
+    '\n' + tr('Мой ответ: ', 'Mening javobim: ', 'My answer: ') + (ch != null ? LETTERS[ch] + ') ' + q.o[tg.perm[ch]] : tr('нет', 'yo‘q', 'none')) + '\n' + tr('Ответ тренажёра: ', 'Trenajyor javobi: ', 'Trainer’s answer: ') + q.o[q.a] + '\n' + tr('Что не так: ', 'Nima noto‘g‘ri: ', 'What is wrong: ');
 }
 function regCard(prof){
   var editing = !!prof.name;
-  return '<section class="next reg"><div class="eyebrow">' + (editing ? 'Профиль' : 'Добро пожаловать') + '</div>' +
-    '<p>' + (editing ? 'Измени имя или группу.' : 'Зарегистрируйся: напиши имя, и все твои результаты будут собираться в «Моём кабинете». У каждого своя история, другие её не видят.') + '</p>' +
-    '<div class="fields"><label for="reg-name">Имя<input id="reg-name" maxlength="40" autocomplete="given-name" value="' + esc(prof.name || '') + '" placeholder="Например, Азиз"></label>' +
-    '<label for="reg-group">Группа (необязательно)<input id="reg-group" maxlength="20" value="' + esc(prof.group || '') + '" placeholder="Например, CIFS 1"></label></div>' +
+  return '<section class="next reg"><div class="eyebrow">' + (editing ? tr('Профиль', 'Profil', 'Profile') : tr('Добро пожаловать', 'Xush kelibsan', 'Welcome')) + '</div>' +
+    '<p>' + (editing ? tr('Измени имя или группу.', 'Ism yoki guruhni o‘zgartir.', 'Change your name or group.') : tr('Зарегистрируйся: напиши имя, и все твои результаты будут собираться в «Моём кабинете». У каждого своя история, другие её не видят.', 'Ro‘yxatdan o‘t: ismingni yoz, shunda barcha natijalaring «Mening kabinetim»da to‘planadi. Har kimning o‘z tarixi bor, boshqalar uni ko‘rmaydi.', 'Sign up: enter your name and all your results will be collected in “My page”. Everyone has their own history; others cannot see it.')) + '</p>' +
+    '<div class="fields"><label for="reg-name">' + tr('Имя', 'Ism', 'Name') + '<input id="reg-name" maxlength="40" autocomplete="given-name" value="' + esc(prof.name || '') + '" placeholder="' + tr('Например, Азиз', 'Masalan, Aziz', 'For example, Aziz') + '"></label>' +
+    '<label for="reg-group">' + tr('Группа (необязательно)', 'Guruh (ixtiyoriy)', 'Group (optional)') + '<input id="reg-group" maxlength="20" value="' + esc(prof.group || '') + '" placeholder="' + tr('Например, CIFS 1', 'Masalan, CIFS 1', 'For example, CIFS 1') + '"></label></div>' +
     (ui.regErr ? '<p class="err">' + esc(ui.regErr) + '</p>' : '') +
-    '<div class="row">' + btn('register', editing ? 'Сохранить' : 'Начать') + (editing ? btn('cancel-profile', 'Отмена', null, 'ghost') : '') + '</div></section>';
+    '<div class="row">' + btn('register', editing ? tr('Сохранить', 'Saqlash', 'Save') : tr('Начать', 'Boshlash', 'Start')) + (editing ? btn('cancel-profile', tr('Отмена', 'Bekor qilish', 'Cancel'), null, 'ghost') : '') + '</div></section>';
 }
 
 /* ---------- view pieces ---------- */
@@ -3738,204 +3848,229 @@ function qTable(x){
     return (T.cap ? '<p class="tcap">' + esc(T.cap) + '</p>' : '') + '<div class="tw"><table class="' + cls + '"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
   }).join('');
 }
-function solBox(q){ return q && q.xs ? '<details class="sol" open><summary>Полное решение</summary>' + qTable(q.xs) + '</details>' : ''; }
+function solBox(q){ return q && q.xs ? '<details class="sol" open><summary>' + tr('Полное решение', 'To‘liq yechim', 'Full solution') + '</summary>' + qTable(q.xs) + '</details>' : ''; }
 function qBody(q){
   if (!q.cs) return '<div class="qstem">' + md(q.s) + '</div>' + qTable(q.x);
-  return '<div class="qstem">' + md(q.intro) + '</div><details class="cdata" open><summary>Данные задачи</summary>' + qTable(q.x) + '</details><div class="qstem ask">' + md('**' + q.ask + '**') + '</div>';
+  return '<div class="qstem">' + md(q.intro) + '</div><details class="cdata" open><summary>' + tr('Данные задачи', 'Masala ma’lumotlari', 'Question data') + '</summary>' + qTable(q.x) + '</details><div class="qstem ask">' + md('**' + q.ask + '**') + '</div>';
 }
-function caseTag(q){ return q.cs ? '<span class="tag rev">' + esc(q.cs.title) + ' · шаг ' + (q.cs.k + 1) + ' из ' + q.cs.n + '</span>' : ''; }
+function caseTag(q){ return q.cs ? '<span class="tag rev">' + esc(q.cs.title) + ' · ' + tr('шаг ' + (q.cs.k + 1) + ' из ' + q.cs.n, 'qadam ' + (q.cs.k + 1) + ' / ' + q.cs.n, 'step ' + (q.cs.k + 1) + ' of ' + q.cs.n) + '</span>' : ''; }
 function srcTag(q){
-  var label = SRC_LABEL[q.src] || '';
+  var label = srcLabel(q.src);
   return label ? '<span class="tag' + (q.src === 'rev' ? ' rev' : '') + '">' + esc(label) + '</span>' : '';
 }
-function dots(d){ return '<span class="dots" title="Сложность ' + d + ' из 3">' + '●●●'.slice(0, d) + '<span class="dim">' + '●●●'.slice(d) + '</span></span>'; }
-
+function dots(d){ return '<span class="dots" title="' + tr('Сложность ' + d + ' из 3', 'Qiyinlik: ' + d + ' / 3', 'Difficulty ' + d + ' of 3') + '">' + '●●●'.slice(0, d) + '<span class="dim">' + '●●●'.slice(d) + '</span></span>'; }
 /* ---------- views ---------- */
 function examCard(ex){
   var n = BANK.filter(function(q){ return inExam(q.t, ex); }).length;
   var any = ex.topics.some(function(t){ return topicStats(t.id).n >= 2; });
   var isF = ex.id === 'final';
   return '<button class="pick' + (isF ? ' pick-f' : '') + '" data-act="set-exam" data-arg="' + ex.id + '">' +
-    '<span class="k">' + (isF ? 'Недели 1–10 · 3 часа' : 'Недели 1–5 · 2 часа') + (isF ? ' <i class="new">новое</i>' : '') + '</span>' +
-    '<b>' + ex.ru + '</b>' +
-    '<span>' + (isF ? '17 тем: всё из мидтерма, плюс accruals, отчёт о прибылях и убытках, баланс, коэффициенты, cash flow statement и консолидация. Пошаговые задачи Section B.' : '11 тем: от пользователей отчётности до амортизации и резерва по долгам. Вопросы из ревизии к мидтерму.') + '</span>' +
-    '<span class="pm">' + n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов') + (isF ? ' + 5 задач Section B' : '') + (any ? ' · готовность ' + pct(readiness(ex.topics)) : '') + '</span></button>';
+    '<span class="k">' + (isF ? tr('Недели 1–10 · 3 часа', '1–10-haftalar · 3 soat', 'Weeks 1–10 · 3 hours') : tr('Недели 1–5 · 2 часа', '1–5-haftalar · 2 soat', 'Weeks 1–5 · 2 hours')) + (isF ? ' <i class="new">' + tr('новое', 'yangi', 'new') + '</i>' : '') + '</span>' +
+    '<b>' + exName(ex) + '</b>' +
+    '<span>' + (isF ? tr('17 тем: всё из мидтерма, плюс accruals, отчёт о прибылях и убытках, баланс, коэффициенты, cash flow statement и консолидация. Пошаговые задачи Section B.',
+                         '17 ta mavzu: midtermdagi hamma mavzular, shuningdek accruals, foyda va zararlar hisoboti, balans, koeffitsiyentlar, cash flow statement va konsolidatsiya. Section B uchun bosqichma-bosqich masalalar.',
+                         '17 topics: everything from the midterm, plus accruals, the statement of profit or loss, the statement of financial position, ratios, the cash flow statement and consolidation. Step-by-step Section B questions.')
+                    : tr('11 тем: от пользователей отчётности до амортизации и резерва по долгам. Вопросы из ревизии к мидтерму.',
+                         '11 ta mavzu: hisobot foydalanuvchilaridan amortizatsiya va shubhali qarzlar zaxirasigacha. Midterm reviziyasi savollari.',
+                         '11 topics: from the users of accounts to depreciation and the allowance for receivables. Questions from the midterm revision.')) + '</span>' +
+    '<span class="pm">' + nQ(n) + (isF ? tr(' + 5 задач Section B', ' + 5 ta Section B masalasi', ' + 5 Section B questions') : '') + (any ? tr(' · готовность ', ' · tayyorlik ', ' · readiness ') + pct(readiness(ex.topics)) : '') + '</span></button>';
 }
 function viewPick(){
-  var h = '<header class="top"><div class="hrow"><div class="eyebrow">Financial Accounting · 4ACCN008C · WIUT</div>' + themeBtn() + '</div><h1>Тренажёр FA: мидтерм и файнал</h1><p class="byline">' + AUTHOR + '</p>' +
-    '<p class="sub">К какому экзамену готовишься? Выбор можно поменять в любой момент вверху главной страницы.</p></header>';
+  var h = '<header class="top"><div class="hrow"><div class="eyebrow">Financial Accounting · 4ACCN008C · WIUT</div>' + themeBtn() + '</div><h1>' + tr('Тренажёр FA: мидтерм и файнал', 'FA trenajyori: midterm va final', 'FA trainer: midterm and final') + '</h1><p class="byline">' + AUTHOR + '</p>' +
+    '<div class="row">' + langSeg(false) + '</div>' +
+    '<p class="sub">' + tr('К какому экзамену готовишься? Выбор можно поменять в любой момент вверху главной страницы.', 'Qaysi imtihonga tayyorlanyapsan? Tanlovni istalgan vaqtda bosh sahifaning yuqori qismida o‘zgartirish mumkin.', 'Which exam are you preparing for? You can change this at any time at the top of the main page.') + '</p></header>';
   h += '<section class="picks">' + examCard(EXAMS.final) + examCard(EXAMS.midterm) + '</section>';
-  h += '<p class="note">Темы недель 1–5 входят в оба экзамена, поэтому прогресс по ним общий: всё, что ты решал к мидтерму, уже учтено в готовности к файналу.</p>';
-  if (S.exam) h += '<div class="row">' + btn('home', '← Вернуться', null, 'ghost') + '</div>';
+  h += '<p class="note">' + tr('Темы недель 1–5 входят в оба экзамена, поэтому прогресс по ним общий: всё, что ты решал к мидтерму, уже учтено в готовности к файналу.', '1–5-haftalar mavzulari ikkala imtihonga ham kiradi, shuning uchun ular bo‘yicha natijalar umumiy: midtermga yechgan hamma narsang finalga tayyorlikda hisobga olingan.', 'Weeks 1–5 are in both exams, so progress on them is shared: everything you did for the midterm already counts towards your final readiness.') + '</p>';
+  if (S.exam) h += '<div class="row">' + btn('home', tr('← Вернуться', '← Orqaga', '← Back'), null, 'ghost') + '</div>';
   return h;
 }
 function examSwitch(){
-  return '<div class="exsw" role="group" aria-label="Экзамен">' + ['midterm', 'final'].map(function(id){
+  return '<div class="exsw" role="group" aria-label="' + tr('Экзамен', 'Imtihon', 'Exam') + '">' + ['midterm', 'final'].map(function(id){
     var on = EX().id === id;
-    return '<button class="' + (on ? 'on' : '') + '" data-act="set-exam" data-arg="' + id + '" aria-pressed="' + on + '">' + EXAMS[id].ru + '</button>';
+    return '<button class="' + (on ? 'on' : '') + '" data-act="set-exam" data-arg="' + id + '" aria-pressed="' + on + '">' + exName(EXAMS[id]) + '</button>';
   }).join('') + '</div>';
 }
 function topicRow(t, note){
-  var s = topicStats(t.id);
-  return '<tr data-act="topic" data-arg="' + t.id + '" tabindex="0"><td class="num">' + t.n + '</td><td class="tn"><b>' + esc(t.ru) + '</b><span>' + esc(note || t.en) + '</span><span class="chip-inl">' + chip(s.m) + '</span></td><td class="col-status">' + chip(s.m) + '</td><td class="r">' + (s.m === null ? '—' : pct(s.m)) + bar(s.m) + '</td></tr>';
+  var s = topicStats(t.id), sub = note || tSub(t);
+  return '<tr data-act="topic" data-arg="' + t.id + '" tabindex="0"><td class="num">' + t.n + '</td><td class="tn"><b>' + esc(tName(t)) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '<span class="chip-inl">' + chip(s.m) + '</span></td><td class="col-status">' + chip(s.m) + '</td><td class="r">' + (s.m === null ? '—' : pct(s.m)) + bar(s.m) + '</td></tr>';
 }
-var CASE_DESC = {
-  st:'Cost of sales, амортизация, accruals и prepayments, net profit, капитал, current assets и current liabilities.',
-  co:'Revenue и cost of sales, распределение расходов по distribution и administration, finance cost, налог, дивиденды, retained earnings, баланс компании.',
-  ra:'ROCE, current и quick ratio, сроки оборота дебиторов и кредиторов, interest cover, gearing и письменный вывод.',
-  cf:'Изменения working capital, cash generated from operations, operating, investing и financing activities, проверка остатка денег.',
-  gp:'Goodwill, NCI, group retained earnings, консолидированные активы, внутригрупповые долги и equity.'
-};
+function caseDesc(cid){
+  return ({
+    st:tr('Cost of sales, амортизация, accruals и prepayments, net profit, капитал, current assets и current liabilities.', 'Cost of sales, amortizatsiya, accruals va prepayments, net profit, kapital, current assets va current liabilities.', 'Cost of sales, depreciation, accruals and prepayments, net profit, capital, current assets and current liabilities.'),
+    co:tr('Revenue и cost of sales, распределение расходов по distribution и administration, finance cost, налог, дивиденды, retained earnings, баланс компании.', 'Revenue va cost of sales, xarajatlarni distribution va administration bo‘yicha taqsimlash, finance cost, soliq, dividendlar, retained earnings, kompaniya balansi.', 'Revenue and cost of sales, splitting expenses between distribution and administration, finance cost, tax, dividends, retained earnings and the company balance sheet.'),
+    ra:tr('ROCE, current и quick ratio, сроки оборота дебиторов и кредиторов, interest cover, gearing и письменный вывод.', 'ROCE, current va quick ratio, debitor va kreditor qarzlarining aylanish muddatlari, interest cover, gearing va yozma xulosa.', 'ROCE, current and quick ratios, receivables and payables periods, interest cover, gearing and a written conclusion.'),
+    cf:tr('Изменения working capital, cash generated from operations, operating, investing и financing activities, проверка остатка денег.', 'Working capital o‘zgarishlari, cash generated from operations, operating, investing va financing activities, pul qoldig‘ini tekshirish.', 'Working capital changes, cash generated from operations, operating, investing and financing activities, and a check against the cash balance.'),
+    gp:tr('Goodwill, NCI, group retained earnings, консолидированные активы, внутригрупповые долги и equity.', 'Goodwill, NCI, group retained earnings, konsolidatsiyalangan aktivlar, guruh ichidagi qarzlar va equity.', 'Goodwill, NCI, group retained earnings, consolidated assets, intra-group balances and equity.')
+  })[cid];
+}
 function viewCases(){
-  var h = '<nav class="crumbs"><button class="link" data-act="home">← На главную</button></nav>';
-  h += '<header class="topic-h"><div class="eyebrow">Файнал · Section B · недели 7–10</div><h1>Задачи Section B</h1>' +
-       '<p class="en">Большая задача разбита на шаги: на каждом шаге один расчёт, сразу проверка и объяснение, а в конце полное решение в формате отчёта.</p></header>';
+  var h = '<nav class="crumbs"><button class="link" data-act="home">' + tr('← На главную', '← Bosh sahifa', '← Home') + '</button></nav>';
+  h += '<header class="topic-h"><div class="eyebrow">' + tr('Файнал · Section B · недели 7–10', 'Final · Section B · 7–10-haftalar', 'Final · Section B · weeks 7–10') + '</div><h1>' + tr('Задачи Section B', 'Section B masalalari', 'Section B questions') + '</h1>' +
+       '<p class="en">' + tr('Большая задача разбита на шаги: на каждом шаге один расчёт, сразу проверка и объяснение, а в конце полное решение в формате отчёта.', 'Katta masala qadamlarga bo‘lingan: har bir qadamda bitta hisob, darhol tekshiruv va tushuntirish, oxirida esa hisobot ko‘rinishidagi to‘liq yechim.', 'Each long question is split into steps: one calculation per step, checked and explained straight away, with the full solution in statement format at the end.') + '</p></header>';
   h += CASE_ORDER.map(function(cid){
     var C = CASES[cid], T = TMAP[C.topic];
-    return '<article class="sheet case"><div class="sheet-h"><h2>' + esc(C.title) + '</h2><span class="muted small">' + C.steps.length + ' ' + plural(C.steps.length, 'шаг', 'шага', 'шагов') + ' · ' + esc(T.ru) + '</span></div>' +
-      '<p>' + esc(CASE_DESC[cid]) + '</p><p class="muted small">' + esc(C.src) + '</p>' +
-      '<div class="row">' + btn('start-case', 'Как в ревизии', cid + ':0') + btn('start-case', 'Новые цифры', cid + ':new', 'ghost') + btn('topic', 'Урок', C.topic, 'small ghost') + '</div></article>';
+    return '<article class="sheet case"><div class="sheet-h"><h2>' + esc(caseTitleOf(cid)) + '</h2><span class="muted small">' + cnt(C.steps.length, ['шаг', 'шага', 'шагов'], 'qadam', ['step', 'steps']) + ' · ' + esc(tName(T)) + '</span></div>' +
+      '<p>' + esc(caseDesc(cid)) + '</p><p class="muted small">' + esc(caseSrcOf(cid)) + '</p>' +
+      '<div class="row">' + btn('start-case', tr('Как в ревизии', 'Reviziyadagidek', 'Revision figures'), cid + ':0') + btn('start-case', tr('Новые цифры', 'Yangi raqamlar', 'New numbers'), cid + ':new', 'ghost') + btn('topic', tr('Урок', 'Dars', 'Lesson'), C.topic, 'small ghost') + '</div></article>';
   }).join('');
-  h += '<p class="note">На экзамене оформляй ответ как в полном решении: заголовок отчёта, подписи строк и расчёты (workings). Тренажёр проверяет цифры шаг за шагом. Задачи 3, 6 и 7 из ревизии (Beta Max, Anderson, Ridge) разобраны в вопросах по темам 13 и 16.</p>';
+  h += '<p class="note">' + tr('На экзамене оформляй ответ как в полном решении: заголовок отчёта, подписи строк и расчёты (workings). Тренажёр проверяет цифры шаг за шагом. Задачи 3, 6 и 7 из ревизии (Beta Max, Anderson, Ridge) разобраны в вопросах по темам 13 и 16.',
+    'Imtihonda javobni to‘liq yechimdagidek rasmiylashtir: hisobot sarlavhasi, satr nomlari va hisob-kitoblar (workings). Trenajyor raqamlarni qadamma-qadam tekshiradi. Reviziyadagi 3, 6 va 7-masalalar (Beta Max, Anderson, Ridge) 13 va 16-mavzular savollarida tahlil qilingan.',
+    'In the exam, set out your answer like the full solution: statement heading, line labels and workings. The trainer checks the figures step by step. Revision questions 3, 6 and 7 (Beta Max, Anderson, Ridge) are covered by the questions in topics 13 and 16.') + '</p>';
   return h;
 }
 
 function viewHome(){
   var ex = EX(), isF = ex.id === 'final', prof = S.profile || {}, h = '';
-  h += '<header class="top"><div class="hrow"><div class="eyebrow">Financial Accounting · 4ACCN008C · WIUT</div><div class="hctl">' + examSwitch() + themeBtn() + '</div></div>' +
-       '<h1>' + ex.title + '</h1><p class="byline">' + AUTHOR + '</p>' +
-       '<p class="sub">' + ex.sub + '</p>' +
-       (prof.name && !ui.editProfile ? '<p class="hello">Привет, <b>' + esc(prof.name) + '</b>' + (prof.group ? ' · ' + esc(prof.group) : '') + ' · <button class="link" data-act="account">Мой кабинет</button></p>' : '') +
+  h += '<header class="top"><div class="hrow"><div class="eyebrow">Financial Accounting · 4ACCN008C · WIUT</div><div class="hctl">' + examSwitch() + langSeg(true) + themeBtn() + '</div></div>' +
+       '<h1>' + exTitle(ex) + '</h1><p class="byline">' + AUTHOR + '</p>' +
+       '<p class="sub">' + exSub(ex) + '</p>' +
+       (prof.name && !ui.editProfile ? '<p class="hello">' + tr('Привет', 'Salom', 'Hi') + ', <b>' + esc(prof.name) + '</b>' + (prof.group ? ' · ' + esc(prof.group) : '') + ' · <button class="link" data-act="account">' + tr('Мой кабинет', 'Mening kabinetim', 'My page') + '</button></p>' : '') +
        syncChip() + '</header>';
   if (!prof.name || ui.editProfile) h += regCard(prof);
 
   if (sess){
     var sx = EXAMS[sess.exam];
-    h += '<section class="next resume"><div class="eyebrow">Незаконченный тест' + (sx && sx.id !== ex.id ? ' · ' + sx.ru : '') + '</div><p><b>' + esc(sess.title) + (sess.topic ? ' · ' + esc(TMAP[sess.topic].ru) : '') + '</b>, вопрос ' + (sess.i + 1) + ' из ' + sess.ids.length + '.</p><div class="row">' + btn('resume', 'Продолжить') + btn('discard', 'Удалить тест', null, 'ghost') + '</div></section>';
+    h += '<section class="next resume"><div class="eyebrow">' + tr('Незаконченный тест', 'Tugallanmagan test', 'Unfinished test') + (sx && sx.id !== ex.id ? ' · ' + exName(sx) : '') + '</div><p><b>' + esc(sessTitle(sess)) + (sess.topic ? ' · ' + esc(tName(TMAP[sess.topic])) : '') + '</b>, ' + tr('вопрос ' + (sess.i + 1) + ' из ' + sess.ids.length, (sess.i + 1) + ' / ' + sess.ids.length + '-savol', 'question ' + (sess.i + 1) + ' of ' + sess.ids.length) + '.</p><div class="row">' + btn('resume', tr('Продолжить', 'Davom etish', 'Continue')) + btn('discard', tr('Удалить тест', 'Testni o‘chirish', 'Delete test'), null, 'ghost') + '</div></section>';
   }
 
   var core = CORE(), misN = mistakeIds().length;
   var hasDiag = S.hist.some(function(e){ return e.mode === 'diag' && examOf(e) === ex.id; });
   var newTopics = TOPICS.filter(function(t){ return t.fin; });
   if (!isF && !S.diag.length && !S.total.n){
-    h += '<section class="next"><div class="eyebrow">Шаг 1 из 3 · Диагностика</div><p>33 вопроса по всем 11 темам, примерно 30 минут. Правильные ответы покажу в конце, а потом составлю список твоих слабых тем.</p><div class="row">' + btn('start-diag', 'Начать диагностику') + '</div></section>';
+    h += '<section class="next"><div class="eyebrow">' + tr('Шаг 1 из 3 · Диагностика', '1-qadam (3 tadan) · Diagnostika', 'Step 1 of 3 · Diagnostic test') + '</div><p>' + tr('33 вопроса по всем 11 темам, примерно 30 минут. Правильные ответы покажу в конце, а потом составлю список твоих слабых тем.', 'Barcha 11 mavzu bo‘yicha 33 ta savol, taxminan 30 daqiqa. To‘g‘ri javoblarni oxirida ko‘rsataman, keyin zaif mavzularing ro‘yxatini tuzaman.', '33 questions on all 11 topics, about 30 minutes. I show the correct answers at the end, then list your weak topics.') + '</p><div class="row">' + btn('start-diag', tr('Начать диагностику', 'Diagnostikani boshlash', 'Start the diagnostic')) + '</div></section>';
   } else if (isF && !hasDiag && !newTopics.some(function(t){ return topicStats(t.id).all; })){
-    h += '<section class="next"><div class="eyebrow">Шаг 1 · Диагностика к файналу</div><p>34 вопроса, по 2 на каждую из 17 тем, примерно 35 минут. Правильные ответы покажу в конце, а потом составлю список слабых тем. Темы недель 7–10 новые: если ты их ещё не повторял, начни с урока.</p><div class="row">' + btn('start-diag', 'Начать диагностику') + btn('topic', 'Сначала урок: ' + TMAP.sopl.ru, 'sopl', 'ghost') + '</div></section>';
+    h += '<section class="next"><div class="eyebrow">' + tr('Шаг 1 · Диагностика к файналу', '1-qadam · Final diagnostikasi', 'Step 1 · Final diagnostic test') + '</div><p>' + tr('34 вопроса, по 2 на каждую из 17 тем, примерно 35 минут. Правильные ответы покажу в конце, а потом составлю список слабых тем. Темы недель 7–10 новые: если ты их ещё не повторял, начни с урока.', '34 ta savol, 17 ta mavzuning har biriga 2 tadan, taxminan 35 daqiqa. To‘g‘ri javoblarni oxirida ko‘rsataman, keyin zaif mavzular ro‘yxatini tuzaman. 7–10-haftalar mavzulari yangi: hali takrorlamagan bo‘lsang, darsdan boshla.', '34 questions, 2 on each of the 17 topics, about 35 minutes. I show the correct answers at the end, then list your weak topics. Weeks 7–10 are new: if you have not revised them yet, start with a lesson.') + '</p><div class="row">' + btn('start-diag', tr('Начать диагностику', 'Diagnostikani boshlash', 'Start the diagnostic')) + btn('topic', tr('Сначала урок: ', 'Avval dars: ', 'Lesson first: ') + tName(TMAP.sopl), 'sopl', 'ghost') + '</div></section>';
   } else {
     var ranked = core.map(function(t){ return {t:t, s:topicStats(t.id)}; }).sort(function(a, b){ return (a.s.m === null ? -1 : a.s.m) - (b.s.m === null ? -1 : b.s.m); });
     var w = ranked[0];
     if (w.s.m === null || w.s.m < 0.8){
-      h += '<section class="next"><div class="eyebrow">Следующий шаг</div><p>Слабее всего сейчас: <b>' + esc(w.t.ru) + '</b>' + (w.s.m === null ? ' (ещё нет ответов)' : ', ' + pct(w.s.m)) + '. Прочитай урок (5–10 минут) и реши 10 вопросов по теме.</p><div class="row">' + btn('topic', 'Открыть урок', w.t.id) + btn('start-topic', 'Сразу тренировка', w.t.id, 'ghost') + '</div>' +
-           (misN ? '<p class="muted small">Ещё ' + misN + ' ' + plural(misN, 'вопрос ждёт', 'вопроса ждут', 'вопросов ждут') + ' в «Работе над ошибками».</p>' : '') + '</section>';
+      h += '<section class="next"><div class="eyebrow">' + tr('Следующий шаг', 'Keyingi qadam', 'Next step') + '</div><p>' + tr('Слабее всего сейчас: ', 'Hozir eng zaif mavzu: ', 'Your weakest topic now: ') + '<b>' + esc(tName(w.t)) + '</b>' + (w.s.m === null ? tr(' (ещё нет ответов)', ' (hali javoblar yo‘q)', ' (no answers yet)') : ', ' + pct(w.s.m)) + '. ' + tr('Прочитай урок (5–10 минут) и реши 10 вопросов по теме.', 'Darsni o‘qi (5–10 daqiqa) va mavzu bo‘yicha 10 ta savol yech.', 'Read the lesson (5–10 minutes) and answer 10 questions on it.') + '</p><div class="row">' + btn('topic', tr('Открыть урок', 'Darsni ochish', 'Open the lesson'), w.t.id) + btn('start-topic', tr('Сразу тренировка', 'Darhol mashq', 'Practise now'), w.t.id, 'ghost') + '</div>' +
+           (misN ? '<p class="muted small">' + tr('Ещё ' + misN + ' ' + plural(misN, 'вопрос ждёт', 'вопроса ждут', 'вопросов ждут') + ' в «Работе над ошибками».', '«Xatolar ustida ishlash»da yana ' + misN + ' ta savol kutyapti.', misN + ' more ' + (misN === 1 ? 'question is' : 'questions are') + ' waiting in “Mistakes review”.') + '</p>' : '') + '</section>';
     } else {
-      h += '<section class="next"><div class="eyebrow">Все темы на 80% и выше</div><p>Проверь себя в условиях экзамена: 20 вопросов за ' + ex.mockMin + ' минут, ответы в конце.' + (isF ? ' И реши задачи Section B с новыми цифрами.' : '') + '</p><div class="row">' + btn('start-mock', 'Пробный экзамен') + (isF ? btn('cases', 'Задачи Section B', null, 'ghost') : '') + '</div></section>';
+      h += '<section class="next"><div class="eyebrow">' + tr('Все темы на 80% и выше', 'Barcha mavzular 80% va undan yuqori', 'All topics at 80% or above') + '</div><p>' + tr('Проверь себя в условиях экзамена: 20 вопросов за ' + ex.mockMin + ' минут, ответы в конце.', 'O‘zingni imtihon sharoitida sinab ko‘r: ' + ex.mockMin + ' daqiqada 20 ta savol, javoblar oxirida.', 'Test yourself under exam conditions: 20 questions in ' + ex.mockMin + ' minutes, answers at the end.') + (isF ? tr(' И реши задачи Section B с новыми цифрами.', ' Section B masalalarini yangi raqamlar bilan ham yech.', ' And do the Section B questions with new numbers.') : '') + '</p><div class="row">' + btn('start-mock', tr('Пробный экзамен', 'Sinov imtihoni', 'Mock exam')) + (isF ? btn('cases', tr('Задачи Section B', 'Section B masalalari', 'Section B questions'), null, 'ghost') : '') + '</div></section>';
     }
   }
 
   var ready = readiness(), table;
+  var head = '<div class="sheet-h"><h2>' + tr('Пробный баланс знаний', 'Bilimlarning sinov balansi', 'Your knowledge trial balance') + '</h2><span class="muted small">' + tr('по последним 10 ответам в каждой теме · нажми на тему, чтобы открыть урок', 'har bir mavzudagi oxirgi 10 ta javob bo‘yicha · darsni ochish uchun mavzuni bos', 'based on your last 10 answers per topic · tap a topic to open its lesson') + '</span></div>';
+  var thead = '<thead><tr><th>№</th><th>' + tr('Тема', 'Mavzu', 'Topic') + '</th><th class="col-status">' + tr('Статус', 'Holat', 'Status') + '</th><th class="r">' + tr('Освоено', 'Natija', 'Mastered') + '</th></tr></thead>';
   if (isF){
     var oldT = core.filter(function(t){ return !t.fin; }), newT = core.filter(function(t){ return t.fin; });
-    table = '<tbody><tr class="grp"><td colspan="4">Недели 1–6 · только Section A</td></tr>' + oldT.map(function(t){ return topicRow(t); }).join('') +
-      '<tr class="grp"><td colspan="4">Недели 7–10 · Section A и Section B</td></tr>' + newT.map(function(t){ return topicRow(t); }).join('') + '</tbody>' +
-      '<tfoot><tr><td></td><td>Готовность к файналу</td><td class="col-status"></td><td class="r">' + pct(ready) + '</td></tr></tfoot>';
-    h += '<section class="sheet"><div class="sheet-h"><h2>Пробный баланс знаний</h2><span class="muted small">по последним 10 ответам в каждой теме · нажми на тему, чтобы открыть урок</span></div>' +
-         '<div class="tw"><table class="tbt"><thead><tr><th>№</th><th>Тема</th><th class="col-status">Статус</th><th class="r">Освоено</th></tr></thead>' + table + '</table></div>' +
-         '<p class="muted small">Темы Section B (недели 7–10): ' + pct(readiness(newT)) + ' · темы недель 1–6: ' + pct(readiness(oldT)) + '</p></section>';
+    table = '<tbody><tr class="grp"><td colspan="4">' + tr('Недели 1–6 · только Section A', '1–6-haftalar · faqat Section A', 'Weeks 1–6 · Section A only') + '</td></tr>' + oldT.map(function(t){ return topicRow(t); }).join('') +
+      '<tr class="grp"><td colspan="4">' + tr('Недели 7–10 · Section A и Section B', '7–10-haftalar · Section A va Section B', 'Weeks 7–10 · Section A and Section B') + '</td></tr>' + newT.map(function(t){ return topicRow(t); }).join('') + '</tbody>' +
+      '<tfoot><tr><td></td><td>' + exReady(ex) + '</td><td class="col-status"></td><td class="r">' + pct(ready) + '</td></tr></tfoot>';
+    h += '<section class="sheet">' + head + '<div class="tw"><table class="tbt">' + thead + table + '</table></div>' +
+         '<p class="muted small">' + tr('Темы Section B (недели 7–10): ', 'Section B mavzulari (7–10-haftalar): ', 'Section B topics (weeks 7–10): ') + pct(readiness(newT)) + tr(' · темы недель 1–6: ', ' · 1–6-haftalar mavzulari: ', ' · weeks 1–6 topics: ') + pct(readiness(oldT)) + '</p></section>';
   } else {
     var bt = ex.bonus[0], bs = topicStats(bt.id);
-    var bonusRow = '<tr class="bonus" data-act="topic" data-arg="' + bt.id + '" tabindex="0"><td class="num">' + bt.n + '</td><td class="tn"><b>' + esc(bt.ru) + '</b><span>Бонус: неделя 6, в ревизии к мидтерму нет</span></td><td class="col-status">' + chip(bs.m) + '</td><td class="r">' + (bs.m === null ? '—' : pct(bs.m)) + '</td></tr>';
-    h += '<section class="sheet"><div class="sheet-h"><h2>Пробный баланс знаний</h2><span class="muted small">по последним 10 ответам в каждой теме · нажми на тему, чтобы открыть урок</span></div>' +
-         '<div class="tw"><table class="tbt"><thead><tr><th>№</th><th>Тема</th><th class="col-status">Статус</th><th class="r">Освоено</th></tr></thead><tbody>' + core.map(function(t){ return topicRow(t); }).join('') + '</tbody>' +
-         '<tfoot><tr><td></td><td>Готовность к мидтерму</td><td class="col-status"></td><td class="r">' + pct(ready) + '</td></tr></tfoot></table></div>' +
+    var bonusRow = '<tr class="bonus" data-act="topic" data-arg="' + bt.id + '" tabindex="0"><td class="num">' + bt.n + '</td><td class="tn"><b>' + esc(tName(bt)) + '</b><span>' + tr('Бонус: неделя 6, в ревизии к мидтерму нет', 'Bonus: 6-hafta, midterm reviziyasida yo‘q', 'Bonus: week 6, not in the midterm revision') + '</span></td><td class="col-status">' + chip(bs.m) + '</td><td class="r">' + (bs.m === null ? '—' : pct(bs.m)) + '</td></tr>';
+    h += '<section class="sheet">' + head + '<div class="tw"><table class="tbt">' + thead + '<tbody>' + core.map(function(t){ return topicRow(t); }).join('') + '</tbody>' +
+         '<tfoot><tr><td></td><td>' + exReady(ex) + '</td><td class="col-status"></td><td class="r">' + pct(ready) + '</td></tr></tfoot></table></div>' +
          '<div class="tw"><table class="tbt bonus-t"><tbody>' + bonusRow + '</tbody></table></div></section>';
   }
 
-  var revN = BANK.filter(ex.rev).length;
+  var revN = BANK.filter(ex.rev).length, diagN = ex.diagPer * core.length;
   h += '<section class="actions' + (isF ? ' six' : '') + '">' +
-    '<button class="tile" data-act="start-mixed"><span class="k">10 вопросов</span><b>По слабым местам</b><span>Больше вопросов из тем, где ты ошибаешься</span></button>' +
-    '<button class="tile" data-act="start-mistakes"' + (misN ? '' : ' disabled') + '><span class="k">' + misN + ' ' + plural(misN, 'вопрос', 'вопроса', 'вопросов') + '</span><b>Работа над ошибками</b><span>' + (misN ? 'Вопросы, на которые ты ответил неверно' : 'Пока ошибок нет') + '</span></button>' +
-    '<button class="tile" data-act="start-mock"><span class="k">20 MCQ · ' + (S.settings.timer ? ex.mockMin + ' мин' : 'без таймера') + '</span><b>Пробный экзамен</b><span>Как Section A: ответы в конце, баллы из 60</span></button>' +
-    (isF ? '<button class="tile" data-act="cases"><span class="k">5 задач · по шагам</span><b>Задачи Section B</b><span>SoPL и баланс, коэффициенты, cash flow, консолидация</span></button>' : '') +
-    '<button class="tile" data-act="start-revision"><span class="k">' + revN + ' ' + plural(revN, 'вопрос', 'вопроса', 'вопросов') + '</span><b>Вопросы из ревизии</b><span>' + ex.revLabel + '</span></button>' +
-    '<button class="tile" data-act="start-diag"><span class="k">' + (ex.diagPer * core.length) + ' ' + plural(ex.diagPer * core.length, 'вопрос', 'вопроса', 'вопросов') + '</span><b>' + (hasDiag ? 'Повторить диагностику' : 'Диагностика') + '</b><span>По ' + ex.diagPer + ' вопроса на каждую тему</span></button>' +
+    '<button class="tile" data-act="start-mixed"><span class="k">' + nQ(10) + '</span><b>' + tr('По слабым местам', 'Zaif joylar bo‘yicha', 'Weak areas') + '</b><span>' + tr('Больше вопросов из тем, где ты ошибаешься', 'Xato qiladigan mavzularingdan ko‘proq savollar', 'More questions from the topics where you make mistakes') + '</span></button>' +
+    '<button class="tile" data-act="start-mistakes"' + (misN ? '' : ' disabled') + '><span class="k">' + nQ(misN) + '</span><b>' + tr('Работа над ошибками', 'Xatolar ustida ishlash', 'Mistakes review') + '</b><span>' + (misN ? tr('Вопросы, на которые ты ответил неверно', 'Noto‘g‘ri javob bergan savollaring', 'Questions you answered wrongly') : tr('Пока ошибок нет', 'Hozircha xatolar yo‘q', 'No mistakes yet')) + '</span></button>' +
+    '<button class="tile" data-act="start-mock"><span class="k">20 MCQ · ' + (S.settings.timer ? ex.mockMin + tr(' мин', ' daq', ' min') : tr('без таймера', 'taymersiz', 'no timer')) + '</span><b>' + tr('Пробный экзамен', 'Sinov imtihoni', 'Mock exam') + '</b><span>' + tr('Как Section A: ответы в конце, баллы из 60', 'Section A kabi: javoblar oxirida, 60 balldan', 'Like Section A: answers at the end, marks out of 60') + '</span></button>' +
+    (isF ? '<button class="tile" data-act="cases"><span class="k">' + tr('5 задач · по шагам', '5 ta masala · qadamma-qadam', '5 questions · step by step') + '</span><b>' + tr('Задачи Section B', 'Section B masalalari', 'Section B questions') + '</b><span>' + tr('SoPL и баланс, коэффициенты, cash flow, консолидация', 'SoPL va balans, koeffitsiyentlar, cash flow, konsolidatsiya', 'SoPL and balance sheet, ratios, cash flow, consolidation') + '</span></button>' : '') +
+    '<button class="tile" data-act="start-revision"><span class="k">' + nQ(revN) + '</span><b>' + tr('Вопросы из ревизии', 'Reviziya savollari', 'Revision questions') + '</b><span>' + exRevLabel(ex) + '</span></button>' +
+    '<button class="tile" data-act="start-diag"><span class="k">' + nQ(diagN) + '</span><b>' + (hasDiag ? tr('Повторить диагностику', 'Diagnostikani takrorlash', 'Repeat the diagnostic') : tr('Диагностика', 'Diagnostika', 'Diagnostic test')) + '</b><span>' + tr('По ' + ex.diagPer + ' вопроса на каждую тему', 'Har bir mavzuga ' + ex.diagPer + ' tadan savol', ex.diagPer + ' questions on each topic') + '</span></button>' +
     '</section>';
 
   var mine = S.hist.filter(function(e){ return examOf(e) === ex.id; }), recent = mine.slice(-5).reverse();
   if (recent.length || S.total.n){
-    h += '<section class="sheet"><div class="sheet-h"><h2>Последние результаты · ' + ex.ru.toLowerCase() + '</h2><div class="row">' + (last ? btn('results', 'Последний разбор', null, 'small ghost') : '') + btn('account', 'Вся история', null, 'small ghost') + '</div></div>' +
-      '<p class="muted small">Всего ответов (оба экзамена): ' + S.total.n + (S.total.n ? ', верных ' + pct(S.total.c / S.total.n) : '') + '</p>' +
-      (recent.length ? '<ul class="hist">' + recent.map(function(e){ return histRow(e); }).join('') + '</ul>' : '<p class="muted small">Тестов ' + ex.to + ' пока не было.</p>') +
+    h += '<section class="sheet"><div class="sheet-h"><h2>' + tr('Последние результаты', 'Oxirgi natijalar', 'Recent results') + ' · ' + exName(ex) + '</h2><div class="row">' + (last ? btn('results', tr('Последний разбор', 'Oxirgi tahlil', 'Last review'), null, 'small ghost') : '') + btn('account', tr('Вся история', 'Butun tarix', 'Full history'), null, 'small ghost') + '</div></div>' +
+      '<p class="muted small">' + tr('Всего ответов (оба экзамена): ', 'Jami javoblar (ikkala imtihon): ', 'Total answers (both exams): ') + S.total.n + (S.total.n ? tr(', верных ', ', to‘g‘ri ', ', correct ') + pct(S.total.c / S.total.n) : '') + '</p>' +
+      (recent.length ? '<ul class="hist">' + recent.map(function(e){ return histRow(e); }).join('') + '</ul>' : '<p class="muted small">' + tr('Тестов по этому экзамену пока не было.', 'Bu imtihon bo‘yicha hali testlar bo‘lmagan.', 'No tests for this exam yet.') + '</p>') +
       '</section>';
   }
 
-  var linkNote = '<p><b>Если тебе прислали ссылку:</b> зарегистрируйся вверху страницы (без имени тесты не начнутся), пройди диагностику и тренируйся. Все результаты собираются в «Моём кабинете». ' + (IN_CLAUDE ? 'История хранится на этом устройстве, а если у тебя есть право редактировать тренажёр, то в твоём аккаунте Claude и на всех твоих устройствах.' : 'История хранится в этом браузере на этом устройстве, поэтому занимайся с одного и того же телефона или ноутбука.') + ' Кнопка «Скопировать результат» готовит текст для автора тренажёра или чата группы. Если в вопросе ошибка, нажми «Ошибка в вопросе?» рядом с ним.</p>';
+  var linkNote = '<p><b>' + tr('Если тебе прислали ссылку:', 'Agar senga havola yuborishgan bo‘lsa:', 'If someone sent you the link:') + '</b> ' +
+    tr('зарегистрируйся вверху страницы (без имени тесты не начнутся), пройди диагностику и тренируйся. Все результаты собираются в «Моём кабинете». ', 'sahifaning yuqorisida ro‘yxatdan o‘t (ismsiz testlar boshlanmaydi), diagnostikadan o‘t va mashq qil. Barcha natijalar «Mening kabinetim»da to‘planadi. ', 'sign up at the top of the page (tests will not start without a name), take the diagnostic test and practise. All your results are collected in “My page”. ') +
+    (IN_CLAUDE ? tr('История хранится на этом устройстве, а если у тебя есть право редактировать тренажёр, то в твоём аккаунте Claude и на всех твоих устройствах.', 'Tarix shu qurilmada saqlanadi, agar trenajyorni tahrirlash huquqing bo‘lsa, Claude akkauntingda va barcha qurilmalaringda ham saqlanadi.', 'Your history is kept on this device, and if you can edit the trainer, in your Claude account on all your devices.')
+               : tr('История хранится в этом браузере на этом устройстве, поэтому занимайся с одного и того же телефона или ноутбука.', 'Tarix shu qurilmadagi shu brauzerda saqlanadi, shuning uchun bitta telefon yoki noutbukdan shug‘ullan.', 'Your history is kept in this browser on this device, so practise on the same phone or laptop.')) + ' ' +
+    tr('Кнопка «Скопировать результат» готовит текст для автора тренажёра или чата группы. Если в вопросе ошибка, нажми «Ошибка в вопросе?» рядом с ним.', '«Natijani nusxalash» tugmasi trenajyor muallifi yoki guruh chati uchun matn tayyorlaydi. Savolda xato bo‘lsa, yonidagi «Savolda xato bormi?» tugmasini bos.', 'The “Copy result” button prepares a message for the author or your group chat. If a question has an error, press “Error in this question?” next to it.') + '</p>';
+  var claudeNote = sampleFn ? '<p class="muted small">' + tr('Кнопка «Объяснить подробнее» спрашивает Claude от твоего аккаунта и тратит твой лимит сообщений. Нажимай, когда объяснения в разборе мало.', '«Batafsil tushuntirish» tugmasi Claude’dan sening akkaunting nomidan so‘raydi va xabarlar limitingni sarflaydi. Tahlildagi tushuntirish yetarli bo‘lmaganda bos.', 'The “Explain in more detail” button asks Claude from your account and uses your message limit. Use it when the explanation in the review is not enough.') + '</p>' : '';
   if (isF){
-    h += '<details class="sheet about"><summary>Как устроен файнал и как заниматься</summary><div class="about-b">' +
-      '<p><b>Файнал:</b> 3 часа, закрытая книга, проходит в assessment week. Section A — 20 MCQ по 3 балла (60) по <b>всем</b> темам недель 1–10. Section B — 2 открытые задачи по 20 баллов (40) по неделям 7–10. Все вопросы обязательны. Нужен калькулятор, только чёрная или синяя ручка (карандаш и стираемые ручки нельзя). Все ответы и черновики — в answer book, черновик зачеркни. Проверь student ID: с ошибкой можно получить 0 баллов.</p>' +
-      '<p><b>Время:</b> около 4–5 минут на MCQ (≈ 90 минут на Section A) и примерно по 45 минут на каждую задачу Section B.</p>' +
-      '<p><b>Section B в ревизии к файналу:</b> SoPL и баланс sole trader (Maralene), SoPL и баланс компании (Village Drivers, Beta Max), коэффициенты двух компаний с выводами (Mickey и Donald), cash flow statement косвенным методом (Kosinski, Anderson, Ridge), goodwill, NCI и консолидированный баланс (Sun и Run). В разделе «Задачи Section B» их можно решить по шагам с цифрами из ревизии или с новыми цифрами.</p>' +
+    h += '<details class="sheet about"><summary>' + tr('Как устроен файнал и как заниматься', 'Final qanday tuzilgan va qanday tayyorlanish kerak', 'How the final works and how to prepare') + '</summary><div class="about-b">' +
+      '<p><b>' + tr('Файнал:', 'Final:', 'Final:') + '</b> ' + tr('3 часа, закрытая книга, проходит в assessment week. Section A — 20 MCQ по 3 балла (60) по <b>всем</b> темам недель 1–10. Section B — 2 открытые задачи по 20 баллов (40) по неделям 7–10. Все вопросы обязательны. Нужен калькулятор, только чёрная или синяя ручка (карандаш и стираемые ручки нельзя). Все ответы и черновики — в answer book, черновик зачеркни. Проверь student ID: с ошибкой можно получить 0 баллов.',
+        '3 soat, yopiq kitob, assessment week davomida o‘tadi. Section A — 1–10-haftalarning <b>barcha</b> mavzulari bo‘yicha 3 balldan 20 ta MCQ (60). Section B — 7–10-haftalar bo‘yicha 20 balldan 2 ta ochiq masala (40). Barcha savollar majburiy. Kalkulyator kerak, faqat qora yoki ko‘k ruchka (qalam va o‘chiriladigan ruchkalar mumkin emas). Barcha javoblar va qoralamalar answer bookka yoziladi, qoralamani chizib qo‘y. Student IDni tekshir: xato bo‘lsa, 0 ball olish mumkin.',
+        '3 hours, closed book, held in assessment week. Section A: 20 MCQs × 3 marks (60) on <b>all</b> topics from weeks 1–10. Section B: 2 open questions × 20 marks (40) on weeks 7–10. All questions are compulsory. Bring a calculator; black or blue pen only (no pencils or erasable pens). All answers and rough work go in the answer book; cross out rough work. Check your student ID: if it is wrong you may get 0 marks.') + '</p>' +
+      '<p><b>' + tr('Время:', 'Vaqt:', 'Timing:') + '</b> ' + tr('около 4–5 минут на MCQ (≈ 90 минут на Section A) и примерно по 45 минут на каждую задачу Section B.', 'har bir MCQ uchun taxminan 4–5 daqiqa (Section A uchun ≈ 90 daqiqa) va Section B ning har bir masalasiga taxminan 45 daqiqa.', 'about 4–5 minutes per MCQ (≈ 90 minutes for Section A) and about 45 minutes for each Section B question.') + '</p>' +
+      '<p><b>' + tr('Section B в ревизии к файналу:', 'Final reviziyasidagi Section B:', 'Section B in the final revision:') + '</b> ' + tr('SoPL и баланс sole trader (Maralene), SoPL и баланс компании (Village Drivers, Beta Max), коэффициенты двух компаний с выводами (Mickey и Donald), cash flow statement косвенным методом (Kosinski, Anderson, Ridge), goodwill, NCI и консолидированный баланс (Sun и Run). В разделе «Задачи Section B» их можно решить по шагам с цифрами из ревизии или с новыми цифрами.',
+        'sole trader SoPL va balansi (Maralene), kompaniya SoPL va balansi (Village Drivers, Beta Max), ikki kompaniya koeffitsiyentlari va xulosalar (Mickey va Donald), bilvosita usulda cash flow statement (Kosinski, Anderson, Ridge), goodwill, NCI va konsolidatsiyalangan balans (Sun va Run). «Section B masalalari» bo‘limida ularni reviziyadagi yoki yangi raqamlar bilan qadamma-qadam yechish mumkin.',
+        'sole trader SoPL and balance sheet (Maralene), company SoPL and balance sheet (Village Drivers, Beta Max), ratios for two companies with comments (Mickey and Donald), the cash flow statement by the indirect method (Kosinski, Anderson, Ridge), goodwill, NCI and the consolidated balance sheet (Sun and Run). In “Section B questions” you can work through them step by step with the revision figures or new numbers.') + '</p>' +
       linkNote +
-      '<ol><li>Пройди диагностику к файналу.</li><li>Прочитай уроки новых тем (13–17) и реши по 10 вопросов. В расчётных вопросах цифры каждый раз новые: запомнить ответы не получится, придётся понять метод.</li><li>Реши каждую задачу Section B: сначала «как в ревизии», потом с новыми цифрами.</li><li>Раз в день открывай «Работу над ошибками»; старые темы повторяй через «По слабым местам».</li><li>За 1–2 дня до экзамена реши пробный экзамен (20 MCQ за 90 минут).</li></ol>' +
-      (sampleFn ? '<p class="muted small">Кнопка «Объяснить подробнее» спрашивает Claude от твоего аккаунта и тратит твой лимит сообщений. Нажимай, когда объяснения в разборе мало.</p>' : '') +
-      '</div></details>';
+      '<ol>' + tr('<li>Пройди диагностику к файналу.</li><li>Прочитай уроки новых тем (13–17) и реши по 10 вопросов. В расчётных вопросах цифры каждый раз новые: запомнить ответы не получится, придётся понять метод.</li><li>Реши каждую задачу Section B: сначала «как в ревизии», потом с новыми цифрами.</li><li>Раз в день открывай «Работу над ошибками»; старые темы повторяй через «По слабым местам».</li><li>За 1–2 дня до экзамена реши пробный экзамен (20 MCQ за 90 минут).</li>',
+        '<li>Final diagnostikasidan o‘t.</li><li>Yangi mavzular (13–17) darslarini o‘qi va har biri bo‘yicha 10 tadan savol yech. Hisob-kitob savollarida raqamlar har safar yangi: javoblarni yodlab bo‘lmaydi, usulni tushunish kerak.</li><li>Har bir Section B masalasini yech: avval «reviziyadagidek», keyin yangi raqamlar bilan.</li><li>Har kuni «Xatolar ustida ishlash»ni och; eski mavzularni «Zaif joylar bo‘yicha» orqali takrorla.</li><li>Imtihondan 1–2 kun oldin sinov imtihonini yech (90 daqiqada 20 ta MCQ).</li>',
+        '<li>Take the final diagnostic test.</li><li>Read the lessons for the new topics (13–17) and answer 10 questions on each. Calculation questions get new numbers every time, so you cannot memorise answers; you have to understand the method.</li><li>Work through every Section B question: first with the revision figures, then with new numbers.</li><li>Open “Mistakes review” once a day; revise older topics with “Weak areas”.</li><li>1–2 days before the exam, sit the mock exam (20 MCQs in 90 minutes).</li>') + '</ol>' +
+      claudeNote + '</div></details>';
   } else {
-    h += '<details class="sheet about"><summary>Как устроен мидтерм и как заниматься</summary><div class="about-b">' +
-      '<p><b>Мидтерм:</b> 2 часа, закрытая книга. Section A — 20 MCQ по 3 балла (60). Section B — 2 открытые задачи по 20 баллов (40). Нужен калькулятор, только чёрная или синяя ручка, все ответы и черновики — в answer book. Проверь, что student ID написан верно.</p>' +
-      '<p><b>Время:</b> около 3 минут на MCQ (час на Section A) и по 30 минут на каждую задачу Section B.</p>' +
-      '<p><b>Section B в ревизии:</b> таблица форм бизнеса (sole trader, partnership, corporation) с плюсами и минусами; T-счета с закрытием (balance c/d и b/d); trial balance; cost of sales; амортизация и carrying amount; таблица allowance for receivables по годам. Расчётные вопросы здесь тренируют те же шаги.</p>' +
+    h += '<details class="sheet about"><summary>' + tr('Как устроен мидтерм и как заниматься', 'Midterm qanday tuzilgan va qanday tayyorlanish kerak', 'How the midterm works and how to prepare') + '</summary><div class="about-b">' +
+      '<p><b>' + tr('Мидтерм:', 'Midterm:', 'Midterm:') + '</b> ' + tr('2 часа, закрытая книга. Section A — 20 MCQ по 3 балла (60). Section B — 2 открытые задачи по 20 баллов (40). Нужен калькулятор, только чёрная или синяя ручка, все ответы и черновики — в answer book. Проверь, что student ID написан верно.',
+        '2 soat, yopiq kitob. Section A — 3 balldan 20 ta MCQ (60). Section B — 20 balldan 2 ta ochiq masala (40). Kalkulyator kerak, faqat qora yoki ko‘k ruchka, barcha javoblar va qoralamalar answer bookka yoziladi. Student ID to‘g‘ri yozilganini tekshir.',
+        '2 hours, closed book. Section A: 20 MCQs × 3 marks (60). Section B: 2 open questions × 20 marks (40). Bring a calculator; black or blue pen only; all answers and rough work go in the answer book. Check that your student ID is correct.') + '</p>' +
+      '<p><b>' + tr('Время:', 'Vaqt:', 'Timing:') + '</b> ' + tr('около 3 минут на MCQ (час на Section A) и по 30 минут на каждую задачу Section B.', 'har bir MCQ uchun taxminan 3 daqiqa (Section A uchun bir soat) va Section B ning har bir masalasiga 30 daqiqa.', 'about 3 minutes per MCQ (an hour for Section A) and 30 minutes for each Section B question.') + '</p>' +
+      '<p><b>' + tr('Section B в ревизии:', 'Reviziyadagi Section B:', 'Section B in the revision:') + '</b> ' + tr('таблица форм бизнеса (sole trader, partnership, corporation) с плюсами и минусами; T-счета с закрытием (balance c/d и b/d); trial balance; cost of sales; амортизация и carrying amount; таблица allowance for receivables по годам. Расчётные вопросы здесь тренируют те же шаги.',
+        'biznes shakllari jadvali (sole trader, partnership, corporation), afzallik va kamchiliklari bilan; yopiladigan T-hisoblar (balance c/d va b/d); trial balance; cost of sales; amortizatsiya va carrying amount; yillar bo‘yicha allowance for receivables jadvali. Bu yerdagi hisob savollari aynan shu qadamlarni mashq qildiradi.',
+        'a table of business forms (sole trader, partnership, corporation) with pros and cons; T-accounts balanced off (balance c/d and b/d); the trial balance; cost of sales; depreciation and carrying amount; an allowance for receivables table by year. The calculation questions here train the same steps.') + '</p>' +
       linkNote +
-      '<ol><li>Пройди диагностику.</li><li>По каждой слабой теме: урок, потом 10 вопросов. В расчётных темах цифры каждый раз новые, поэтому запомнить ответы не получится, придётся понять метод.</li><li>Раз в день открывай «Работу над ошибками».</li><li>За 1–2 дня до теста реши пробный экзамен.</li></ol>' +
-      (sampleFn ? '<p class="muted small">Кнопка «Объяснить подробнее» спрашивает Claude от твоего аккаунта и тратит твой лимит сообщений. Нажимай, когда объяснения в разборе мало.</p>' : '') +
-      '</div></details>';
+      '<ol>' + tr('<li>Пройди диагностику.</li><li>По каждой слабой теме: урок, потом 10 вопросов. В расчётных темах цифры каждый раз новые, поэтому запомнить ответы не получится, придётся понять метод.</li><li>Раз в день открывай «Работу над ошибками».</li><li>За 1–2 дня до теста реши пробный экзамен.</li>',
+        '<li>Diagnostikadan o‘t.</li><li>Har bir zaif mavzu bo‘yicha: dars, keyin 10 ta savol. Hisob mavzularida raqamlar har safar yangi, shuning uchun javoblarni yodlab bo‘lmaydi, usulni tushunish kerak.</li><li>Har kuni «Xatolar ustida ishlash»ni och.</li><li>Testdan 1–2 kun oldin sinov imtihonini yech.</li>',
+        '<li>Take the diagnostic test.</li><li>For each weak topic: the lesson, then 10 questions. Calculation topics get new numbers every time, so you cannot memorise answers; you have to understand the method.</li><li>Open “Mistakes review” once a day.</li><li>1–2 days before the test, sit the mock exam.</li>') + '</ol>' +
+      claudeNote + '</div></details>';
   }
 
-  h += '<section class="settings">' + themeSeg() + '<div class="row">' +
-    '<button class="link" data-act="toggle-timer">Таймер в пробном экзамене: <b>' + (S.settings.timer ? 'включён' : 'выключен') + '</b></button>' +
-    '<button class="link" data-act="pick-exam">Выбор экзамена</button>' +
-    (ui.confirmReset ? '' : '<button class="link danger" data-act="reset-ask">Сбросить прогресс</button>') + '</div>' +
-    (ui.confirmReset ? '<div class="confirm"><p>Удалить все ответы, историю и статистику (для мидтерма и файнала)? Это нельзя отменить.</p><div class="row">' + btn('reset-yes', 'Да, сбросить', null, 'danger') + btn('reset-no', 'Отмена', null, 'ghost') + '</div></div>' : '') +
-    '<p class="muted small">' + (isF ? 'Вопросы собраны из лекций 1–10, семинаров, workshops, ревизий к мидтерму и файналу и учебников Kaplan, BPP и Dyson. Пометки «Ревизия к мидтерму» и «Ревизия к файналу» — вопросы из официальных ревизий.' : 'Вопросы собраны из лекций 1–5, семинаров, workshops, ревизии к мидтерму и учебников Kaplan и BPP. Пометка «Ревизия к мидтерму» — вопрос из официальной ревизии.') + '</p>' +
-    '<p class="byline foot">Тренажёр FA ' + ex.to + ' · ' + AUTHOR + '</p></section>';
+  h += '<section class="settings"><div class="row"><span class="muted small">' + tr('Язык:', 'Til:', 'Language:') + '</span>' + langSeg(false) + '</div>' + themeSeg() + '<div class="row">' +
+    '<button class="link" data-act="toggle-timer">' + tr('Таймер в пробном экзамене: ', 'Sinov imtihonida taymer: ', 'Mock exam timer: ') + '<b>' + (S.settings.timer ? tr('включён', 'yoqilgan', 'on') : tr('выключен', 'o‘chirilgan', 'off')) + '</b></button>' +
+    '<button class="link" data-act="pick-exam">' + tr('Выбор экзамена', 'Imtihonni tanlash', 'Choose exam') + '</button>' +
+    (ui.confirmReset ? '' : '<button class="link danger" data-act="reset-ask">' + tr('Сбросить прогресс', 'Natijalarni o‘chirish', 'Reset progress') + '</button>') + '</div>' +
+    (ui.confirmReset ? '<div class="confirm"><p>' + tr('Удалить все ответы, историю и статистику (для мидтерма и файнала)? Это нельзя отменить.', 'Barcha javoblar, tarix va statistikani (midterm va final uchun) o‘chirasanmi? Buni qaytarib bo‘lmaydi.', 'Delete all answers, history and statistics (for both the midterm and the final)? This cannot be undone.') + '</p><div class="row">' + btn('reset-yes', tr('Да, сбросить', 'Ha, o‘chirish', 'Yes, reset'), null, 'danger') + btn('reset-no', tr('Отмена', 'Bekor qilish', 'Cancel'), null, 'ghost') + '</div></div>' : '') +
+    '<p class="muted small">' + (isF ? tr('Вопросы собраны из лекций 1–10, семинаров, workshops, ревизий к мидтерму и файналу и учебников Kaplan, BPP и Dyson. Пометки «Ревизия к мидтерму» и «Ревизия к файналу» — вопросы из официальных ревизий.', 'Savollar 1–10-ma’ruzalar, seminarlar, workshoplar, midterm va final reviziyalari hamda Kaplan, BPP va Dyson darsliklaridan olingan. «Midterm reviziyasi» va «Final reviziyasi» belgilari — rasmiy reviziyalardagi savollar.', 'Questions come from lectures 1–10, seminars, workshops, the midterm and final revisions and the Kaplan, BPP and Dyson textbooks. Tags “Midterm revision” and “Final revision” mark questions from the official revisions.')
+                                     : tr('Вопросы собраны из лекций 1–5, семинаров, workshops, ревизии к мидтерму и учебников Kaplan и BPP. Пометка «Ревизия к мидтерму» — вопрос из официальной ревизии.', 'Savollar 1–5-ma’ruzalar, seminarlar, workshoplar, midterm reviziyasi hamda Kaplan va BPP darsliklaridan olingan. «Midterm reviziyasi» belgisi — rasmiy reviziyadagi savol.', 'Questions come from lectures 1–5, seminars, workshops, the midterm revision and the Kaplan and BPP textbooks. The “Midterm revision” tag marks a question from the official revision.')) + '</p>' +
+    '<p class="byline foot">' + exTitle(ex) + ' · ' + AUTHOR + '</p></section>';
   return h;
 }
 
 function viewAccount(){
   var p = S.profile || {};
-  var h = '<nav class="crumbs"><button class="link" data-act="home">← На главную</button></nav>';
-  h += '<header class="topic-h"><div class="eyebrow">Мой кабинет</div><h1>' + esc(p.name || 'Без имени') + '</h1>' +
-       (p.group ? '<p class="en">Группа ' + esc(p.group) + '</p>' : '') +
-       (ui.editProfile ? '' : '<div class="row">' + btn('edit-profile', 'Изменить имя и группу', null, 'small ghost') + '</div>') + '</header>';
+  var h = '<nav class="crumbs"><button class="link" data-act="home">' + tr('← На главную', '← Bosh sahifa', '← Home') + '</button></nav>';
+  h += '<header class="topic-h"><div class="eyebrow">' + tr('Мой кабинет', 'Mening kabinetim', 'My page') + '</div><h1>' + esc(p.name || tr('Без имени', 'Ismsiz', 'No name')) + '</h1>' +
+       (p.group ? '<p class="en">' + tr('Группа ', 'Guruh ', 'Group ') + esc(p.group) + '</p>' : '') +
+       (ui.editProfile ? '' : '<div class="row">' + btn('edit-profile', tr('Изменить имя и группу', 'Ism va guruhni o‘zgartirish', 'Change name and group'), null, 'small ghost') + '</div>') + '</header>';
   if (ui.editProfile || !p.name) h += regCard(p);
   h += '<p class="note">' + (sync.mode === 'cloud'
-    ? 'История сохраняется в твоём аккаунте Claude: она будет на любом устройстве, где ты войдёшь в Claude и откроешь тренажёр.'
-    : 'История сохраняется на этом устройстве, в этом браузере. На другом устройстве её не будет, а если очистить данные браузера, она пропадёт.') + '</p>';
+    ? tr('История сохраняется в твоём аккаунте Claude: она будет на любом устройстве, где ты войдёшь в Claude и откроешь тренажёр.', 'Tarix Claude akkauntingda saqlanadi: Claude’ga kirib trenajyorni ochgan har qanday qurilmada bo‘ladi.', 'Your history is saved in your Claude account: it will be on any device where you sign in to Claude and open the trainer.')
+    : tr('История сохраняется на этом устройстве, в этом браузере. На другом устройстве её не будет, а если очистить данные браузера, она пропадёт.', 'Tarix shu qurilmada, shu brauzerda saqlanadi. Boshqa qurilmada u bo‘lmaydi, brauzer ma’lumotlari tozalansa, yo‘qoladi.', 'Your history is saved on this device, in this browser. It will not be on other devices, and it disappears if you clear the browser data.')) + '</p>';
   var mocks = S.hist.filter(function(e){ return e.mode === 'mock' && e.n === 20 && examOf(e) === EX().id; });
   var best = mocks.reduce(function(b, e){ return !b || e.c > b.c ? e : b; }, null);
-  h += '<section class="stats">' + stat('Готовность ' + EX().to, pct(readiness())) + stat('Ответов', S.total.n) +
-       stat('Верных', S.total.n ? pct(S.total.c / S.total.n) : '—') + stat('Лучший пробный', best ? best.c * 3 + '/60' : '—') + '</section>';
-  h += '<p class="muted small">Готовность: мидтерм ' + pct(readiness(EXAMS.midterm.topics)) + ' · файнал ' + pct(readiness(EXAMS.final.topics)) + '. «Лучший пробный» — для экзамена, выбранного сейчас (' + EX().ru.toLowerCase() + ').</p>';
-  h += '<section class="sheet"><div class="sheet-h"><h2>История результатов</h2>' + btn('copy-progress', 'Скопировать мой прогресс', null, 'small ghost') + '</div>' +
-       (S.hist.length ? '<p class="muted small">Пройдено тестов: ' + S.hist.length + '</p><ul class="hist">' + S.hist.slice().reverse().map(histRowX).join('') + '</ul>'
-                      : '<p class="muted">Пока пусто. Пройди диагностику или любую тренировку, и результат появится здесь.</p>') + '</section>';
-  h += '<div class="row">' + btn('home', 'К темам и тестам') + (S.hist.length ? '' : btn('start-diag', 'Начать диагностику', null, 'ghost')) + '</div>';
+  h += '<section class="stats">' + stat(exReady(EX()), pct(readiness())) + stat(tr('Ответов', 'Javoblar', 'Answers'), S.total.n) +
+       stat(tr('Верных', 'To‘g‘ri', 'Correct'), S.total.n ? pct(S.total.c / S.total.n) : '—') + stat(tr('Лучший пробный', 'Eng yaxshi sinov', 'Best mock'), best ? best.c * 3 + '/60' : '—') + '</section>';
+  h += '<p class="muted small">' + tr('Готовность: мидтерм ', 'Tayyorlik: midterm ', 'Readiness: midterm ') + pct(readiness(EXAMS.midterm.topics)) + tr(' · файнал ', ' · final ', ' · final ') + pct(readiness(EXAMS.final.topics)) + '. ' + tr('«Лучший пробный» — для экзамена, выбранного сейчас (', '«Eng yaxshi sinov» — hozir tanlangan imtihon uchun (', '“Best mock” is for the exam selected now (') + exName(EX()) + ').</p>';
+  h += '<section class="sheet"><div class="sheet-h"><h2>' + tr('История результатов', 'Natijalar tarixi', 'Results history') + '</h2>' + btn('copy-progress', tr('Скопировать мой прогресс', 'Natijalarimni nusxalash', 'Copy my progress'), null, 'small ghost') + '</div>' +
+       (S.hist.length ? '<p class="muted small">' + tr('Пройдено тестов: ', 'Topshirilgan testlar: ', 'Tests taken: ') + S.hist.length + '</p><ul class="hist">' + S.hist.slice().reverse().map(histRowX).join('') + '</ul>'
+                      : '<p class="muted">' + tr('Пока пусто. Пройди диагностику или любую тренировку, и результат появится здесь.', 'Hozircha bo‘sh. Diagnostika yoki istalgan mashqdan o‘t, natija shu yerda paydo bo‘ladi.', 'Nothing yet. Take the diagnostic test or any practice, and the result will appear here.') + '</p>') + '</section>';
+  h += '<div class="row">' + btn('home', tr('К темам и тестам', 'Mavzular va testlarga', 'To topics and tests')) + (S.hist.length ? '' : btn('start-diag', tr('Начать диагностику', 'Diagnostikani boshlash', 'Start the diagnostic'), null, 'ghost')) + '</div>';
   h += '<p class="byline foot">' + AUTHOR + '</p>';
   return h;
 }
 
 function viewTopic(t){
-  var T = TMAP[t], L = LESSONS[t], s = topicStats(t), misN = mistakeIds(t).length;
-  var h = '<nav class="crumbs"><button class="link" data-act="home">← Все темы</button></nav>';
+  var T = TMAP[t], L = getLesson(t), s = topicStats(t), misN = mistakeIds(t).length;
+  var h = '<nav class="crumbs"><button class="link" data-act="home">' + tr('← Все темы', '← Barcha mavzular', '← All topics') + '</button></nav>';
   var isF = EX().id === 'final';
-  h += '<header class="topic-h"><div class="eyebrow">Тема ' + T.n + ' · ' + esc(isF && T.lecF ? T.lecF : T.lec) + (T.fin && !isF ? ' · тема файнала' : '') + '</div><h1>' + esc(T.ru) + '</h1><p class="en">' + esc(T.en) + '</p>' +
-       '<div class="row">' + chip(s.m) + '<span class="muted small">' + (s.m === null ? 'ещё нет ответов' : 'освоено ' + pct(s.m) + ' по последним ' + s.n + ' ответам') + '</span></div></header>';
-  var cta = '<div class="row">' + btn('start-topic', 'Тренировка: 10 вопросов', t) + (CASE_TOPICS[t] ? btn('start-case', 'Задача Section B', CASE_TOPICS[t][0] + ':new', 'ghost') : '') + (misN ? btn('start-topic-mis', 'Мои ошибки по теме (' + misN + ')', t, 'ghost') : '') + '</div>';
+  h += '<header class="topic-h"><div class="eyebrow">' + tr('Тема ', 'Mavzu ', 'Topic ') + T.n + ' · ' + esc(lecTr(isF && T.lecF ? T.lecF : T.lec)) + (T.fin && !isF ? tr(' · тема файнала', ' · final mavzusi', ' · final exam topic') : '') + '</div><h1>' + esc(tName(T)) + '</h1>' + (tSub(T) ? '<p class="en">' + esc(tSub(T)) + '</p>' : '') +
+       '<div class="row">' + chip(s.m) + '<span class="muted small">' + (s.m === null ? tr('ещё нет ответов', 'hali javoblar yo‘q', 'no answers yet') : tr('освоено ' + pct(s.m) + ' по последним ' + s.n + ' ответам', 'oxirgi ' + s.n + ' ta javob bo‘yicha ' + pct(s.m) + ' o‘zlashtirildi', pct(s.m) + ' mastered, based on your last ' + s.n + ' answers')) + '</span></div></header>';
+  var cta = '<div class="row">' + btn('start-topic', tr('Тренировка: 10 вопросов', 'Mashq: 10 ta savol', 'Practice: 10 questions'), t) + (CASE_TOPICS[t] ? btn('start-case', tr('Задача Section B', 'Section B masalasi', 'Section B question'), CASE_TOPICS[t][0] + ':new', 'ghost') : '') + (misN ? btn('start-topic-mis', tr('Мои ошибки по теме (', 'Mavzu bo‘yicha xatolarim (', 'My mistakes on this topic (') + misN + ')', t, 'ghost') : '') + '</div>';
   h += cta;
   h += '<article class="sheet lesson"><p class="lead">' + esc(isF && L.leadF ? L.leadF : L.lead) + '</p>' + L.sections.map(function(sec){ return '<section><h2>' + esc(sec.h) + '</h2>' + sec.html + '</section>'; }).join('') + '</article>';
   if (sampleFn){
     var st = ui.ask[t];
-    h += '<section class="sheet ask"><h2>Спросить Claude по теме</h2><p class="muted small">Ответ придёт на русском. Запрос идёт от твоего аккаунта и тратит твой лимит сообщений.</p>' +
-         '<label class="sr" for="ask-input">Твой вопрос</label><textarea id="ask-input" rows="3" placeholder="Например: почему allowance for receivables — это не liability?">' + esc(st ? st.q : '') + '</textarea>' +
-         '<div class="row">' + '<button class="btn" id="ask-btn" data-act="ask" data-arg="' + t + '"' + (st && st.busy ? ' disabled' : '') + '>Спросить</button></div><div id="ask-out">' + aiBox(st, 'stop-ask', t) + '</div></section>';
+    h += '<section class="sheet ask"><h2>' + tr('Спросить Claude по теме', 'Mavzu bo‘yicha Claude’dan so‘rash', 'Ask Claude about this topic') + '</h2><p class="muted small">' + tr('Ответ придёт на русском. Запрос идёт от твоего аккаунта и тратит твой лимит сообщений.', 'Javob o‘zbek tilida keladi. So‘rov akkaunting nomidan yuboriladi va xabarlar limitingni sarflaydi.', 'The answer will be in English. The request comes from your account and uses your message limit.') + '</p>' +
+         '<label class="sr" for="ask-input">' + tr('Твой вопрос', 'Savoling', 'Your question') + '</label><textarea id="ask-input" rows="3" placeholder="' + tr('Например: почему allowance for receivables — это не liability?', 'Masalan: nega allowance for receivables liability emas?', 'For example: why is the allowance for receivables not a liability?') + '">' + esc(st ? st.q : '') + '</textarea>' +
+         '<div class="row">' + '<button class="btn" id="ask-btn" data-act="ask" data-arg="' + t + '"' + (st && st.busy ? ' disabled' : '') + '>' + tr('Спросить', 'So‘rash', 'Ask') + '</button></div><div id="ask-out">' + aiBox(st, 'stop-ask', t) + '</div></section>';
   }
   h += cta;
   return h;
@@ -3945,14 +4080,14 @@ function viewQuiz(){
   var s = sess, i = s.i, n = s.ids.length, q = getQ(s.ids[i]), perm = s.perm[i];
   var exam = isExam(), chosen = s.ans[i], checked = !exam && s.chk[i], corr = perm.indexOf(q.a), T = TMAP[q.t];
   var left = s.limit ? Math.max(0, s.limit - Math.floor((Date.now() - s.start) / 1000)) : null;
-  var h = '<div class="qbar"><button class="link" data-act="quit">← Выйти</button><div class="qtitle">' + esc(s.title) + (s.topic ? ' · ' + esc(TMAP[s.topic].ru) : '') + '</div>' +
+  var h = '<div class="qbar"><button class="link" data-act="quit">' + tr('← Выйти', '← Chiqish', '← Exit') + '</button><div class="qtitle">' + esc(sessTitle(s)) + (s.topic ? ' · ' + esc(tName(TMAP[s.topic])) : '') + '</div>' +
           '<div class="qmeta"><span>' + (i + 1) + '/' + n + '</span>' + (left != null ? '<span id="timer"' + (left < 300 ? ' class="low"' : '') + '>' + mmss(left) + '</span>' : '') + '</div>' + themeBtn('sm') + '</div>';
   var done = exam ? s.ans.filter(function(a){ return a != null; }).length : s.chk.filter(Boolean).length;
   h += '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + done + '"><span style="width:' + Math.round(done / n * 100) + '%"></span></div>';
   if (exam){
-    h += '<nav class="pal" aria-label="Вопросы">' + s.ids.map(function(_, k){ return '<button data-act="jump" data-arg="' + k + '" class="' + (s.ans[k] != null ? 'done' : '') + (k === i ? ' cur' : '') + '" aria-label="Вопрос ' + (k + 1) + '">' + (k + 1) + '</button>'; }).join('') + '</nav>';
+    h += '<nav class="pal" aria-label="' + tr('Вопросы', 'Savollar', 'Questions') + '">' + s.ids.map(function(_, k){ return '<button data-act="jump" data-arg="' + k + '" class="' + (s.ans[k] != null ? 'done' : '') + (k === i ? ' cur' : '') + '" aria-label="' + tr('Вопрос ', 'Savol ', 'Question ') + (k + 1) + '">' + (k + 1) + '</button>'; }).join('') + '</nav>';
   }
-  h += '<article class="qcard"><div class="qtags"><span class="tag">' + T.n + '. ' + esc(T.ru) + '</span>' + (q.cs ? caseTag(q) : srcTag(q) + dots(q.d)) + '<button class="link report" data-act="report" data-arg="p-' + i + '">Ошибка в вопросе?</button></div>' +
+  h += '<article class="qcard"><div class="qtags"><span class="tag">' + T.n + '. ' + esc(tName(T)) + '</span>' + (q.cs ? caseTag(q) : srcTag(q) + dots(q.d)) + '<button class="link report" data-act="report" data-arg="p-' + i + '">' + tr('Ошибка в вопросе?', 'Savolda xato bormi?', 'Error in this question?') + '</button></div>' +
        qBody(q) + '<div class="opts">';
   perm.forEach(function(oi, k){
     var cls = 'opt';
@@ -3963,23 +4098,23 @@ function viewQuiz(){
   h += '</div>';
   if (checked){
     var ok = chosen === corr, key = 'p-' + i;
-    h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><div class="fb-h">' + (ok ? 'Верно' : 'Неверно. Правильный ответ: ' + LETTERS[corr]) + '</div>' + md(q.e) +
-         (sampleFn ? '<div class="row">' + btn('explain', 'Объяснить подробнее', key, 'small ghost') + '</div>' : '') +
+    h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><div class="fb-h">' + (ok ? tr('Верно', 'To‘g‘ri', 'Correct') : tr('Неверно. Правильный ответ: ', 'Noto‘g‘ri. To‘g‘ri javob: ', 'Wrong. The correct answer is ') + LETTERS[corr]) + '</div>' + md(qExp(q)) +
+         (sampleFn ? '<div class="row">' + btn('explain', tr('Объяснить подробнее', 'Batafsil tushuntirish', 'Explain in more detail'), key, 'small ghost') + '</div>' : '') +
          '<div id="exp-' + key + '">' + aiBox(ui.explain[key], 'stop-explain', key) + '</div></div>' + solBox(q);
   }
   h += '</article>';
   if (exam){
-    h += '<div class="qnav"><div class="row">' + '<button class="btn ghost" data-act="prev"' + (i === 0 ? ' disabled' : '') + '>← Назад</button>' +
-         (i < n - 1 ? btn('next', 'Дальше →') : btn('finish-ask', 'Завершить тест')) + '</div>' +
-         (i < n - 1 ? '<button class="link" data-act="finish-ask">Завершить тест</button>' : '') + '</div>';
+    h += '<div class="qnav"><div class="row">' + '<button class="btn ghost" data-act="prev"' + (i === 0 ? ' disabled' : '') + '>' + tr('← Назад', '← Orqaga', '← Back') + '</button>' +
+         (i < n - 1 ? btn('next', tr('Дальше →', 'Keyingisi →', 'Next →')) : btn('finish-ask', tr('Завершить тест', 'Testni yakunlash', 'Finish test'))) + '</div>' +
+         (i < n - 1 ? '<button class="link" data-act="finish-ask">' + tr('Завершить тест', 'Testni yakunlash', 'Finish test') + '</button>' : '') + '</div>';
     if (ui.confirmFinish){
       var un = s.ans.filter(function(a){ return a == null; }).length;
-      h += '<div class="confirm"><p>' + (un ? 'Без ответа: ' + un + ' ' + plural(un, 'вопрос', 'вопроса', 'вопросов') + '. Они будут засчитаны как неверные. ' : 'Ответы даны на все вопросы. ') + 'Завершить и посмотреть результат?</p><div class="row">' + btn('finish-yes', 'Завершить') + btn('finish-no', 'Вернуться к вопросам', null, 'ghost') + '</div></div>';
+      h += '<div class="confirm"><p>' + (un ? tr('Без ответа: ', 'Javobsiz: ', 'Unanswered: ') + nQ(un) + tr('. Они будут засчитаны как неверные. ', '. Ular noto‘g‘ri deb hisoblanadi. ', '. They will count as wrong. ') : tr('Ответы даны на все вопросы. ', 'Barcha savollarga javob berilgan. ', 'All questions are answered. ')) + tr('Завершить и посмотреть результат?', 'Yakunlab, natijani ko‘rasanmi?', 'Finish and see your result?') + '</p><div class="row">' + btn('finish-yes', tr('Завершить', 'Yakunlash', 'Finish')) + btn('finish-no', tr('Вернуться к вопросам', 'Savollarga qaytish', 'Back to questions'), null, 'ghost') + '</div></div>';
     }
-    h += '<p class="muted small kbd">Клавиши: 1–4 или A–D выбрать ответ, ← → листать вопросы.</p>';
+    h += '<p class="muted small kbd">' + tr('Клавиши: 1–4 или A–D выбрать ответ, ← → листать вопросы.', 'Tugmalar: 1–4 yoki A–D — javob tanlash, ← → — savollar bo‘ylab o‘tish.', 'Keys: 1–4 or A–D choose an answer, ← → move between questions.') + '</p>';
   } else {
-    h += '<div class="qnav"><div class="row">' + (checked ? btn('next', i < n - 1 ? 'Дальше →' : 'Результаты →') : '<button class="btn" data-act="submit"' + (chosen == null ? ' disabled' : '') + '>Ответить</button>') + '</div></div>';
-    h += '<p class="muted small kbd">Клавиши: 1–4 или A–D выбрать ответ, Enter ответить и перейти дальше.</p>';
+    h += '<div class="qnav"><div class="row">' + (checked ? btn('next', i < n - 1 ? tr('Дальше →', 'Keyingisi →', 'Next →') : tr('Результаты →', 'Natijalar →', 'Results →')) : '<button class="btn" data-act="submit"' + (chosen == null ? ' disabled' : '') + '>' + tr('Ответить', 'Javob berish', 'Check') + '</button>') + '</div></div>';
+    h += '<p class="muted small kbd">' + tr('Клавиши: 1–4 или A–D выбрать ответ, Enter ответить и перейти дальше.', 'Tugmalar: 1–4 yoki A–D — javob tanlash, Enter — javob berish va keyingisiga o‘tish.', 'Keys: 1–4 or A–D choose an answer, Enter checks it and moves on.') + '</p>';
   }
   return h;
 }
@@ -3987,32 +4122,32 @@ function viewQuiz(){
 function viewResults(){
   var r = last;
   if (!r) return viewHome();
-  var h = '<nav class="crumbs"><button class="link" data-act="home">← На главную</button></nav>';
+  var h = '<nav class="crumbs"><button class="link" data-act="home">' + tr('← На главную', '← Bosh sahifa', '← Home') + '</button></nav>';
   var p = r.n ? r.c / r.n : 0;
-  h += '<header class="res-h"><div class="eyebrow">' + esc(r.title) + (r.topic ? ' · ' + esc(TMAP[r.topic].ru) : '') + ' · ' + fmtDate(r.ts) + '</div>' +
-       '<div class="score">' + r.c + '<span>/' + r.n + '</span></div><p>' + pct(p) + ' верных ответов' + (r.mode === 'mock' && r.n === 20 ? ', это <b>' + r.c * 3 + ' из 60</b> баллов за Section A' : '') + '.</p>' +
-       '<div class="row">' + btn('copy-result', 'Скопировать результат', null, 'small ghost') + '</div></header>';
+  h += '<header class="res-h"><div class="eyebrow">' + esc(sessTitle(r)) + (r.topic ? ' · ' + esc(tName(TMAP[r.topic])) : '') + ' · ' + fmtDate(r.ts) + '</div>' +
+       '<div class="score">' + r.c + '<span>/' + r.n + '</span></div><p>' + tr(pct(p) + ' верных ответов', 'To‘g‘ri javoblar: ' + pct(p), pct(p) + ' correct') + (r.mode === 'mock' && r.n === 20 ? tr(', это <b>' + r.c * 3 + ' из 60</b> баллов за Section A', ', bu Section A uchun <b>' + r.c * 3 + ' / 60</b> ball', ', which is <b>' + r.c * 3 + ' of 60</b> marks for Section A') : '') + '.</p>' +
+       '<div class="row">' + btn('copy-result', tr('Скопировать результат', 'Natijani nusxalash', 'Copy result'), null, 'small ghost') + '</div></header>';
   var topics = Object.keys(r.by).sort(function(a, b){ return r.by[a][0] / r.by[a][1] - r.by[b][0] / r.by[b][1]; });
-  h += '<section class="sheet"><h2>По темам</h2><div class="tw"><table class="tbt"><thead><tr><th>Тема</th><th class="r">Верно</th></tr></thead><tbody>' +
-       topics.map(function(t){ var b = r.by[t], m = b[0] / b[1]; return '<tr data-act="topic" data-arg="' + t + '" tabindex="0"><td class="tn"><b>' + esc(TMAP[t].ru) + '</b></td><td class="r">' + b[0] + '/' + b[1] + bar(m) + '</td></tr>'; }).join('') +
+  h += '<section class="sheet"><h2>' + tr('По темам', 'Mavzular bo‘yicha', 'By topic') + '</h2><div class="tw"><table class="tbt"><thead><tr><th>' + tr('Тема', 'Mavzu', 'Topic') + '</th><th class="r">' + tr('Верно', 'To‘g‘ri', 'Correct') + '</th></tr></thead><tbody>' +
+       topics.map(function(t){ var b = r.by[t], m = b[0] / b[1]; return '<tr data-act="topic" data-arg="' + t + '" tabindex="0"><td class="tn"><b>' + esc(tName(TMAP[t])) + '</b></td><td class="r">' + b[0] + '/' + b[1] + bar(m) + '</td></tr>'; }).join('') +
        '</tbody></table></div></section>';
   var weak = topics.filter(function(t){ return r.by[t][0] / r.by[t][1] < 0.67; }).slice(0, 4);
   if (weak.length){
-    h += '<section class="sheet"><h2>Что подтянуть</h2><ul class="todo">' + weak.map(function(t){ return '<li><span>' + esc(TMAP[t].ru) + '</span><span class="row">' + btn('topic', 'Урок', t, 'small ghost') + btn('start-topic', 'Тренировка', t, 'small') + '</span></li>'; }).join('') + '</ul></section>';
+    h += '<section class="sheet"><h2>' + tr('Что подтянуть', 'Nimani kuchaytirish kerak', 'What to work on') + '</h2><ul class="todo">' + weak.map(function(t){ return '<li><span>' + esc(tName(TMAP[t])) + '</span><span class="row">' + btn('topic', tr('Урок', 'Dars', 'Lesson'), t, 'small ghost') + btn('start-topic', tr('Тренировка', 'Mashq', 'Practice'), t, 'small') + '</span></li>'; }).join('') + '</ul></section>';
   } else if (r.n >= 5){
-    h += '<section class="sheet"><h2>Отличный результат</h2><p>Слабых тем в этом тесте нет. Продолжай с тренировкой по слабым местам или пробным экзаменом.</p><div class="row">' + btn('start-mixed', 'Тренировка по слабым местам') + btn('start-mock', 'Пробный экзамен', null, 'ghost') + '</div></section>';
+    h += '<section class="sheet"><h2>' + tr('Отличный результат', 'Ajoyib natija', 'Great result') + '</h2><p>' + tr('Слабых тем в этом тесте нет. Продолжай с тренировкой по слабым местам или пробным экзаменом.', 'Bu testda zaif mavzular yo‘q. Zaif joylar bo‘yicha mashq yoki sinov imtihoni bilan davom et.', 'No weak topics in this test. Carry on with weak-area practice or a mock exam.') + '</p><div class="row">' + btn('start-mixed', tr('Тренировка по слабым местам', 'Zaif joylar bo‘yicha mashq', 'Practice on weak areas')) + btn('start-mock', tr('Пробный экзамен', 'Sinov imtihoni', 'Mock exam'), null, 'ghost') + '</div></section>';
   }
-  h += '<section class="review"><h2>Разбор</h2>' + r.items.map(function(it, k){
+  h += '<section class="review"><h2>' + tr('Разбор', 'Tahlil', 'Review') + '</h2>' + r.items.map(function(it, k){
     var q = getQ(it.id); if (!q) return '';
     var corr = it.perm.indexOf(q.a), key = 'r-' + k;
     var opts = it.perm.map(function(oi, j){ var cls = 'ro' + (j === corr ? ' right' : (j === it.ans ? ' wrong' : '')); return '<li class="' + cls + '"><span class="ol">' + LETTERS[j] + '</span><span>' + esc(q.o[oi]) + '</span></li>'; }).join('');
     var snippet = q.cs ? q.ask : q.s.split('\n')[0];
     return '<details class="ri ' + (it.ok ? 'ok' : 'bad') + '"' + (it.ok ? '' : ' open') + '><summary><span class="mk">' + (it.ok ? '✓' : '✗') + ' ' + (k + 1) + '</span><span class="sn">' + esc(snippet) + '</span></summary><div class="ri-b">' +
-      '<div class="qtags"><span class="tag">' + esc(TMAP[q.t].ru) + '</span>' + (q.cs ? caseTag(q) : srcTag(q)) + '<button class="link report" data-act="report" data-arg="r-' + k + '">Ошибка в вопросе?</button></div>' + qBody(q) + '<ul class="ropts">' + opts + '</ul>' +
-      (it.ans == null ? '<p class="muted small">Без ответа.</p>' : '') + '<div class="fb ' + (it.ok ? 'ok' : 'bad') + '">' + md(q.e) +
-      (sampleFn ? '<div class="row">' + btn('explain', 'Объяснить подробнее', key, 'small ghost') + '</div>' : '') + '<div id="exp-' + key + '">' + aiBox(ui.explain[key], 'stop-explain', key) + '</div></div>' + solBox(q) + '</div></details>';
+      '<div class="qtags"><span class="tag">' + esc(tName(TMAP[q.t])) + '</span>' + (q.cs ? caseTag(q) : srcTag(q)) + '<button class="link report" data-act="report" data-arg="r-' + k + '">' + tr('Ошибка в вопросе?', 'Savolda xato bormi?', 'Error in this question?') + '</button></div>' + qBody(q) + '<ul class="ropts">' + opts + '</ul>' +
+      (it.ans == null ? '<p class="muted small">' + tr('Без ответа.', 'Javobsiz.', 'Not answered.') + '</p>' : '') + '<div class="fb ' + (it.ok ? 'ok' : 'bad') + '">' + md(qExp(q)) +
+      (sampleFn ? '<div class="row">' + btn('explain', tr('Объяснить подробнее', 'Batafsil tushuntirish', 'Explain in more detail'), key, 'small ghost') + '</div>' : '') + '<div id="exp-' + key + '">' + aiBox(ui.explain[key], 'stop-explain', key) + '</div></div>' + solBox(q) + '</div></details>';
   }).join('') + '</section>';
-  h += '<div class="row">' + btn('home', 'На главную') + (mistakeIds().length ? btn('start-mistakes', 'Работа над ошибками', null, 'ghost') : '') + '</div>';
+  h += '<div class="row">' + btn('home', tr('На главную', 'Bosh sahifa', 'Home')) + (mistakeIds().length ? btn('start-mistakes', tr('Работа над ошибками', 'Xatolar ustida ishlash', 'Mistakes review'), null, 'ghost') : '') + '</div>';
   return h;
 }
 
@@ -4060,13 +4195,14 @@ var ACT = {
   'start-mistakes': function(){ startSession('mistakes', mistakeIds().slice(0, 15)); },
   'start-revision': function(){ startSession('revision', shuffle(BANK.filter(EX().rev).map(function(q){ return q.id; }))); },
   'set-exam': function(id){ if (!EXAMS[id]) return; var changed = S.exam !== id; S.exam = id; if (changed) save(); go('home'); },
+  'set-lang': function(l){ setLang(l); },
   'pick-exam': function(){ go('pick'); },
   cases: function(){ go('cases'); },
   'start-case': function(arg){
     var p = String(arg || '').split(':'), C = CASES[p[0]]; if (!C) return;
     var seed = p[1] === '0' ? 0 : Math.floor(Math.random() * 2147483646) + 1;
     var ids = C.steps.map(function(_, k){ return 'c:' + p[0] + ':' + seed + ':' + k; });
-    startSession('caseb', ids, {title:MODE_TITLE.caseb + ' · ' + C.title + (seed === 0 ? ' (как в ревизии)' : '')});
+    startSession('caseb', ids, {caseId:p[0], caseRev:seed === 0});
   },
   'start-topic': function(t){ startSession('practice', pickPractice(t, 10), {topic:t}); },
   'start-topic-mis': function(t){ startSession('mistakes', mistakeIds(t).slice(0, 15), {topic:t}); },
@@ -4131,19 +4267,19 @@ var ACT = {
     var n = document.getElementById('reg-name'), g = document.getElementById('reg-group');
     var name = n ? n.value.replace(/\s+/g, ' ').trim().slice(0, 40) : '';
     var group = g ? g.value.replace(/\s+/g, ' ').trim().slice(0, 20) : '';
-    if (!name){ ui.regErr = 'Напиши имя, чтобы продолжить.'; render(); var el = document.getElementById('reg-name'); if (el) el.focus(); return; }
+    if (!name){ ui.regErr = tr('Напиши имя, чтобы продолжить.', 'Davom etish uchun ismingni yoz.', 'Enter your name to continue.'); render(); var el = document.getElementById('reg-name'); if (el) el.focus(); return; }
     var first = !(S.profile && S.profile.name);
     S.profile = {name:name, group:group}; ui.regErr = ''; ui.editProfile = false;
     save(); render();
-    toast(first ? 'Готово, ' + name + '! Начни с диагностики.' : 'Профиль сохранён.');
+    toast(first ? tr('Готово, ' + name + '! Начни с диагностики.', 'Tayyor, ' + name + '! Diagnostikadan boshla.', 'Done, ' + name + '! Start with the diagnostic test.') : tr('Профиль сохранён.', 'Profil saqlandi.', 'Profile saved.'));
   },
   'edit-profile': function(){ ui.editProfile = true; render(); var el = document.getElementById('reg-name'); if (el) el.focus(); },
   'cancel-profile': function(){ ui.editProfile = false; ui.regErr = ''; render(); },
-  'copy-result': function(){ if (last) copyText(summaryText('result'), 'Результат скопирован. Отправь его автору тренажёра или в чат группы.'); },
-  'copy-progress': function(){ copyText(summaryText('progress'), 'Прогресс скопирован.'); },
+  'copy-result': function(){ if (last) copyText(summaryText('result'), tr('Результат скопирован. Отправь его автору тренажёра или в чат группы.', 'Natija nusxalandi. Uni trenajyor muallifiga yoki guruh chatiga yubor.', 'Result copied. Send it to the author or your group chat.')); },
+  'copy-progress': function(){ copyText(summaryText('progress'), tr('Прогресс скопирован.', 'Natijalar nusxalandi.', 'Progress copied.')); },
   report: function(key){
     var tg = explainTarget(key); if (!tg || !tg.q) return;
-    copyText(reportText(tg), 'Скопировано. Допиши, что не так, и отправь автору тренажёра.');
+    copyText(reportText(tg), tr('Скопировано. Допиши, что не так, и отправь автору тренажёра.', 'Nusxalandi. Nima noto‘g‘riligini yozib, trenajyor muallifiga yubor.', 'Copied. Add what is wrong and send it to the author.'));
   }
 };
 
