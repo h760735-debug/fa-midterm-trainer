@@ -5860,7 +5860,7 @@ function finishSession(){
   if (sess.mode === 'mock') S.mock.push({ts:res.ts, exam:ex, n:n, c:c, by:by});
   if (S.diag.length > 20) S.diag.splice(0, S.diag.length - 20);
   if (S.mock.length > 20) S.mock.splice(0, S.mock.length - 20);
-  if (n){ S.hist.push({ts:res.ts, exam:ex, mode:res.mode, topic:res.topic, n:n, c:c}); if (S.hist.length > 300) S.hist.splice(0, S.hist.length - 300); }
+  if (n){ S.hist.push({ts:res.ts, exam:ex, mode:res.mode, topic:res.topic, caseId:res.caseId || undefined, n:n, c:c}); if (S.hist.length > 300) S.hist.splice(0, S.hist.length - 300); }
   save();
   sess = null; saveSess();
   if (n){ last = res; lsSet(LS_LAST, last); go('results'); } else go('home');
@@ -5967,7 +5967,7 @@ function copyText(text, okMsg){
 }
 var AUTHOR = 'by Saidjonov Diyorbek';
 function whoLine(){ var p = S.profile || {}; return (p.name || tr('Без имени', 'Ismsiz', 'No name')) + (p.group ? ' (' + p.group + ')' : ''); }
-function histLabel(e, withExam){ return (withExam ? exName(EXAMS[examOf(e)]) + ' · ' : '') + modeTitle(e.mode) + (e.topic && TMAP[e.topic] ? ' · ' + tName(TMAP[e.topic]) : ''); }
+function histLabel(e, withExam){ return (withExam ? exName(EXAMS[examOf(e)]) + ' · ' : '') + modeTitle(e.mode) + (e.caseId && CASES[e.caseId] ? ': ' + caseTitleOf(e.caseId) : '') + (e.topic && TMAP[e.topic] ? ' · ' + tName(TMAP[e.topic]) : ''); }
 function histRowX(e){ return histRow(e, true); }
 function histRow(e, withExam){
   return '<li><span class="hl">' + esc(histLabel(e, withExam)) + '</span><span class="muted small">' + fmtDate(e.ts) + '</span><b class="mono">' + e.c + '/' + e.n +
