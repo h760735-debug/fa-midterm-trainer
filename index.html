@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Тренажёр FA: мидтерм и файнал</title>
-<meta name="description" content="Тренажёр к мидтерму и файналу по Financial Accounting (WIUT 4ACCN008C): выбор экзамена, диагностика, уроки, 358 вопросов, задачи Section B, пробный экзамен. by Saidjonov Diyorbek">
+<meta name="description" content="Тренажёр к мидтерму и файналу по Financial Accounting (WIUT 4ACCN008C): выбор экзамена, диагностика, уроки, 356 вопросов, задачи Section B, пробный экзамен. by Saidjonov Diyorbek">
 <meta property="og:title" content="Тренажёр FA: мидтерм и файнал">
-<meta property="og:description" content="Тренажёр к мидтерму и файналу по Financial Accounting (WIUT 4ACCN008C): выбор экзамена, диагностика, уроки, 358 вопросов, задачи Section B, пробный экзамен. by Saidjonov Diyorbek">
+<meta property="og:description" content="Тренажёр к мидтерму и файналу по Financial Accounting (WIUT 4ACCN008C): выбор экзамена, диагностика, уроки, 356 вопросов, задачи Section B, пробный экзамен. by Saidjonov Diyorbek">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232B4C9B'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EFA%3C/text%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -1744,12 +1744,9 @@ Q("ac09","accruals",2,"new","A business forgets to record an accrual of $500 for
 
 /* ================= FINAL EXAM ================= */
 /* Questions of the final revision that the midterm bank already has (same question or same numbers) */
-const REVF_IDS = ['in01','in02','in03','cn04','cn05','cn07','cn08','cn09','dc05','eq05','de01','de02','de03','er10','iv03','bd01','dp02'];
+const REVF_IDS = ['in01','in02','in03','rg04','cn04','cn05','cn07','cn08','cn09','dc05','eq05','de01','de02','de03','er10','iv03','iv04','bd01','dp02'];
 
 /* ---------- Final revision: questions new to the bank (weeks 1-6) ---------- */
-Q("rf01","reg",2,"revf","Which of the following statements is/are true?\n1 The directors of a company are ultimately responsible for the preparation of financial statements, even if the majority of the work on them is performed by the finance department.\n2 If financial statements are audited, then the responsibility for those financial statements falls on the auditors instead of the directors.\n3 There are generally no laws surrounding the duties of directors in managing the affairs of a company.",
- ["1 only","2 only","2 and 3 only","1 and 3 only"],0,
- "1 верно: за отчётность отвечают **директора**, даже если её готовит бухгалтерия. 2 ложно: аудитор только выражает мнение, ответственность остаётся у директоров. 3 ложно: обязанности директоров регулируются законом (company law) и правилами corporate governance.");
 Q("rf02","concepts",1,"revf","A business pays an annual insurance premium of $1,200 on 1 October. Its year ends on 31 December, so only $300 is recognised as an expense for the year. Which accounting concept has been applied?",
  ["Matching","Time period","Going concern","Money measurement"],0,
  "В расходы года идёт только часть, относящаяся к октябрю–декабрю (3/12 × 1,200 = 300): расход сопоставляют с периодом — это **matching (accruals)**. Остальные 900 — prepayment.");
@@ -1769,10 +1766,6 @@ Q("rf06","ledger",3,"revf","The following balances have been extracted from Ikra
 Q("rf07","errors",2,"revf","The trial balance would disclose (the trial balance fails to agree) which of the following errors?",
  ["A purchase of goods worth $100 was omitted entirely from the books","Rent paid had been debited to the sales account","Credit sales of $400 were entered in both double entry accounts as $40","A cheque for $76 from D. James was entered in James's account as $67"],3,
  "Cash дебетован на 76, а счёт James кредитован на 67: дебет и кредит не равны, trial balance **не сойдётся**. Остальные ошибки (omission, commission или principle, original entry) не нарушают равенство дебета и кредита.");
-Q("rf08","inventory",3,"revf","A company values its inventory using the average cost (AVCO) method with a periodic inventory system. At 1 January 2020 it had 500 goods in inventory, valued at $70 each. The transactions in January are shown below. What is the cost of goods sold (COGS) for January 2020?",
- ["$112,750","$112,980","$113,250","None of these figures"],1,
- "Periodic AVCO: одна средняя цена за месяц. Всего: 500 × 70 + 450 × 75 + 600 × 80 = 35,000 + 33,750 + 48,000 = 116,750 за 1,550 ед. Средняя = 75.32. Продано 500 + 1,000 = 1,500 ед. COGS = 1,500 × 75.32 = **≈ $112,980**.",
- {tbl:{h:["Date","Transaction","Units","$ each"],r:[["1 Jan","Opening inventory","500","70"],["1 Jan","Purchased","450","75"],["1 Jan","Sold for $90,000","500",""],["1 Jan","Purchased","600","80"],["14 Jan","Sold for $250,000","1,000",""]]}});
 Q("rf09","depr",2,"revf","You bought a piece of equipment for $60,000 and depreciate it at 20% per year using the reducing balance method. What is the depreciation expense in the third year of use?",
  ["$7,680","$12,000","$9,600","$21,600"],0,
  "Год 1: 20% × 60,000 = 12,000 (NBV 48,000). Год 2: 20% × 48,000 = 9,600 (NBV 38,400). Год 3: 20% × 38,400 = **7,680**. 21,600 — это накопленная амортизация за 2 года.");
