@@ -2451,6 +2451,523 @@ sections:[
 </ul></div>`},
 {h:'Lug‘at', html:gl([['going concern','faoliyatning uzluksizligi'],['prudence','ehtiyotkorlik (konservatizm)'],['matching','daromad va xarajatlar mosligi'],['consistency','izchillik'],['historic cost','boshlang‘ich qiymat'],['faithful representation','haqqoniy aks ettirish'],['comparability','solishtiriluvchanlik'],['timeliness','o‘z vaqtidalik']])}
 ]};
+/* ===== docs ===== */
+LESSONS_I18N.en.docs = {
+lead:`The documents that go with buying and selling, and the books of prime entry where transactions are recorded first.`,
+sections:[
+{h:'The chain of documents', html:`<div class="tw"><table class="tbl">
+<tr><th>Document</th><th>Issued by</th><th>Purpose</th></tr>
+<tr><td>Purchase order</td><td>buyer</td><td>an order sent to the supplier</td></tr>
+<tr><td>Sales order</td><td>seller</td><td>confirms the order; checked against the purchase order</td></tr>
+<tr><td>Delivery note</td><td>seller (sent with the goods)</td><td>a list of the goods delivered</td></tr>
+<tr><td>Goods received note (GRN)</td><td>buyer</td><td>proof the goods arrived; checked against the delivery note and PO</td></tr>
+<tr><td>Invoice</td><td>seller</td><td>a demand for payment (a sales invoice for the seller, a purchase invoice for the buyer)</td></tr>
+<tr><td>Credit note</td><td><b>seller</b></td><td>reduces the amount the customer owes: returns, faulty goods, overcharges</td></tr>
+<tr><td>Debit note</td><td><b>buyer</b></td><td>sent with returned goods; asks the seller to issue a credit note</td></tr>
+<tr><td>Statement</td><td>seller</td><td>a summary of invoices, payments and the balance owed</td></tr>
+<tr><td>Remittance advice</td><td>buyer</td><td>tells the seller which invoices are being paid</td></tr>
+<tr><td>Cheque / Receipt</td><td>buyer / seller</td><td>payment / confirmation that money was received</td></tr>
+</table></div>`},
+{h:'Books of prime entry (day books)', html:`<div class="tw"><table class="tbl">
+<tr><th>Book</th><th>What is recorded</th><th>Document</th></tr>
+<tr><td>Sales day book</td><td>sales <b>on credit</b></td><td>sales invoices</td></tr>
+<tr><td>Purchase day book</td><td>purchases <b>on credit</b></td><td>purchase invoices</td></tr>
+<tr><td>Sales returns day book (returns inwards)</td><td>goods returned by customers</td><td>credit notes sent</td></tr>
+<tr><td>Purchase returns day book (returns outwards)</td><td>goods returned to suppliers</td><td>credit notes received, debit notes sent</td></tr>
+<tr><td>Cash book</td><td>every transaction involving money: cash sales, payments, receipts, assets bought for cash</td><td>cheques, bank statements</td></tr>
+<tr><td>Petty cash book</td><td>small cash expenses</td><td>petty cash vouchers</td></tr>
+<tr><td>Journal</td><td>everything else (see below)</td><td>supporting documents</td></tr>
+</table></div>
+<p><b>Journal</b>: buying and selling non-current assets <b>on credit</b>, writing off irrecoverable debts, correcting errors, opening entries and year-end adjustments.</p>
+<p><b>Petty cash imprest system</b>: keep a fixed amount (the float); at the end of the period top it up by exactly the amount spent.</p>`},
+{h:'Traps', html:`<div class="trap"><ul>
+<li><b>Ledgers</b> (sales ledger, purchase ledger, general ledger) are <b>not</b> books of prime entry. An invoice is a document, not a book.</li>
+<li>Purchases and sales <b>for cash</b> → cash book, not the day books.</li>
+<li>A machine bought <b>for cash</b> → cash book; <b>on credit</b> → journal.</li>
+<li>A credit note is issued by the <b>seller</b>; a debit note by the <b>buyer</b>. When we return goods to a supplier, we send a debit note.</li>
+<li>The sales day book lists invoices <b>we</b> send to customers, not invoices received from suppliers.</li>
+</ul></div>`},
+{h:'Glossary', html:gl([['book of prime entry','the first record of a transaction'],['day book','a list of similar transactions'],['ledger','the book that holds the accounts'],['credit note','a document that reduces the amount owed'],['remittance advice','a note saying what is being paid'],['returns inwards','goods returned by customers'],['returns outwards','goods returned to suppliers'],['petty cash','a small float for minor expenses']])}
+]};
+LESSONS_I18N.uz.docs = {
+lead:`Sotib olish va sotishga hamroh bo‘ladigan hujjatlar va operatsiyalar birinchi bo‘lib yoziladigan dastlabki yozuv kitoblari (books of prime entry).`,
+sections:[
+{h:'Hujjatlar zanjiri', html:`<div class="tw"><table class="tbl">
+<tr><th>Hujjat</th><th>Kim beradi</th><th>Nima uchun</th></tr>
+<tr><td>Purchase order</td><td>xaridor</td><td>yetkazib beruvchiga buyurtma</td></tr>
+<tr><td>Sales order</td><td>sotuvchi</td><td>buyurtmani tasdiqlash, purchase order bilan solishtiriladi</td></tr>
+<tr><td>Delivery note</td><td>sotuvchi (tovar bilan birga)</td><td>jo‘natilgan tovarlar ro‘yxati</td></tr>
+<tr><td>Goods received note (GRN)</td><td>xaridor</td><td>qabul qilinganini isbotlaydi; delivery note va PO bilan solishtiriladi</td></tr>
+<tr><td>Invoice</td><td>sotuvchi</td><td>to‘lov talabi (sotuvchida sales invoice, xaridorda purchase invoice)</td></tr>
+<tr><td>Credit note</td><td><b>sotuvchi</b></td><td>xaridorning qarzini kamaytiradi: qaytarish, nuqson, ortiqcha hisob</td></tr>
+<tr><td>Debit note</td><td><b>xaridor</b></td><td>qaytarilayotgan tovar bilan yuboriladi; credit note yozishni so‘raydi</td></tr>
+<tr><td>Statement</td><td>sotuvchi</td><td>ko‘chirma: hisob-fakturalar, to‘lovlar, qarz qoldig‘i</td></tr>
+<tr><td>Remittance advice</td><td>xaridor</td><td>sotuvchiga qaysi hisoblar to‘langanini xabar qiladi</td></tr>
+<tr><td>Cheque / Receipt</td><td>xaridor / sotuvchi</td><td>to‘lov / pul olinganini tasdiqlash</td></tr>
+</table></div>`},
+{h:'Books of prime entry (day books)', html:`<div class="tw"><table class="tbl">
+<tr><th>Kitob</th><th>Nima yoziladi</th><th>Hujjat</th></tr>
+<tr><td>Sales day book</td><td><b>kreditga</b> sotuvlar</td><td>sales invoices</td></tr>
+<tr><td>Purchase day book</td><td><b>kreditga</b> xaridlar</td><td>purchase invoices</td></tr>
+<tr><td>Sales returns day book (returns inwards)</td><td>xaridorlardan qaytgan tovarlar</td><td>credit notes sent</td></tr>
+<tr><td>Purchase returns day book (returns outwards)</td><td>yetkazib beruvchilarga qaytarilgan tovarlar</td><td>credit notes received, debit notes sent</td></tr>
+<tr><td>Cash book</td><td>pul bilan bog‘liq barcha operatsiyalar: cash sales, to‘lovlar, tushumlar, aktivni pulga sotib olish</td><td>cheklar, bank ko‘chirmalari</td></tr>
+<tr><td>Petty cash book</td><td>mayda naqd xarajatlar</td><td>petty cash vouchers</td></tr>
+<tr><td>Journal</td><td>qolgan hammasi (pastga qara)</td><td>yordamchi hujjatlar</td></tr>
+</table></div>
+<p><b>Journal</b>: uzoq muddatli aktivlarni <b>kreditga</b> sotib olish va sotish, umidsiz qarzlarni hisobdan chiqarish, xatolarni tuzatish, ochilish yozuvlari (opening entries), yil oxiridagi tuzatishlar.</p>
+<p><b>Petty cash imprest system</b>: belgilangan summani (float) saqlaymiz; davr oxirida aynan sarflangan miqdorda to‘ldiramiz.</p>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul>
+<li><b>Ledgers</b> (sales ledger, purchase ledger, general ledger) books of prime entry <b>emas</b>. Invoice — hujjat, kitob emas.</li>
+<li><b>Naqd pulga</b> xaridlar va sotuvlar → cash book, day books emas.</li>
+<li>Stanokni <b>pulga</b> sotib olish → cash book; <b>kreditga</b> → journal.</li>
+<li>Credit note ni <b>sotuvchi</b> beradi; debit note ni — <b>xaridor</b>. Tovarni yetkazib beruvchiga qaytarayotganda debit note yuboramiz.</li>
+<li>Sales day book — yetkazib beruvchilardan olingan emas, <b>biz</b> xaridorlarga yozgan hisob-fakturalar.</li>
+</ul></div>`},
+{h:'Lug‘at', html:gl([['book of prime entry','dastlabki yozuv kitobi'],['day book','operatsiyalar jurnali'],['ledger','hisoblar kitobi'],['credit note','kredit-nota (qarzni kamaytiradi)'],['remittance advice','to‘lov haqida xabarnoma'],['returns inwards','xaridorlardan qaytgan tovarlar'],['returns outwards','yetkazib beruvchilarga qaytarilgan tovarlar'],['petty cash','mayda kassa']])}
+]};
+
+/* ===== equation ===== */
+LESSONS_I18N.en.equation = {
+lead:`Assets = Liabilities + Capital, how capital changes, and how to find profit from the change in net assets. Typical 3-mark questions.`,
+sections:[
+{h:'The equation', html:`<div class="formula">Assets = Liabilities + Capital<br>Net assets = Assets − Liabilities = Capital</div>
+<div class="formula">Closing capital = Opening capital + Capital introduced + Profit − Drawings<br>(a loss is deducted instead of adding profit)</div>
+<div class="formula">Profit = Closing net assets − Opening net assets − Capital introduced + Drawings</div>
+<p>Profit and new capital <b>increase</b> capital; a loss and drawings <b>reduce</b> it.</p>`},
+{h:'Examples from the revision', html:`<div class="ex">Mansur: net assets $128,000 at the start and $184,000 at the end; new capital $50,000; drawings $48,000.<br>Profit = 184,000 − 128,000 − 50,000 + 48,000 = <b>$54,000 profit</b>.</div>
+<div class="ex">Profit $35,400; new capital $10,200; goods taken for own use $6,000; opening net assets $95,100.<br>Closing = 95,100 + 10,200 + 35,400 − 6,000 = <b>$134,700</b>.</div>`},
+{h:'How transactions change the equation', html:`<div class="tw"><table class="tbl">
+<tr><th>Transaction</th><th>Effect</th></tr>
+<tr><td>Owner pays in money</td><td>Assets ↑, Capital ↑</td></tr>
+<tr><td>Goods bought on credit</td><td>Assets ↑ (inventory), Liabilities ↑ (payables)</td></tr>
+<tr><td>Goods bought for cash</td><td>Inventory ↑, Bank ↓ (net 0)</td></tr>
+<tr><td>An expense paid (rent, telephone)</td><td>Assets ↓, Capital ↓ (the expense reduces profit)</td></tr>
+<tr><td>Goods costing 450 sold for 650</td><td>Assets ↑ 200, Capital ↑ 200 (profit)</td></tr>
+<tr><td>A supplier is paid</td><td>Assets ↓, Liabilities ↓</td></tr>
+<tr><td>A customer pays what they owe</td><td>Bank ↑, Receivables ↓ (net 0)</td></tr>
+<tr><td>Drawings (cash or goods)</td><td>Assets ↓, Capital ↓</td></tr>
+<tr><td>The owner pays a business creditor from personal money</td><td>Liabilities ↓, Capital ↑</td></tr>
+</table></div>`},
+{h:'Income, expenses and “non-expenses”', html:`<p><b>Revenue / income</b>: sales, profit on sale of NCA, interest receivable, discounts received.</p>
+<p><b>Expenses</b>: COGS, depreciation, loss on sale of NCA, discounts allowed, irrecoverable debts and an increase in the allowance.</p>
+<p><b>Neither</b>: capital introduced, a loan received, a loan repaid, drawings, buying a non-current asset.</p>`},
+{h:'Profit ≠ cash', html:`<p>A business can be profitable and still have less money in the bank if customers take <b>longer</b> to pay (receivables rise), assets are bought, a loan is repaid, drawings are large or inventory builds up.</p>
+<div class="trap"><ul><li>Depreciation reduces profit but <b>not</b> cash.</li><li>If <b>we</b> take longer to pay suppliers, cash goes <b>up</b>, not down.</li><li>When working out profit, <b>subtract</b> capital introduced and <b>add</b> drawings.</li></ul></div>`},
+{h:'Glossary', html:gl([['net assets','assets minus liabilities'],['capital introduced','extra money the owner puts in'],['drawings','what the owner takes out'],['opening / closing capital','capital at the start / end of the period'],['discounts allowed','discounts we give customers'],['discounts received','discounts suppliers give us']])}
+]};
+LESSONS_I18N.uz.equation = {
+lead:`Assets = Liabilities + Capital, kapital qanday o‘zgaradi va net assets o‘zgarishidan foydani qanday topish. 3 ballik odatiy savollar.`,
+sections:[
+{h:'Tenglama', html:`<div class="formula">Assets = Liabilities + Capital<br>Net assets = Assets − Liabilities = Capital</div>
+<div class="formula">Closing capital = Opening capital + Capital introduced + Profit − Drawings<br>(zarar foyda o‘rniga ayiriladi)</div>
+<div class="formula">Profit = Closing net assets − Opening net assets − Capital introduced + Drawings</div>
+<p>Foyda va yangi kapital kapitalni <b>oshiradi</b>; zarar va drawings <b>kamaytiradi</b>.</p>`},
+{h:'Reviziyadan misollar', html:`<div class="ex">Mansur: yil boshida net assets $128,000, oxirida $184,000; yangi kapital $50,000; drawings $48,000.<br>Profit = 184,000 − 128,000 − 50,000 + 48,000 = <b>$54,000 profit</b>.</div>
+<div class="ex">Profit $35,400; yangi kapital $10,200; o‘zi uchun olingan tovarlar $6,000; boshidagi net assets $95,100.<br>Closing = 95,100 + 10,200 + 35,400 − 6,000 = <b>$134,700</b>.</div>`},
+{h:'Operatsiyalar tenglamani qanday o‘zgartiradi', html:`<div class="tw"><table class="tbl">
+<tr><th>Operatsiya</th><th>Ta’siri</th></tr>
+<tr><td>Egasi pul kiritadi</td><td>Assets ↑, Capital ↑</td></tr>
+<tr><td>Tovarni kreditga sotib olish</td><td>Assets ↑ (inventory), Liabilities ↑ (payables)</td></tr>
+<tr><td>Tovarni pulga sotib olish</td><td>Inventory ↑, Bank ↓ (natija 0)</td></tr>
+<tr><td>Xarajatni to‘lash (rent, telephone)</td><td>Assets ↓, Capital ↓ (xarajat foydani kamaytiradi)</td></tr>
+<tr><td>Cost 450 bo‘lgan tovarni 650 ga sotish</td><td>Assets ↑ 200, Capital ↑ 200 (foyda)</td></tr>
+<tr><td>Yetkazib beruvchiga to‘lov</td><td>Assets ↓, Liabilities ↓</td></tr>
+<tr><td>Xaridor qarzini to‘laydi</td><td>Bank ↑, Receivables ↓ (natija 0)</td></tr>
+<tr><td>Drawings (pul yoki tovar)</td><td>Assets ↓, Capital ↓</td></tr>
+<tr><td>Egasi kreditorga shaxsiy pulidan to‘laydi</td><td>Liabilities ↓, Capital ↑</td></tr>
+</table></div>`},
+{h:'Daromadlar, xarajatlar va «xarajat bo‘lmaganlar»', html:`<p><b>Revenue / income</b>: sales, profit on sale of NCA, interest receivable, discounts received.</p>
+<p><b>Expenses</b>: COGS, depreciation, loss on sale of NCA, discounts allowed, irrecoverable debts va allowance oshishi.</p>
+<p><b>Na unisi, na bunisi</b>: capital introduced, olingan kredit, kreditni qaytarish, drawings, uzoq muddatli aktiv sotib olish.</p>`},
+{h:'Foyda ≠ pul', html:`<p>Biznes foydali bo‘lsa ham, bankda pul kamroq bo‘lishi mumkin: xaridorlar <b>kechroq</b> to‘laydi (receivables oshadi), aktivlar sotib olingan, kredit qaytarilgan, drawings katta yoki zaxiralar to‘plangan.</p>
+<div class="trap"><ul><li>Depreciation foydani kamaytiradi, lekin pulni <b>emas</b>.</li><li>Agar <b>biz</b> yetkazib beruvchilarga kechroq to‘lasak, pul <b>ko‘payadi</b>, kamaymaydi.</li><li>Foydani hisoblashda capital introduced <b>ayiriladi</b>, drawings <b>qo‘shiladi</b>.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['net assets','sof aktivlar'],['capital introduced','egasining qo‘shimcha hissasi'],['drawings','egasining olgan mablag‘i'],['opening / closing capital','boshidagi / oxiridagi kapital'],['discounts allowed','xaridorlarga berilgan chegirmalar'],['discounts received','yetkazib beruvchilardan olingan chegirmalar']])}
+]};
+
+/* ===== double ===== */
+LESSONS_I18N.en.double = {
+lead:`Debit and credit: the rules for the five types of account and ready-made entries for common transactions.`,
+sections:[
+{h:'The rules', html:`<div class="tw"><table class="tbl">
+<tr><th>Type of account</th><th>Increase</th><th>Decrease</th><th>Normal balance</th></tr>
+<tr><td>Assets</td><td>Dr</td><td>Cr</td><td>Dr</td></tr>
+<tr><td>Expenses (and drawings)</td><td>Dr</td><td>Cr</td><td>Dr</td></tr>
+<tr><td>Liabilities</td><td>Cr</td><td>Dr</td><td>Cr</td></tr>
+<tr><td>Capital</td><td>Cr</td><td>Dr</td><td>Cr</td></tr>
+<tr><td>Revenue / income</td><td>Cr</td><td>Dr</td><td>Cr</td></tr>
+</table></div>
+<p class="note">Memory aid <b>DEAD CLIC</b>: <b>D</b>ebit = <b>E</b>xpenses, <b>A</b>ssets, <b>D</b>rawings; <b>C</b>redit = <b>L</b>iabilities, <b>I</b>ncome, <b>C</b>apital. Every debit has an equal credit.</p>`},
+{h:'Standard entries', html:`<div class="tw"><table class="tbl">
+<tr><th>Transaction</th><th>Dr</th><th>Cr</th></tr>
+<tr><td>Owner pays in money</td><td>Bank</td><td>Capital</td></tr>
+<tr><td>Goods bought on credit</td><td>Purchases</td><td>Trade payables</td></tr>
+<tr><td>Goods bought for cash</td><td>Purchases</td><td>Bank / Cash</td></tr>
+<tr><td>Sale on credit</td><td>Trade receivables</td><td>Sales</td></tr>
+<tr><td>Cash sale</td><td>Bank / Cash</td><td>Sales</td></tr>
+<tr><td>Supplier paid</td><td>Trade payables</td><td>Bank</td></tr>
+<tr><td>Customer pays</td><td>Bank</td><td>Trade receivables</td></tr>
+<tr><td>Expense paid (wages, rent)</td><td>Expense</td><td>Bank</td></tr>
+<tr><td>Loan received</td><td>Bank</td><td>Loan</td></tr>
+<tr><td>Machine or building bought on credit</td><td>Machine / Building</td><td>Sundry payables</td></tr>
+<tr><td>Goods returned by a customer</td><td>Sales returns</td><td>Trade receivables</td></tr>
+<tr><td>Goods returned to a supplier</td><td>Trade payables</td><td>Purchase returns</td></tr>
+<tr><td>Discount allowed (to a customer)</td><td>Discounts allowed</td><td>Trade receivables</td></tr>
+<tr><td>Discount received (from a supplier)</td><td>Trade payables</td><td>Discounts received</td></tr>
+<tr><td>Drawings of cash / goods</td><td>Drawings</td><td>Bank / Purchases</td></tr>
+<tr><td>Owner pays a creditor from personal money</td><td>Trade payables</td><td>Capital</td></tr>
+</table></div>`},
+{h:'Four steps to solve it', html:`<ol><li>Which accounts are affected?</li><li>What type is each one: asset, liability, capital, income or expense?</li><li>Does it increase or decrease? Use the table → Dr or Cr.</li><li>Check: total Dr = total Cr.</li></ol>
+<div class="ex">A sale for $5,250: $4,500 paid at once and $750 in 30 days.<br>Dr Cash 4,500; Dr Receivables 750; Cr Sales 5,250.</div>`},
+{h:'Traps', html:`<div class="trap"><ul>
+<li>Goods for resale go to the <b>Purchases</b> account, not Inventory.</li>
+<li>The supplier of a <b>machine</b> is a <b>sundry payable</b>; the supplier of <b>goods</b> is a trade payable.</li>
+<li>Selling office furniture is <b>not Sales</b> (it is a disposal of an asset).</li>
+<li>A discount allowed is an expense; a discount received is income. Do not mix up the sides.</li>
+<li>A loan received is <b>not income</b>: Cr Loan, not Cr Sales.</li>
+</ul></div>`},
+{h:'Glossary', html:gl([['debit (Dr)','the left-hand side of an account'],['credit (Cr)','the right-hand side of an account'],['journal entry','a record of the debit and credit'],['sundry payables','other payables (not for goods)'],['purchase returns','goods returned to suppliers'],['sales returns','goods returned by customers']])}
+]};
+LESSONS_I18N.uz.double = {
+lead:`Debet va kredit: besh turdagi hisoblar uchun qoidalar va odatiy operatsiyalar uchun tayyor provodkalar.`,
+sections:[
+{h:'Qoidalar', html:`<div class="tw"><table class="tbl">
+<tr><th>Hisob turi</th><th>Oshishi</th><th>Kamayishi</th><th>Odatiy qoldiq</th></tr>
+<tr><td>Assets</td><td>Dr</td><td>Cr</td><td>Dr</td></tr>
+<tr><td>Expenses (va drawings)</td><td>Dr</td><td>Cr</td><td>Dr</td></tr>
+<tr><td>Liabilities</td><td>Cr</td><td>Dr</td><td>Cr</td></tr>
+<tr><td>Capital</td><td>Cr</td><td>Dr</td><td>Cr</td></tr>
+<tr><td>Revenue / income</td><td>Cr</td><td>Dr</td><td>Cr</td></tr>
+</table></div>
+<p class="note">Eslab qolish uchun <b>DEAD CLIC</b>: <b>D</b>ebit = <b>E</b>xpenses, <b>A</b>ssets, <b>D</b>rawings; <b>C</b>redit = <b>L</b>iabilities, <b>I</b>ncome, <b>C</b>apital. Har bir debetga teng kredit to‘g‘ri keladi.</p>`},
+{h:'Odatiy provodkalar', html:`<div class="tw"><table class="tbl">
+<tr><th>Operatsiya</th><th>Dr</th><th>Cr</th></tr>
+<tr><td>Egasi pul kiritadi</td><td>Bank</td><td>Capital</td></tr>
+<tr><td>Tovarni kreditga sotib olish</td><td>Purchases</td><td>Trade payables</td></tr>
+<tr><td>Tovarni pulga sotib olish</td><td>Purchases</td><td>Bank / Cash</td></tr>
+<tr><td>Kreditga sotish</td><td>Trade receivables</td><td>Sales</td></tr>
+<tr><td>Pulga sotish</td><td>Bank / Cash</td><td>Sales</td></tr>
+<tr><td>Yetkazib beruvchiga to‘lov</td><td>Trade payables</td><td>Bank</td></tr>
+<tr><td>Xaridor to‘laydi</td><td>Bank</td><td>Trade receivables</td></tr>
+<tr><td>Xarajatni to‘lash (wages, rent)</td><td>Expense</td><td>Bank</td></tr>
+<tr><td>Kredit olindi</td><td>Bank</td><td>Loan</td></tr>
+<tr><td>Stanok yoki bino kreditga</td><td>Machine / Building</td><td>Sundry payables</td></tr>
+<tr><td>Xaridordan qaytarish</td><td>Sales returns</td><td>Trade receivables</td></tr>
+<tr><td>Yetkazib beruvchiga qaytarish</td><td>Trade payables</td><td>Purchase returns</td></tr>
+<tr><td>Discount allowed (xaridorga)</td><td>Discounts allowed</td><td>Trade receivables</td></tr>
+<tr><td>Discount received (yetkazib beruvchidan)</td><td>Trade payables</td><td>Discounts received</td></tr>
+<tr><td>Drawings pulda / tovarda</td><td>Drawings</td><td>Bank / Purchases</td></tr>
+<tr><td>Egasi kreditorga o‘z pulidan to‘laydi</td><td>Trade payables</td><td>Capital</td></tr>
+</table></div>`},
+{h:'4 qadamda yechish', html:`<ol><li>Qaysi hisoblarga ta’sir qiladi?</li><li>Har birining turi qanday: asset, liability, capital, income, expense?</li><li>Oshadimi yoki kamayadimi? Jadval bo‘yicha → Dr yoki Cr.</li><li>Tekshiruv: Dr yig‘indisi = Cr yig‘indisi.</li></ol>
+<div class="ex">$5,250 ga sotish: $4,500 darhol, $750 30 kundan keyin.<br>Dr Cash 4,500; Dr Receivables 750; Cr Sales 5,250.</div>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul>
+<li>Qayta sotish uchun tovar — <b>Purchases</b> hisobi, Inventory emas.</li>
+<li><b>Stanok</b> yetkazib beruvchisi — <b>sundry payables</b>; <b>tovar</b> yetkazib beruvchisi — trade payables.</li>
+<li>Ofis mebelini sotish — <b>Sales emas</b> (bu aktivning chiqib ketishi).</li>
+<li>Discount allowed — xarajat; discount received — daromad. Tomonlarni adashtirma.</li>
+<li>Olingan kredit — <b>daromad emas</b>: Cr Loan, Cr Sales emas.</li>
+</ul></div>`},
+{h:'Lug‘at', html:gl([['debit (Dr)','debet (chap tomon)'],['credit (Cr)','kredit (o‘ng tomon)'],['journal entry','buxgalteriya provodkasi'],['sundry payables','boshqa kreditorlar'],['purchase returns','yetkazib beruvchilarga qaytarilgan tovarlar'],['sales returns','xaridorlardan qaytgan tovarlar']])}
+]};
+/* ===== ledger ===== */
+LESSONS_I18N.en.ledger = {
+lead:`T-accounts, how to balance off an account (balance c/d and b/d) and the trial balance. This almost always comes up in Section B.`,
+sections:[
+{h:'How to balance off an account', html:`<ol><li>Add up both sides.</li><li>Find the difference: this is the balance.</li><li>Write it as <b>Balance c/d</b> on the side with the <b>smaller</b> total, so the totals agree.</li><li>Rule off the totals (double line).</li><li>Below the totals, on the <b>opposite</b> side, write <b>Balance b/d</b>: the opening balance for the next period.</li></ol>
+<div class="tw"><table class="tbl tacct">
+<tr><th colspan="2">Dr · Cash at bank</th><th colspan="2">Cr</th></tr>
+<tr><td>1 Jan Capital</td><td class="n">10,000</td><td>2 Jan Purchases</td><td class="n">4,000</td></tr>
+<tr><td>5 Jan Sales</td><td class="n">1,500</td><td>3 Jan Delivery van</td><td class="n">2,000</td></tr>
+<tr><td></td><td></td><td>7 Jan Payables</td><td class="n">800</td></tr>
+<tr><td></td><td></td><td>8 Jan Rent</td><td class="n">200</td></tr>
+<tr><td></td><td></td><td>31 Jan <b>Balance c/d</b></td><td class="n">4,500</td></tr>
+<tr class="tot"><td></td><td class="n">11,500</td><td></td><td class="n">11,500</td></tr>
+<tr><td>1 Feb <b>Balance b/d</b></td><td class="n">4,500</td><td></td><td></td></tr>
+</table></div>
+<p>At the year end, income and expense accounts are closed off by transferring them to the <b>P&amp;L</b> (“to P/L”); asset, liability and capital accounts carry their balances forward to the next period.</p>`},
+{h:'Normal balances in the trial balance', html:`<div class="tw"><table class="tbl two">
+<tr><th>Debit balances</th><th>Credit balances</th></tr>
+<tr><td>Assets: non-current assets at cost, inventory, trade receivables, cash, bank</td><td>Liabilities: trade and sundry payables, loans, <b>bank overdraft</b></td></tr>
+<tr><td>Expenses: purchases, rent, wages, carriage, irrecoverable debts, discounts allowed, <b>returns inwards</b></td><td>Capital; income: sales, discounts received, <b>returns outwards</b>, interest received</td></tr>
+<tr><td><b>Drawings</b></td><td><b>Allowance for receivables</b>, <b>accumulated depreciation</b></td></tr>
+</table></div>`},
+{h:'Trial balance', html:`<ul><li>A list of the balances on all accounts at a date; total Dr must equal total Cr.</li><li>It checks the <b>arithmetic</b> of double entry and is the step before preparing the financial statements.</li><li>Limitation: the TB can balance even when there are errors (topic 8).</li><li>The balance at 31 December = balance b/d on 1 January. The opening TB for the next period uses these b/d figures.</li></ul>
+<div class="ex">Seminar 3, Q2: the TB was 47,420 = 47,420. Transactions: goods $500 (half on credit), sales $6,000 ($2,000 on credit), interest $700 paid from the bank.<br>Bank: 9,700 − 250 + 4,000 − 700 = <b>12,750</b>. New TB: <b>53,670 = 53,670</b>.</div>`},
+{h:'Traps', html:`<div class="trap"><ul>
+<li>b/d is always on the side <b>opposite</b> to c/d.</li>
+<li>“Balance in the TB at 31 Dec 2024” = balance b/d on 1 Jan 2025.</li>
+<li>Drawings are a <b>debit</b>; the allowance for receivables and accumulated depreciation are <b>credits</b>.</li>
+<li>If a question has both cash and cheques, keep Cash and Bank <b>separately</b> (as in revision Q2).</li>
+</ul></div>`},
+{h:'Glossary', html:gl([['balance c/d (carried down)','the closing balance written in to make the sides agree'],['balance b/d (brought down)','the opening balance for the next period'],['trial balance','a list of all account balances'],['T-account','a ledger account drawn as a T'],['bank overdraft','money owed to the bank on the current account'],['casting','adding up a column']])}
+]};
+LESSONS_I18N.uz.ledger = {
+lead:`T-hisoblar, hisobni qanday yopish (balance c/d va b/d) va sinov balansi (trial balance). Bu deyarli har doim Section B da bo‘ladi.`,
+sections:[
+{h:'Hisobni qanday yopish (balancing off)', html:`<ol><li>Ikkala tomonni qo‘sh.</li><li>Farqni top: bu qoldiq.</li><li>Uni <b>kichikroq</b> summali tomonga <b>Balance c/d</b> sifatida yoz, shunda jami summalar teng bo‘ladi.</li><li>Jamini chiqar (ikki chiziq).</li><li>Jami ostida <b>qarama-qarshi</b> tomonga <b>Balance b/d</b> yoz: bu keyingi davr boshidagi qoldiq.</li></ol>
+<div class="tw"><table class="tbl tacct">
+<tr><th colspan="2">Dr · Cash at bank</th><th colspan="2">Cr</th></tr>
+<tr><td>1 Jan Capital</td><td class="n">10,000</td><td>2 Jan Purchases</td><td class="n">4,000</td></tr>
+<tr><td>5 Jan Sales</td><td class="n">1,500</td><td>3 Jan Delivery van</td><td class="n">2,000</td></tr>
+<tr><td></td><td></td><td>7 Jan Payables</td><td class="n">800</td></tr>
+<tr><td></td><td></td><td>8 Jan Rent</td><td class="n">200</td></tr>
+<tr><td></td><td></td><td>31 Jan <b>Balance c/d</b></td><td class="n">4,500</td></tr>
+<tr class="tot"><td></td><td class="n">11,500</td><td></td><td class="n">11,500</td></tr>
+<tr><td>1 Feb <b>Balance b/d</b></td><td class="n">4,500</td><td></td><td></td></tr>
+</table></div>
+<p>Yil oxirida daromad va xarajat hisoblari <b>P&amp;L</b> ga o‘tkazish bilan yopiladi («to P/L»); aktiv, majburiyat va kapital hisoblari qoldig‘ini keyingi davrga o‘tkazadi.</p>`},
+{h:'Trial balance dagi odatiy qoldiqlar', html:`<div class="tw"><table class="tbl two">
+<tr><th>Debit balances</th><th>Credit balances</th></tr>
+<tr><td>Assets: non-current assets at cost, inventory, trade receivables, cash, bank</td><td>Liabilities: trade and sundry payables, loans, <b>bank overdraft</b></td></tr>
+<tr><td>Expenses: purchases, rent, wages, carriage, irrecoverable debts, discounts allowed, <b>returns inwards</b></td><td>Capital; income: sales, discounts received, <b>returns outwards</b>, interest received</td></tr>
+<tr><td><b>Drawings</b></td><td><b>Allowance for receivables</b>, <b>accumulated depreciation</b></td></tr>
+</table></div>`},
+{h:'Trial balance', html:`<ul><li>Ma’lum sanadagi barcha hisoblar qoldiqlari ro‘yxati; Dr jami Cr jamiga teng bo‘lishi kerak.</li><li>Ikki yoqlama yozuvning <b>arifmetikasini</b> tekshiradi; hisobot tuzishdan oldingi qadam.</li><li>Cheklov: xatolar bo‘lsa ham TB mos kelishi mumkin (8-mavzu).</li><li>31 dekabrdagi qoldiq = 1 yanvardagi balance b/d. Keyingi davrning opening TB si shu b/d larni oladi.</li></ul>
+<div class="ex">Seminar 3, Q2: TB 47,420 = 47,420 edi. Operatsiyalar: tovarlar $500 (yarmi kreditga), sotuvlar $6,000 ($2,000 kreditga), bankdan $700 foiz.<br>Bank: 9,700 − 250 + 4,000 − 700 = <b>12,750</b>. Yangi TB: <b>53,670 = 53,670</b>.</div>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul>
+<li>b/d har doim c/d ga <b>qarama-qarshi</b> tomonda.</li>
+<li>«Balance in the TB at 31 Dec 2024» = 1 Jan 2025 dagi balance b/d.</li>
+<li>Drawings — <b>debet</b>; allowance for receivables va accumulated depreciation — <b>kredit</b>.</li>
+<li>Masalada naqd pul ham, cheklar ham bo‘lsa, Cash va Bank ni <b>alohida</b> yurit (reviziya Q2 dagidek).</li>
+</ul></div>`},
+{h:'Lug‘at', html:gl([['balance c/d (carried down)','pastga o‘tkazilgan qoldiq'],['balance b/d (brought down)','davr boshidagi qoldiq'],['trial balance','sinov (aylanma) balansi'],['T-account','T-hisob'],['bank overdraft','overdraft (bankka qarz)'],['casting','qo‘shish (jamini hisoblash)']])}
+]};
+
+/* ===== errors ===== */
+LESSONS_I18N.en.errors = {
+lead:`Six errors the trial balance does not reveal, the errors that make it fail to balance, and the suspense account.`,
+sections:[
+{h:'The TB balances but there is an error', html:`<div class="tw"><table class="tbl">
+<tr><th>Error</th><th>What happened</th><th>Example</th></tr>
+<tr><td><b>Omission</b></td><td>the transaction was not recorded at all</td><td>a cash sale of $100 not recorded</td></tr>
+<tr><td><b>Commission</b></td><td>right type of account, but the wrong account</td><td>a sale to C Green posted to K Green</td></tr>
+<tr><td><b>Principle</b></td><td>the wrong <i>type</i> of account (asset ↔ expense)</td><td>a van posted to Purchases</td></tr>
+<tr><td><b>Original entry</b></td><td>the wrong amount in both accounts</td><td>$76 recorded as $67</td></tr>
+<tr><td><b>Complete reversal</b></td><td>Dr and Cr swapped</td><td>Dr Sales, Cr Cash $200</td></tr>
+<tr><td><b>Compensating</b></td><td>two errors cancel each other out</td><td>repairs +$90, insurance −$90</td></tr>
+</table></div>
+<p class="note">Memory aid: <b>O · C · P · O · R · C</b>. They are corrected with an ordinary journal, <b>without</b> a suspense account.</p>`},
+{h:'The TB does not balance → suspense account', html:`<ul><li>A single-sided entry (only a Dr or only a Cr recorded).</li><li>Dr and Cr for different amounts (a transposition in one account only).</li><li>Two debits or two credits.</li><li>A casting (addition) error in an account; a balance left out of the TB or put on the wrong side.</li></ul>
+<p>A <b>suspense account</b> is a temporary account used (1) for the difference in the TB and (2) when the bookkeeper does not know where to post one side of an entry. It must be cleared to zero before the financial statements are prepared.</p>
+<div class="formula">Total Dr greater than total Cr → suspense on the <b>credit</b> side (and vice versa)</div>`},
+{h:'The “Should / Did / Correct” method', html:`<div class="ex"><b>Lecture example:</b> an asset costing $100 was recorded as Dr Asset 10, Cr Cash 100.<br>Should: Dr Asset 100 / Cr Cash 100.<br>Did: Dr Asset 10 / Cr Cash 100 → debit short by 90 → suspense Dr 90.<br>Correct: <b>Dr Asset 90 / Cr Suspense 90</b>. Cash is already right.</div>
+<p class="note">If nothing is said about the other side of the entry, assume it was recorded correctly.</p>`},
+{h:'Example: Early & Co (Seminar 3)', html:`<p>A suspense account with a credit balance of $1,040 is cleared like this:</p>
+<div class="tw"><table class="tbl">
+<tr><th>Error</th><th>Correction</th></tr>
+<tr><td>A sale of $1,000 was not posted to Sales</td><td>Dr Suspense 1,000 / Cr Sales 1,000</td></tr>
+<tr><td>Purchases of $350 recorded as $850</td><td>Dr Suspense 500 / Cr Purchases 500</td></tr>
+<tr><td>A sales credit note of $230 posted to purchase returns</td><td>Dr Purchase returns 230, Dr Sales returns 230 / Cr Suspense 460</td></tr>
+<tr><td>Commission of $257 posted to Sales</td><td>Dr Sales 257 / Cr Commission received 257 (no suspense)</td></tr>
+<tr><td>A sale to J Harris posted to J Hart</td><td>Dr J Harris 678 / Cr J Hart 678 (no suspense)</td></tr>
+</table></div>
+<p>Check: 1,000 + 500 − 460 = <b>1,040</b>, so the suspense account is cleared.</p>`},
+{h:'Effect on profit', html:`<p>A van costing $15,000 was posted to Purchases: expenses are overstated, so profit is <b>understated</b> by $15,000 (ignoring depreciation).</p>`},
+{h:'Glossary', html:gl([['error of omission','a transaction left out completely'],['error of commission','posted to the wrong account of the right type'],['error of principle','posted to the wrong type of account'],['transposition','digits swapped (76 → 67)'],['suspense account','a temporary account until the error is found'],['correcting journal','the entry that fixes an error']])}
+]};
+LESSONS_I18N.uz.errors = {
+lead:`Trial balance sezmaydigan oltita xato, u mos kelmasligiga sabab bo‘ladigan xatolar va suspense account.`,
+sections:[
+{h:'TB mos keladi, lekin xato bor', html:`<div class="tw"><table class="tbl">
+<tr><th>Xato</th><th>Nima bo‘ldi</th><th>Misol</th></tr>
+<tr><td><b>Omission</b></td><td>operatsiya umuman yozilmagan</td><td>$100 lik cash sale yozilmagan</td></tr>
+<tr><td><b>Commission</b></td><td>hisob turi to‘g‘ri, lekin boshqa hisob</td><td>C Green ga sotuv K Green ga yozilgan</td></tr>
+<tr><td><b>Principle</b></td><td>hisobning <i>turi</i> noto‘g‘ri (aktiv ↔ xarajat)</td><td>furgon Purchases ga yozilgan</td></tr>
+<tr><td><b>Original entry</b></td><td>ikkala hisobda noto‘g‘ri summa</td><td>$76 $67 deb yozilgan</td></tr>
+<tr><td><b>Complete reversal</b></td><td>Dr va Cr almashib ketgan</td><td>Dr Sales, Cr Cash $200</td></tr>
+<tr><td><b>Compensating</b></td><td>ikki xato bir-birini yo‘qqa chiqaradi</td><td>repairs +$90, insurance −$90</td></tr>
+</table></div>
+<p class="note">Eslab qolish uchun: <b>O · C · P · O · R · C</b>. Ular oddiy provodka bilan, suspense <b>siz</b> tuzatiladi.</p>`},
+{h:'TB mos kelmaydi → suspense account', html:`<ul><li>Bir tomonlama yozuv (faqat Dr yoki faqat Cr yozilgan).</li><li>Dr va Cr turli summalarda (transposition faqat bitta hisobda).</li><li>Ikki debet yoki ikki kredit.</li><li>Hisobda qo‘shish xatosi (casting); qoldiq TB ga kiritilmagan yoki noto‘g‘ri tomonda.</li></ul>
+<p><b>Suspense account</b> — vaqtinchalik hisob: (1) TB dagi farq uchun; (2) buxgalter tomonlardan birini qayerga yozishni bilmaganda. Hisobot tuzilgunga qadar u nolga tushishi kerak.</p>
+<div class="formula">Dr jami Cr jamidan katta → suspense <b>kreditga</b> (va aksincha)</div>`},
+{h:'«Should / Did / Correct» usuli', html:`<div class="ex"><b>Ma’ruzadan misol:</b> $100 lik aktiv Dr Asset 10, Cr Cash 100 deb yozilgan.<br>Should: Dr Asset 100 / Cr Cash 100.<br>Did: Dr Asset 10 / Cr Cash 100 → debet 90 ga yetmaydi → suspense Dr 90.<br>Correct: <b>Dr Asset 90 / Cr Suspense 90</b>. Cash allaqachon to‘g‘ri.</div>
+<p class="note">Ikkinchi tomon haqida hech narsa aytilmagan bo‘lsa, u to‘g‘ri yozilgan deb hisobla.</p>`},
+{h:'Misol: Early & Co (Seminar 3)', html:`<p>$1,040 kredit qoldiqli suspense quyidagicha yopiladi:</p>
+<div class="tw"><table class="tbl">
+<tr><th>Xato</th><th>Tuzatish</th></tr>
+<tr><td>$1,000 lik sotuv Sales ga tushmagan</td><td>Dr Suspense 1,000 / Cr Sales 1,000</td></tr>
+<tr><td>$350 lik Purchases $850 deb yozilgan</td><td>Dr Suspense 500 / Cr Purchases 500</td></tr>
+<tr><td>$230 lik sales credit note purchase returns ga tushgan</td><td>Dr Purchase returns 230, Dr Sales returns 230 / Cr Suspense 460</td></tr>
+<tr><td>$257 lik commission Sales ga yozilgan</td><td>Dr Sales 257 / Cr Commission received 257 (suspensesiz)</td></tr>
+<tr><td>J Harris ga sotuv J Hart ga yozilgan</td><td>Dr J Harris 678 / Cr J Hart 678 (suspensesiz)</td></tr>
+</table></div>
+<p>Tekshiruv: 1,000 + 500 − 460 = <b>1,040</b>, suspense nolga tushdi.</p>`},
+{h:'Foydaga ta’siri', html:`<p>$15,000 lik furgon Purchases ga yozilgan: xarajatlar oshirib ko‘rsatilgan, demak foyda $15,000 ga <b>kamaytirib ko‘rsatilgan</b> (amortizatsiyani hisobga olmaganda).</p>`},
+{h:'Lug‘at', html:gl([['error of omission','tushirib qoldirish xatosi'],['error of commission','shu turdagi boshqa hisobga yozish'],['error of principle','tamoyil xatosi (hisob turi noto‘g‘ri)'],['transposition','raqamlar o‘rnini almashtirish (76 → 67)'],['suspense account','«aniqlanguncha» hisobi'],['correcting journal','tuzatish provodkasi']])}
+]};
+
+/* ===== inventory ===== */
+LESSONS_I18N.en.inventory = {
+lead:`IAS 2: what goes into the cost of inventory, lower of cost and NRV, calculating COGS, and the FIFO, LIFO and AVCO methods (periodic and perpetual).`,
+sections:[
+{h:'IAS 2 in brief', html:`<ul><li><b>Inventory</b>: goods held for sale, goods in production (WIP) or materials to be used in production.</li><li>Valuation: <b>lower of cost and NRV</b>.</li><li><b>NRV</b> = estimated selling price − costs to complete and sell.</li></ul>
+<div class="tw"><table class="tbl two">
+<tr><th>Included in cost</th><th>Not included</th></tr>
+<tr><td>purchase price <b>less trade discount</b>, import duties, transport to the warehouse (carriage inwards, freight), direct labour and production overheads</td><td>selling costs, carriage <b>outwards</b>, storage of finished goods, abnormal wastage, administrative overheads</td></tr>
+</table></div>`},
+{h:'COGS and gross profit', html:`<div class="formula">COGS = Opening inventory + Purchases − Returns outwards + Carriage inwards − Closing inventory<br>Gross profit = Sales − COGS<br>Net profit = Gross profit + other income − expenses</div>
+<div class="ex">Peter (lecture 4): 9,500 + 15,000 + 1,000 − 9,600 = <b>COGS 15,900</b>; GP = 20,000 − 15,900 = <b>4,100</b>.</div>
+<div class="ex">Seminar 4: 3,000 + 45,000 − 5,000 − 4,000 = <b>COGS 39,000</b>; GP = 65,000 − 39,000 = <b>26,000</b>.</div>
+<p>Entries: opening inventory — Dr Cost of sales / Cr Inventory; closing inventory — <b>Dr Inventory / Cr Cost of sales</b>. Closing inventory is a <b>current asset</b> in the balance sheet.</p>`},
+{h:'FIFO, LIFO and AVCO on one example', html:`<p>SS Ltd (Seminar 4): 20 t × $18; bought 48 t × $20, 15 t × $24 and 10 t × $25. In total 93 t = $1,930. Sold 60 t, so 33 t are left.</p>
+<div class="tw"><table class="tbl">
+<tr><th>Method</th><th>Idea</th><th>COGS</th><th>Closing</th></tr>
+<tr><td><b>FIFO</b></td><td>the oldest units go out first; the newest are left</td><td class="n">20×18 + 40×20 = 1,160</td><td class="n">10×25 + 15×24 + 8×20 = 770</td></tr>
+<tr><td><b>LIFO</b></td><td>the newest units go out first; the oldest are left</td><td class="n">10×25 + 15×24 + 35×20 = 1,310</td><td class="n">20×18 + 13×20 = 620</td></tr>
+<tr><td><b>AVCO</b></td><td>weighted average: total cost ÷ total units</td><td class="n">60 × 20.75 ≈ 1,245</td><td class="n">33 × 20.75 ≈ 685</td></tr>
+</table></div>
+<p>Check: COGS + closing = 1,930 whichever method is used.</p>`},
+{h:'Periodic vs perpetual', html:`<ul><li><b>Periodic</b>: COGS is worked out at the end of the period after a stock count; AVCO uses one average for the whole period.</li><li><b>Perpetual</b>: inventory and COGS are updated after every purchase and sale; AVCO is recalculated after every purchase.</li><li><b>FIFO</b> gives the same result under both systems; AVCO gives different results (G.D. Company: periodic 4,146, perpetual 4,026).</li></ul>`},
+{h:'How the method affects profit', html:`<p>When <b>prices are rising</b>: FIFO → higher closing inventory → lower COGS → <b>higher profit</b>. LIFO → the opposite. AVCO is in between.</p>
+<div class="trap"><ul><li><b>LIFO is not allowed under IAS 2</b>. FIFO and AVCO are allowed.</li><li>AVCO is an average <b>weighted by quantity</b>, not a simple average of the prices.</li><li>Returns outwards <b>reduce</b> purchases; carriage outwards is not part of COGS.</li><li>The chosen method is used every year: the concept of <b>consistency</b>.</li></ul></div>`},
+{h:'Glossary', html:gl([['inventory (stock)','goods held for sale'],['cost of goods sold (COGS)','the cost of the goods sold in the period'],['net realisable value','expected selling price less costs to sell'],['carriage inwards / outwards','delivery to us / to the customer'],['returns outwards','goods returned to suppliers'],['weighted average','an average that takes quantities into account'],['periodic / perpetual','updated at period end / after every movement']])}
+]};
+LESSONS_I18N.uz.inventory = {
+lead:`IAS 2: zaxiralar tannarxiga nima kiradi, lower of cost and NRV, COGS hisobi va FIFO, LIFO, AVCO usullari (periodic va perpetual).`,
+sections:[
+{h:'IAS 2 qisqacha', html:`<ul><li><b>Inventory</b> — sotish uchun zaxiralar, ishlab chiqarishdagilar (WIP) yoki ishlab chiqarish uchun materiallar.</li><li>Baholash: <b>lower of cost and NRV</b>.</li><li><b>NRV</b> = estimated selling price − costs to complete and sell.</li></ul>
+<div class="tw"><table class="tbl two">
+<tr><th>Cost ga kiradi</th><th>Kirmaydi</th></tr>
+<tr><td>sotib olish narxi <b>minus trade discount</b>, import duties, omborgacha tashish (carriage inwards, freight), direct labour va production overheads</td><td>selling costs, carriage <b>outwards</b>, tayyor mahsulotni saqlash, abnormal wastage, administrative overheads</td></tr>
+</table></div>`},
+{h:'COGS va gross profit', html:`<div class="formula">COGS = Opening inventory + Purchases − Returns outwards + Carriage inwards − Closing inventory<br>Gross profit = Sales − COGS<br>Net profit = Gross profit + other income − expenses</div>
+<div class="ex">Peter (4-ma’ruza): 9,500 + 15,000 + 1,000 − 9,600 = <b>COGS 15,900</b>; GP = 20,000 − 15,900 = <b>4,100</b>.</div>
+<div class="ex">Seminar 4: 3,000 + 45,000 − 5,000 − 4,000 = <b>COGS 39,000</b>; GP = 65,000 − 39,000 = <b>26,000</b>.</div>
+<p>Provodkalar: opening inventory — Dr Cost of sales / Cr Inventory; closing inventory — <b>Dr Inventory / Cr Cost of sales</b>. Balansda closing inventory — <b>current asset</b>.</p>`},
+{h:'Bitta misolda FIFO, LIFO, AVCO', html:`<p>SS Ltd (Seminar 4): 20 t × $18; sotib olindi 48 t × $20, 15 t × $24, 10 t × $25. Jami 93 t = $1,930. 60 t sotildi, qoldiq 33 t.</p>
+<div class="tw"><table class="tbl">
+<tr><th>Usul</th><th>G‘oya</th><th>COGS</th><th>Closing</th></tr>
+<tr><td><b>FIFO</b></td><td>birinchi eskilari chiqadi; qoldiqda yangilari</td><td class="n">20×18 + 40×20 = 1,160</td><td class="n">10×25 + 15×24 + 8×20 = 770</td></tr>
+<tr><td><b>LIFO</b></td><td>birinchi yangilari chiqadi; qoldiqda eskilari</td><td class="n">10×25 + 15×24 + 35×20 = 1,310</td><td class="n">20×18 + 13×20 = 620</td></tr>
+<tr><td><b>AVCO</b></td><td>o‘rtacha tortilgan: total cost ÷ total units</td><td class="n">60 × 20.75 ≈ 1,245</td><td class="n">33 × 20.75 ≈ 685</td></tr>
+</table></div>
+<p>Tekshiruv: istalgan usulda COGS + closing = 1,930.</p>`},
+{h:'Periodic va perpetual', html:`<ul><li><b>Periodic</b>: COGS davr oxirida, inventarizatsiyadan keyin hisoblanadi; AVCO — butun davr uchun bitta o‘rtacha.</li><li><b>Perpetual</b>: zaxiralar va COGS har bir xarid va sotuvdan keyin yangilanadi; AVCO har bir xariddan keyin qayta hisoblanadi.</li><li><b>FIFO</b> ikkala tizimda bir xil natija beradi; AVCO — har xil (G.D. Company: periodic 4,146, perpetual 4,026).</li></ul>`},
+{h:'Usulning foydaga ta’siri', html:`<p><b>Narxlar o‘sganda</b>: FIFO → closing inventory yuqori → COGS past → <b>foyda yuqori</b>. LIFO → aksincha. AVCO — o‘rtada.</p>
+<div class="trap"><ul><li><b>LIFO IAS 2 da taqiqlangan</b>. FIFO va AVCO ruxsat etilgan.</li><li>AVCO — narxlarning oddiy o‘rtachasi emas, <b>miqdor bo‘yicha tortilgan</b> o‘rtacha.</li><li>Returns outwards xaridlarni <b>kamaytiradi</b>; carriage outwards COGS ga kirmaydi.</li><li>Tanlangan usul har yili qo‘llaniladi — <b>consistency</b> konsepsiyasi.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['inventory (stock)','zaxiralar'],['cost of goods sold (COGS)','sotilgan tovarlar tannarxi'],['net realisable value','sof sotish qiymati'],['carriage inwards / outwards','bizgacha / xaridorgacha yetkazish'],['returns outwards','yetkazib beruvchilarga qaytarish'],['weighted average','o‘rtacha tortilgan'],['periodic / perpetual','davriy / uzluksiz hisob']])}
+]};
+/* ===== depr ===== */
+LESSONS_I18N.en.depr = {
+lead:`What goes into the cost of a non-current asset, why we depreciate, the straight-line and reducing balance methods, part-year charges and disposals.`,
+sections:[
+{h:'Cost of the asset (IAS 16)', html:`<div class="tw"><table class="tbl two">
+<tr><th>Capitalise (capital expenditure)</th><th>Expense in the period (revenue expenditure)</th></tr>
+<tr><td>purchase price, delivery, legal fees, installation and testing, improvements that increase the benefit (an extension to a shop)</td><td>repairs, redecoration, maintenance, staff training, administration, annual fees (road licence)</td></tr>
+</table></div>
+<div class="ex">Billie (Kaplan): building 250,000 + legal fees 10,000 = <b>260,000</b> (painting 300 is an expense). Vehicles 116,000 + number plates 210 + delivery 180 = <b>116,390</b> (road licence 480 is an expense).</div>
+<p>Entry for the purchase: Dr Non-current asset / Cr Bank or Payables.</p>`},
+{h:'Why depreciate', html:`<p>An asset earns income over several years, so its cost is <b>spread over its useful life</b>: this is <b>matching</b>. Depreciation does not save up cash for a replacement and does not show market value.</p>
+<p>Causes: <b>physical</b> (wear and tear, rust), <b>economic</b> (obsolescence; inadequacy), <b>passage of time</b> (a right or lease runs out), <b>depletion</b> (a mine or oil field is used up).</p>`},
+{h:'Straight-line', html:`<div class="formula">Annual depreciation = (Cost − Residual value) ÷ Useful life<br>If a percentage is given: Cost × %. If no residual value is given, it is 0.</div>
+<div class="ex">Mead: (12,000 − 2,400) ÷ 4 = <b>2,400</b> a year.<br>ABC: (20,000 − 2,000) ÷ 4 = 4,500 a year = <b>375</b> a month; carrying amount after year 1 = 20,000 − 4,500 = <b>15,500</b>.</div>`},
+{h:'Reducing balance', html:`<div class="formula">Charge = NBV at the start of the year × %   (NBV = Cost − Accumulated depreciation)<br>Residual value is NOT deducted</div>
+<div class="tw"><table class="tbl">
+<tr><th>Year</th><th>Opening NBV</th><th>Charge 40%</th><th>Closing NBV</th></tr>
+<tr><td>1</td><td class="n">5,000</td><td class="n">2,000</td><td class="n">3,000</td></tr>
+<tr><td>2</td><td class="n">3,000</td><td class="n">1,200</td><td class="n">1,800</td></tr>
+<tr><td>3</td><td class="n">1,800</td><td class="n">720</td><td class="n">1,080</td></tr>
+<tr><td>4</td><td class="n">1,080</td><td class="n">432</td><td class="n">648</td></tr>
+</table></div>
+<p>Suitable when an asset gives more benefit in its early years (vehicles, computers).</p>`},
+{h:'Part-year (monthly) charges', html:`<div class="ex">Laura (revision): vehicle 525,000, residual 5,000, 5 years, bought on <b>1 March 2021</b>.<br>Per year: 520,000 ÷ 5 = 104,000; per month 8,667.<br>2021: March–December = <b>10 months</b> → 86,667. 2022: 104,000.<br>Accumulated at 31 Dec 2022 = <b>190,667</b>.</div>
+<p class="note">Count the months carefully: 1 March to 31 December is 10 months; from 1 October it is 3.</p>`},
+{h:'The entry and the balance sheet', html:`<div class="formula">Dr Depreciation expense (P&amp;L) / Cr Accumulated depreciation (SFP)</div>
+<p>In the balance sheet: Cost − Accumulated depreciation = <b>Carrying amount (NBV)</b>. Accumulated depreciation is a contra-asset (credit balance). Depreciation reduces profit, but not cash.</p>
+<p><b>Land</b> is not depreciated (unlimited life); buildings are. Useful life, residual value and method are reviewed every year; a change is a <b>change in accounting estimate</b> (IAS 8): the remaining NBV is spread over the remaining life.</p>`},
+{h:'Disposal', html:`<div class="formula">Profit / (loss) on disposal = Proceeds − Carrying amount at the date of sale</div>
+<div class="ex">Machine 3 (Seminar 5): cost 15,200, residual 5% = 760, 10 years → 1,444 a year. Owned from 1 Oct 2018 to 30 Jun 2020 = 21 months → 2,527. NBV = 12,673. Sold for 12,640 → <b>loss 33</b>.</div>
+<div class="trap"><ul><li>Under reducing balance the percentage is applied to <b>NBV</b>, not cost (except in the first year).</li><li>Do not forget to deduct the residual value under straight-line.</li><li>The aim of depreciation is to <b>spread the cost over the useful life</b>, not to provide “funds for replacement”.</li></ul></div>`},
+{h:'Glossary', html:gl([['non-current asset','an asset used for more than a year'],['residual (scrap) value','what the asset is worth at the end of its life'],['useful life','how long the business will use the asset'],['accumulated depreciation','total depreciation charged so far'],['carrying amount / NBV','cost less accumulated depreciation'],['straight-line','the same charge every year'],['reducing balance','a fixed % of the falling NBV'],['disposal','selling or scrapping an asset']])}
+]};
+LESSONS_I18N.uz.depr = {
+lead:`Asosiy vosita tannarxiga nima kiradi, amortizatsiya nima uchun kerak, straight-line va reducing balance usullari, oylar bo‘yicha hisob, chiqib ketish (disposal).`,
+sections:[
+{h:'Aktiv qiymati (IAS 16)', html:`<div class="tw"><table class="tbl two">
+<tr><th>Kapitallashtiriladi (capital expenditure)</th><th>Davr xarajati (revenue expenditure)</th></tr>
+<tr><td>sotib olish narxi, yetkazib berish, yuridik xizmatlar, o‘rnatish va sinash, foydani oshiradigan yaxshilanishlar (do‘konga qo‘shimcha qurilish)</td><td>ta’mirlash, bo‘yash, xizmat ko‘rsatish, xodimlarni o‘qitish, ma’muriyat, yillik yig‘imlar (road licence)</td></tr>
+</table></div>
+<div class="ex">Billie (Kaplan): bino 250,000 + legal fees 10,000 = <b>260,000</b> (bo‘yash 300 — xarajat). Mashinalar 116,000 + raqamlar 210 + yetkazib berish 180 = <b>116,390</b> (road licence 480 — xarajat).</div>
+<p>Sotib olish provodkasi: Dr Non-current asset / Cr Bank yoki Payables.</p>`},
+{h:'Amortizatsiya nima uchun kerak', html:`<p>Aktiv bir necha yil daromad keltiradi, shuning uchun uning qiymati <b>foydali xizmat muddatiga taqsimlanadi</b>: bu <b>matching</b>. Amortizatsiya almashtirish uchun pul yig‘maydi va bozor qiymatini ko‘rsatmaydi.</p>
+<p>Sabablari: <b>physical</b> (yeyilish, zang), <b>economic</b> (obsolescence — eskirish; inadequacy), <b>passage of time</b> (huquq muddati tugaydi), <b>depletion</b> (kon, neft tugashi).</p>`},
+{h:'Straight-line', html:`<div class="formula">Annual depreciation = (Cost − Residual value) ÷ Useful life<br>Foiz berilgan bo‘lsa: Cost × %. Residual berilmagan bo‘lsa, u 0 ga teng.</div>
+<div class="ex">Mead: (12,000 − 2,400) ÷ 4 = yiliga <b>2,400</b>.<br>ABC: (20,000 − 2,000) ÷ 4 = yiliga 4,500 = oyiga <b>375</b>; 1-yildan keyingi carrying amount 20,000 − 4,500 = <b>15,500</b>.</div>`},
+{h:'Reducing balance', html:`<div class="formula">Charge = yil boshidagi NBV × %   (NBV = Cost − Accumulated depreciation)<br>Residual value AYIRILMAYDI</div>
+<div class="tw"><table class="tbl">
+<tr><th>Yil</th><th>Boshidagi NBV</th><th>Charge 40%</th><th>Oxiridagi NBV</th></tr>
+<tr><td>1</td><td class="n">5,000</td><td class="n">2,000</td><td class="n">3,000</td></tr>
+<tr><td>2</td><td class="n">3,000</td><td class="n">1,200</td><td class="n">1,800</td></tr>
+<tr><td>3</td><td class="n">1,800</td><td class="n">720</td><td class="n">1,080</td></tr>
+<tr><td>4</td><td class="n">1,080</td><td class="n">432</td><td class="n">648</td></tr>
+</table></div>
+<p>Aktiv dastlabki yillarda ko‘proq foyda bersa mos keladi (transport, kompyuterlar).</p>`},
+{h:'Oylar bo‘yicha (part-year)', html:`<div class="ex">Laura (reviziya): mashina 525,000, residual 5,000, 5 yil, <b>1 March 2021</b> da sotib olingan.<br>Yiliga: 520,000 ÷ 5 = 104,000; oyiga 8,667.<br>2021: mart–dekabr = <b>10 oy</b> → 86,667. 2022: 104,000.<br>31 Dec 2022 dagi accumulated = <b>190,667</b>.</div>
+<p class="note">Oylarni diqqat bilan sana: 1 martdan 31 dekabrgacha — 10 oy; 1 oktyabrdan — 3 oy.</p>`},
+{h:'Provodka va balans', html:`<div class="formula">Dr Depreciation expense (P&amp;L) / Cr Accumulated depreciation (SFP)</div>
+<p>Balansda: Cost − Accumulated depreciation = <b>Carrying amount (NBV)</b>. Accumulated depreciation — kontr-aktiv (kredit qoldiq). Amortizatsiya foydani kamaytiradi, lekin pulni emas.</p>
+<p><b>Land</b> amortizatsiya qilinmaydi (cheksiz muddat); binolar amortizatsiya qilinadi. Muddat, residual va usul har yili qayta ko‘rib chiqiladi; o‘zgarish — <b>change in accounting estimate</b> (IAS 8): qolgan NBV qolgan muddatga bo‘linadi.</p>`},
+{h:'Chiqib ketish (disposal)', html:`<div class="formula">Profit / (loss) on disposal = Proceeds − sotilgan sanadagi Carrying amount</div>
+<div class="ex">Machine 3 (Seminar 5): cost 15,200, residual 5% = 760, 10 yil → yiliga 1,444. 1 Oct 2018 dan 30 Jun 2020 gacha egalik = 21 oy → 2,527. NBV = 12,673. 12,640 ga sotildi → <b>loss 33</b>.</div>
+<div class="trap"><ul><li>Reducing balance da foiz cost dan emas, <b>NBV</b> dan olinadi (birinchi yildan tashqari).</li><li>Straight-line da residual value ni ayirishni unutma.</li><li>Amortizatsiyaning maqsadi — <b>spread the cost over useful life</b>, «funds for replacement» emas.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['non-current asset','uzoq muddatli aktiv (asosiy vosita)'],['residual (scrap) value','tugatish qiymati'],['useful life','foydali xizmat muddati'],['accumulated depreciation','jamg‘arilgan amortizatsiya'],['carrying amount / NBV','balans (qoldiq) qiymati'],['straight-line','to‘g‘ri chiziqli usul'],['reducing balance','kamayib boruvchi qoldiq usuli'],['disposal','chiqib ketish (sotish)']])}
+]};
+
+/* ===== debts ===== */
+LESSONS_I18N.en.debts = {
+lead:`Writing off irrecoverable debts, the allowance for receivables (doubtful debts), changes in the allowance and their effect on profit.`,
+sections:[
+{h:'Two kinds of problem debt', html:`<ul><li><b>Irrecoverable (bad) debt</b>: we will definitely not be paid (bankruptcy, the customer has disappeared). We <b>write it off</b>.</li><li><b>Doubtful debt</b>: there is doubt, but the debt is not yet hopeless. We create an <b>allowance</b>; the debt stays in receivables.</li></ul>
+<p>The concept is <b>prudence</b>: we do not overstate assets and profit.</p>`},
+{h:'Entries', html:`<div class="tw"><table class="tbl">
+<tr><th>Situation</th><th>Entry</th></tr>
+<tr><td>Write off an irrecoverable debt</td><td>Dr Irrecoverable debts expense / Cr Trade receivables</td></tr>
+<tr><td>Create or <b>increase</b> the allowance</td><td>Dr Irrecoverable debts expense / Cr Allowance for receivables</td></tr>
+<tr><td><b>Reduce</b> the allowance</td><td>Dr Allowance for receivables / Cr Irrecoverable debts expense</td></tr>
+<tr><td>A debt written off earlier is recovered</td><td>Dr Cash / Cr Irrecoverable debts expense</td></tr>
+</table></div>`},
+{h:'Only the change in the allowance goes to P&L', html:`<div class="formula">Change = New allowance − Old allowance<br>Total charge = Irrecoverable debts written off + Increase in allowance (− decrease)</div>
+<ol><li>First write off the irrecoverable debts.</li><li>Work out the allowance on the <b>remaining</b> receivables.</li><li>Compare it with last year’s allowance: only the difference goes to P&amp;L.</li><li>In the balance sheet: Trade receivables − Allowance = net receivables (current assets).</li></ol>`},
+{h:'Table from the revision (2%)', html:`<div class="tw"><table class="tbl">
+<tr><th>Year</th><th>Receivables</th><th>Allowance 2%</th><th>Change</th><th>Profit</th></tr>
+<tr><td>2021</td><td class="n">77,000</td><td class="n">1,540</td><td class="n">+1,540</td><td>decreases</td></tr>
+<tr><td>2022</td><td class="n">92,000</td><td class="n">1,840</td><td class="n">+300</td><td>decreases</td></tr>
+<tr><td>2023</td><td class="n">86,000</td><td class="n">1,720</td><td class="n">−120</td><td>increases</td></tr>
+<tr><td>2024</td><td class="n">90,000</td><td class="n">1,800</td><td class="n">+80</td><td>decreases</td></tr>
+</table></div>
+<div class="ex">Seminar 5 MCQ: the allowance was 20,000, 90,000 was written off and the allowance needed is 24,000 → charge = 90,000 + 4,000 = <b>94,000</b>.</div>`},
+{h:'Ageing schedule', html:`<p>The allowance can be estimated from the age of the debts: under 1 month 5,000 × 1% = 50; 1–2 months 3,000 × 3% = 90; 2–3 months 800 × 4% = 32; 3–12 months 200 × 5% = 10; over a year 160 × 20% = 32. Total <b>214</b>. Net receivables = 9,160 − 214 = <b>8,946</b>.</p>
+<div class="trap"><ul><li>The allowance is a <b>credit</b> balance deducted from receivables; it is not a liability.</li><li>Only the <b>change</b> in the allowance goes to P&amp;L, not the whole allowance.</li><li>The percentage is applied <b>after</b> writing off irrecoverable debts.</li><li>Recovering a debt written off does not restore receivables: Dr Cash / Cr Irrecoverable debts expense.</li></ul></div>`},
+{h:'Glossary', html:gl([['irrecoverable (bad) debt','a debt that will not be paid'],['doubtful debt','a debt that may not be paid'],['allowance for receivables','an estimate of debts that may not be collected'],['write off','remove from receivables as an expense'],['ageing schedule','receivables analysed by how long they are overdue'],['debt recovered','cash received for a debt written off earlier']])}
+]};
+LESSONS_I18N.uz.debts = {
+lead:`Umidsiz qarzlarni hisobdan chiqarish, shubhali qarzlar zaxirasi (allowance for receivables), zaxira o‘zgarishi va uning foydaga ta’siri.`,
+sections:[
+{h:'Muammoli qarzlarning ikki turi', html:`<ul><li><b>Irrecoverable (bad) debt</b> — aniq olinmaydi (bankrotlik, mijoz yo‘qolgan). <b>Hisobdan chiqaramiz</b>.</li><li><b>Doubtful debt</b> — shubha bor, lekin qarz hali umidsiz emas. <b>Allowance</b> (zaxira) yaratamiz; qarz receivables da qoladi.</li></ul>
+<p>Konsepsiya — <b>prudence</b>: aktivlar va foydani oshirib ko‘rsatmaymiz.</p>`},
+{h:'Provodkalar', html:`<div class="tw"><table class="tbl">
+<tr><th>Vaziyat</th><th>Provodka</th></tr>
+<tr><td>Umidsiz qarzni hisobdan chiqarish</td><td>Dr Irrecoverable debts expense / Cr Trade receivables</td></tr>
+<tr><td>Zaxira yaratish yoki <b>oshirish</b></td><td>Dr Irrecoverable debts expense / Cr Allowance for receivables</td></tr>
+<tr><td>Zaxirani <b>kamaytirish</b></td><td>Dr Allowance for receivables / Cr Irrecoverable debts expense</td></tr>
+<tr><td>Avval hisobdan chiqarilgan qarz olindi</td><td>Dr Cash / Cr Irrecoverable debts expense</td></tr>
+</table></div>`},
+{h:'P&L ga faqat zaxira o‘zgarishi tushadi', html:`<div class="formula">Change = New allowance − Old allowance<br>Total charge = Irrecoverable debts written off + Increase in allowance (− decrease)</div>
+<ol><li>Avval umidsiz qarzlarni hisobdan chiqar.</li><li>Zaxirani <b>qolgan</b> receivables dan hisobla.</li><li>O‘tgan yilgi zaxira bilan solishtir: P&amp;L ga faqat farq tushadi.</li><li>Balansda: Trade receivables − Allowance = net receivables (current assets).</li></ol>`},
+{h:'Reviziyadagi jadval (2%)', html:`<div class="tw"><table class="tbl">
+<tr><th>Yil</th><th>Receivables</th><th>Allowance 2%</th><th>O‘zgarish</th><th>Foyda</th></tr>
+<tr><td>2021</td><td class="n">77,000</td><td class="n">1,540</td><td class="n">+1,540</td><td>kamayadi</td></tr>
+<tr><td>2022</td><td class="n">92,000</td><td class="n">1,840</td><td class="n">+300</td><td>kamayadi</td></tr>
+<tr><td>2023</td><td class="n">86,000</td><td class="n">1,720</td><td class="n">−120</td><td>oshadi</td></tr>
+<tr><td>2024</td><td class="n">90,000</td><td class="n">1,800</td><td class="n">+80</td><td>kamayadi</td></tr>
+</table></div>
+<div class="ex">Seminar 5 MCQ: zaxira 20,000 edi, 90,000 hisobdan chiqarildi, 24,000 zaxira kerak → charge = 90,000 + 4,000 = <b>94,000</b>.</div>`},
+{h:'Ageing schedule', html:`<p>Zaxirani qarzlar muddati bo‘yicha baholash mumkin: 1 oygacha 5,000 × 1% = 50; 1–2 oy 3,000 × 3% = 90; 2–3 oy 800 × 4% = 32; 3–12 oy 200 × 5% = 10; bir yildan ortiq 160 × 20% = 32. Jami <b>214</b>. Net receivables = 9,160 − 214 = <b>8,946</b>.</p>
+<div class="trap"><ul><li>Allowance — <b>kredit</b> qoldiq, receivables dan ayiriladi; bu liability emas.</li><li>P&amp;L ga butun zaxira emas, faqat <b>o‘zgarish</b> tushadi.</li><li>Foiz umidsiz qarzlar hisobdan chiqarilgandan <b>keyin</b> hisoblanadi.</li><li>Hisobdan chiqarilgan qarzning qaytishi receivables ni tiklamaydi: Dr Cash / Cr Irrecoverable debts expense.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['irrecoverable (bad) debt','umidsiz qarz'],['doubtful debt','shubhali qarz'],['allowance for receivables','shubhali qarzlar zaxirasi'],['write off','hisobdan chiqarish'],['ageing schedule','qarzdorlik muddatlari jadvali'],['debt recovered','hisobdan chiqarilgan qarzning qaytishi']])}
+]};
 </script>
 <script>/* Seeded question generators: the same seed always rebuilds the same question,
    so a generated question can be stored as "g:<generator>:<seed>" and shown again later. */
