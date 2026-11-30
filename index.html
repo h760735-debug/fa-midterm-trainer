@@ -3432,6 +3432,223 @@ sections:[
 {h:'Tuzoqlar', html:`<div class="trap"><ul><li>ROCE: foyda <b>foiz va soliqdan oldin</b>, kapital uzoq muddatli qarz <b>bilan birga</b>.</li><li>Quick ratio: inventory siz.</li><li>Payables days purchases dan hisoblanadi; ular bo‘lmasa, cost of sales dan.</li><li>Birliklar: marja va ROCE uchun %, turnover va interest cover uchun «marta», muddatlar uchun «kun», current va quick uchun x : 1.</li><li>Current ratio 1 dan katta bo‘lganda kreditorga bankdan to‘lash uni <b>oshiradi</b>: ikkala qism bir xil summaga kamayadi.</li></ul></div>`},
 {h:'Lug‘at', html:gl([['ratio analysis','koeffitsiyentlar tahlili'],['profitability','foydalilik'],['liquidity','likvidlik'],['solvency','to‘lov qobiliyati (uzoq muddatli)'],['ROCE','jalb qilingan kapital rentabelligi'],['capital employed','jalb qilingan kapital'],['acid-test (quick) ratio','tezkor likvidlik koeffitsiyenti'],['collection period','debitorlik qarzini undirish muddati'],['gearing','moliyaviy richag (qarz ulushi)'],['interest cover','foizlarni qoplash']])}
 ]};
+/* ===== cashflow ===== */
+LESSONS_I18N.en.cashflow = {
+lead:`Why profit is not the same as cash, the three sections of the statement under IAS 7, and step-by-step preparation by the indirect method, as in Section B.`,
+sections:[
+{h:'Profit ≠ cash', html:`<ul>
+<li>Sales and purchases <b>on credit</b>: the profit is there, but the cash is not yet.</li>
+<li><b>Non-cash items</b> in the P&amp;L: depreciation, irrecoverable debts and the allowance, profit or loss on disposal.</li>
+<li><b>Capital transactions</b> do not go through the P&amp;L: issuing shares, loans, buying non-current assets, repaying debt.</li>
+<li>Dividends and drawings reduce cash but are not expenses.</li>
+</ul>
+<p>IAS 7 requires companies to publish a statement of cash flows.</p>`},
+{h:'Cash and cash equivalents (IAS 7)', html:`<p><b>Cash</b> = cash on hand + demand deposits − <b>bank overdrafts</b>. Fixed (term) deposits are not cash, because they cannot be withdrawn on demand.</p>
+<p><b>Cash equivalents</b> are short-term, highly liquid investments that are readily convertible into a known amount of cash with an insignificant risk of changes in value.</p>`},
+{h:'The three sections', html:`<div class="tw"><table class="tbl">
+<tr><th>Section</th><th>What goes in it</th></tr>
+<tr><td><b>Operating</b></td><td>the main business: cash from customers, to suppliers and employees; interest paid and tax paid (course format)</td></tr>
+<tr><td><b>Investing</b></td><td>buying and selling non-current assets and investments, loans made to others; interest and dividends received</td></tr>
+<tr><td><b>Financing</b></td><td>issuing shares, raising and repaying loans and debentures, dividends paid</td></tr>
+</table></div>
+<p class="note">“Administration” is not an IAS 7 section. An increase in accounts payable is operating, not financing.</p>`},
+{h:'Indirect method: the course format', html:`<div class="tw"><table class="tbl">
+<tr><th>Cash flows from operating activities</th><th>Sign</th></tr>
+<tr><td>Profit before tax</td><td>X</td></tr>
+<tr><td>Add depreciation (and amortisation)</td><td>+</td></tr>
+<tr><td>Add loss on disposal / less profit on disposal</td><td>+ / −</td></tr>
+<tr><td>Add finance cost (interest expense)</td><td>+</td></tr>
+<tr><td>Inventory: decrease + / increase −</td><td>±</td></tr>
+<tr><td>Receivables and prepayments: decrease + / increase −</td><td>±</td></tr>
+<tr><td>Payables and accruals: increase + / decrease −</td><td>±</td></tr>
+<tr><td><b>Cash generated from operations</b></td><td>X</td></tr>
+<tr><td>Less interest paid · Less tax paid</td><td>−</td></tr>
+<tr><td><b>Net cash from operating activities</b></td><td>X</td></tr>
+<tr><td>Investing: proceeds from sale of NCA + ; purchase of NCA −</td><td>±</td></tr>
+<tr><td>Financing: shares issued +, loans received +, loans repaid −, dividends paid −</td><td>±</td></tr>
+<tr><td><b>Net increase / (decrease) in cash</b> + cash at beginning = <b>cash at end</b></td><td>X</td></tr>
+</table></div>
+<div class="formula">An asset went up → cash went out (−). A liability went up → cash stayed in (+).</div>`},
+{h:'Example: Kosinski Company (Seminar 9)', html:`<div class="tw"><table class="tbl">
+<tr><th>Kosinski · cash flow statement 2014</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Profit before tax</td><td></td><td class="n">783,000</td></tr>
+<tr><td>Depreciation</td><td class="n">880,000</td><td></td></tr>
+<tr><td>Loss on disposal of machinery</td><td class="n">24,000</td><td></td></tr>
+<tr><td>Increase in receivables (610,000 → 775,000)</td><td class="n">(165,000)</td><td></td></tr>
+<tr><td>Decrease in inventory (867,000 → 834,000)</td><td class="n">33,000</td><td></td></tr>
+<tr><td>Increase in payables (501,000 → 521,000)</td><td class="n">20,000</td><td class="n">792,000</td></tr>
+<tr><td>Cash generated from operations</td><td></td><td class="n">1,575,000</td></tr>
+<tr><td>Tax paid</td><td></td><td class="n">(353,000)</td></tr>
+<tr><td><b>Net cash from operating activities</b></td><td></td><td class="n">1,222,000</td></tr>
+<tr><td>Sale of machinery 270,000 − purchase 750,000</td><td></td><td class="n">(480,000)</td></tr>
+<tr><td>Dividends paid (financing)</td><td></td><td class="n">(200,000)</td></tr>
+<tr><td><b>Net increase in cash</b></td><td></td><td class="n">542,000</td></tr>
+<tr><td>Cash 1 January 130,000 → 31 December</td><td></td><td class="n">672,000</td></tr>
+</table></div>
+<p>Ridge Corp (Workshop 9): if the P&amp;L shows a finance cost of 100,000, it is <b>added back</b>, and the interest actually paid (100,000) is deducted separately lower down. Operating 1,560,000; investing 400,000 − 600,000 = (200,000); financing 800,000 − 200,000 − 250,000 = 350,000; increase in cash 1,710,000.</p>`},
+{h:'When you have to work out a figure', html:`<div class="formula">Tax paid = Opening tax payable + Tax expense − Closing tax payable<br>Interest paid = Interest expense + Opening interest payable − Closing interest payable<br>Proceeds from disposal = Carrying amount + Profit (or − Loss)<br>Shares issued = increase in share capital + increase in share premium</div>
+<div class="ex">Lampard (Workshop 10): tax 2,760 + 4,350 − 3,020 = <b>4,090</b>; interest 730 + 100 − 120 = <b>710</b>; disposal: NBV 1,974, proceeds 2,694 → profit of <b>720</b> is deducted; shares 1,000 + 869 = <b>1,869</b>.<br>Cash: the bank balance fell from 1,063 to 559 and the overdraft rose from 429 to 1,230 → cash and cash equivalents fell by 504 + 801 = <b>1,305</b>.</div>`},
+{h:'The direct method', html:`<p>It uses the actual receipts and payments from the cash book: from customers, to suppliers, to employees, interest and tax. The investing and financing sections are the same as under the indirect method.</p>
+<div class="formula">Cash from customers = Sales + Opening receivables − Closing receivables</div>`},
+{h:'Why the statement is useful', html:`<ul><li>It shows the main sources and uses of cash.</li><li>It explains why cash is low even when profit is reasonable.</li><li>It shows whether there will be enough cash for future payments such as tax and interest.</li><li>It shows whether new shares or loans will be needed.</li></ul>`},
+{h:'Traps', html:`<div class="trap"><ul><li>Depreciation is <b>added back</b> (it was deducted from profit but took no cash).</li><li>An increase in inventory or receivables is a <b>minus</b>; an increase in payables is a <b>plus</b>.</li><li>Profit on disposal is deducted in operating; the full sale proceeds go in investing.</li><li>Dividends paid are financing. An increase in payables is operating.</li><li>A bank overdraft is included in cash as a negative.</li></ul></div>`},
+{h:'Glossary', html:gl([['statement of cash flows','shows cash in and out for the period'],['cash equivalents','short-term investments close to cash'],['operating / investing / financing activities','day-to-day business / long-term assets / funding'],['indirect / direct method','start from profit / list actual receipts and payments'],['cash generated from operations','operating cash before interest and tax'],['proceeds from disposal','cash received from selling an asset'],['working capital','inventory + receivables − payables']])}
+]};
+LESSONS_I18N.uz.cashflow = {
+lead:`Nima uchun foyda pulga teng emas, IAS 7 bo‘yicha hisobotning uch bo‘limi va Section B dagidek bilvosita usulda (indirect method) qadamma-qadam tuzish.`,
+sections:[
+{h:'Foyda ≠ pul', html:`<ul>
+<li><b>Kreditga</b> sotuv va xaridlar: foyda bor, pul hali yo‘q.</li>
+<li>P&amp;L dagi <b>pulsiz moddalar</b>: depreciation, irrecoverable debts va allowance, profit yoki loss on disposal.</li>
+<li><b>Kapital operatsiyalar</b> P&amp;L dan o‘tmaydi: aksiya chiqarish, kreditlar, asosiy vositalar sotib olish, qarzni qaytarish.</li>
+<li>Dividendlar va drawings pulni kamaytiradi, lekin xarajat emas.</li>
+</ul>
+<p>IAS 7 kompaniyalarni statement of cash flows ni e’lon qilishga majbur qiladi.</p>`},
+{h:'Cash va cash equivalents (IAS 7)', html:`<p><b>Cash</b> = naqd pul + talab qilib olinadigan depozitlar − <b>bank overdrafts</b>. Muddatli depozitlar (fixed deposits) — cash emas: ularni talab bo‘yicha olib bo‘lmaydi.</p>
+<p><b>Cash equivalents</b> — qiymati o‘zgarish xavfi juda kichik bo‘lgan, ma’lum summadagi pulga oson aylanadigan qisqa muddatli yuqori likvid qo‘yilmalar.</p>`},
+{h:'Uch bo‘lim', html:`<div class="tw"><table class="tbl">
+<tr><th>Bo‘lim</th><th>Unga nima kiradi</th></tr>
+<tr><td><b>Operating</b></td><td>asosiy faoliyat: xaridorlardan pul, yetkazib beruvchilarga, xodimlarga; interest paid va tax paid (kurs formati)</td></tr>
+<tr><td><b>Investing</b></td><td>non-current assets va investitsiyalarni sotib olish va sotish, boshqalarga qarz berish; interest va dividends received</td></tr>
+<tr><td><b>Financing</b></td><td>aksiya chiqarish, kreditlar va debentures olish va qaytarish, dividends paid</td></tr>
+</table></div>
+<p class="note">«Administration» — IAS 7 bo‘limi emas. Accounts payable oshishi — operating, financing emas.</p>`},
+{h:'Bilvosita usul: kurs formati', html:`<div class="tw"><table class="tbl">
+<tr><th>Cash flows from operating activities</th><th>Belgi</th></tr>
+<tr><td>Profit before tax</td><td>X</td></tr>
+<tr><td>Add depreciation (va amortisation)</td><td>+</td></tr>
+<tr><td>Add loss on disposal / less profit on disposal</td><td>+ / −</td></tr>
+<tr><td>Add finance cost (interest expense)</td><td>+</td></tr>
+<tr><td>Inventory: decrease + / increase −</td><td>±</td></tr>
+<tr><td>Receivables va prepayments: decrease + / increase −</td><td>±</td></tr>
+<tr><td>Payables va accruals: increase + / decrease −</td><td>±</td></tr>
+<tr><td><b>Cash generated from operations</b></td><td>X</td></tr>
+<tr><td>Less interest paid · Less tax paid</td><td>−</td></tr>
+<tr><td><b>Net cash from operating activities</b></td><td>X</td></tr>
+<tr><td>Investing: proceeds from sale of NCA + ; purchase of NCA −</td><td>±</td></tr>
+<tr><td>Financing: shares issued +, loans received +, loans repaid −, dividends paid −</td><td>±</td></tr>
+<tr><td><b>Net increase / (decrease) in cash</b> + cash at beginning = <b>cash at end</b></td><td>X</td></tr>
+</table></div>
+<div class="formula">Aktiv oshdi → pul ketdi (−). Majburiyat oshdi → pul qoldi (+).</div>`},
+{h:'Misol: Kosinski Company (9-seminar)', html:`<div class="tw"><table class="tbl">
+<tr><th>Kosinski · cash flow statement 2014</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Profit before tax</td><td></td><td class="n">783,000</td></tr>
+<tr><td>Depreciation</td><td class="n">880,000</td><td></td></tr>
+<tr><td>Loss on disposal of machinery</td><td class="n">24,000</td><td></td></tr>
+<tr><td>Increase in receivables (610,000 → 775,000)</td><td class="n">(165,000)</td><td></td></tr>
+<tr><td>Decrease in inventory (867,000 → 834,000)</td><td class="n">33,000</td><td></td></tr>
+<tr><td>Increase in payables (501,000 → 521,000)</td><td class="n">20,000</td><td class="n">792,000</td></tr>
+<tr><td>Cash generated from operations</td><td></td><td class="n">1,575,000</td></tr>
+<tr><td>Tax paid</td><td></td><td class="n">(353,000)</td></tr>
+<tr><td><b>Net cash from operating activities</b></td><td></td><td class="n">1,222,000</td></tr>
+<tr><td>Sale of machinery 270,000 − purchase 750,000</td><td></td><td class="n">(480,000)</td></tr>
+<tr><td>Dividends paid (financing)</td><td></td><td class="n">(200,000)</td></tr>
+<tr><td><b>Net increase in cash</b></td><td></td><td class="n">542,000</td></tr>
+<tr><td>Cash 1 January 130,000 → 31 December</td><td></td><td class="n">672,000</td></tr>
+</table></div>
+<p>Ridge Corp (Workshop 9): P&amp;L da 100,000 finance cost bo‘lsa, u qaytib <b>qo‘shiladi</b>, haqiqatda to‘langan foizlar 100,000 esa pastda alohida ayiriladi. Operating 1,560,000; investing 400,000 − 600,000 = (200,000); financing 800,000 − 200,000 − 250,000 = 350,000; pulning o‘sishi 1,710,000.</p>`},
+{h:'Summani hisoblash kerak bo‘lganda', html:`<div class="formula">Tax paid = Opening tax payable + Tax expense − Closing tax payable<br>Interest paid = Interest expense + Opening interest payable − Closing interest payable<br>Proceeds from disposal = Carrying amount + Profit (yoki − Loss)<br>Shares issued = share capital o‘sishi + share premium o‘sishi</div>
+<div class="ex">Lampard (Workshop 10): tax 2,760 + 4,350 − 3,020 = <b>4,090</b>; interest 730 + 100 − 120 = <b>710</b>; disposal: NBV 1,974, proceeds 2,694 → <b>720</b> profit ayiriladi; shares 1,000 + 869 = <b>1,869</b>.<br>Cash: bank 1,063 dan 559 ga tushdi, overdraft 429 dan 1,230 ga oshdi → cash and cash equivalents 504 + 801 = <b>1,305</b> ga kamaydi.</div>`},
+{h:'To‘g‘ri usul (direct method)', html:`<p>Cash book dagi haqiqiy tushum va to‘lovlar olinadi: xaridorlardan, yetkazib beruvchilarga, xodimlarga, foizlar, soliq. Investing va financing bo‘limlari bilvosita usuldagidek.</p>
+<div class="formula">Cash from customers = Sales + Opening receivables − Closing receivables</div>`},
+{h:'Hisobot nima uchun kerak', html:`<ul><li>Pulning asosiy manbalari va sarflanish yo‘nalishlarini ko‘rsatadi.</li><li>Foyda me’yorida bo‘lsa ham, nima uchun pul kamligini tushuntiradi.</li><li>Kelgusi to‘lovlarga (soliq, foizlar) pul yetishini ko‘rsatadi.</li><li>Yangi aksiyalar yoki kreditlar kerak bo‘ladimi, ko‘rsatadi.</li></ul>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul><li>Depreciation <b>qo‘shiladi</b> (u foydadan ayirilgan, lekin pul olib ketmagan).</li><li>Inventory va receivables oshishi — <b>minus</b>; payables oshishi — <b>plyus</b>.</li><li>Profit on disposal operating da ayiriladi, sotuvdan tushgan butun pul esa investing ga yoziladi.</li><li>Dividends paid — financing. Increase in payables — operating.</li><li>Bank overdraft cash ga minus belgisi bilan kiradi.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['statement of cash flows','pul oqimlari to‘g‘risidagi hisobot'],['cash equivalents','pul ekvivalentlari'],['operating / investing / financing activities','operatsion / investitsiya / moliyaviy faoliyat'],['indirect / direct method','bilvosita / to‘g‘ri usul'],['cash generated from operations','operatsiyalardan olingan pul'],['proceeds from disposal','aktivni sotishdan tushum'],['working capital','aylanma kapital']])}
+]};
+
+/* ===== groups ===== */
+LESSONS_I18N.en.groups = {
+lead:`A group of companies: parent, subsidiary, associate. How to add the statements together line by line, cancel intra-group items, and calculate goodwill, NCI and group retained earnings.`,
+sections:[
+{h:'Terms', html:`<p>A <b>group</b> is a parent company (<b>parent</b>) and the companies it controls (<b>subsidiaries</b>). Example: KFC and Taco Bell are subsidiaries of Yum! Brands.</p>
+<p><b>Consolidation</b> means presenting the assets, liabilities and results of the group <b>as if it were a single company</b>. IFRS 10 requires the parent to prepare <b>consolidated (group) financial statements</b> covering all subsidiaries, domestic and foreign.</p>`},
+{h:'When a company is a subsidiary', html:`<p>The key is <b>control</b>, not just the shareholding. The parent:</p>
+<ol type="a"><li>owns more than half of the voting rights;</li><li>controls more than half of the votes by agreement with other investors;</li><li>can direct financial and operating policies by law or agreement;</li><li>can appoint or remove the majority of the board of directors;</li><li>has the majority of votes at board meetings.</li></ol>
+<div class="ex">British Tobacco owns 45% of Kent Co but appoints 4 of its 5 directors → Kent is a <b>subsidiary</b> (criterion d).</div>`},
+{h:'Associates and the equity method', html:`<p>An <b>associate</b> is a company over which the investor has <b>significant influence</b>: it can take part in decisions but does not control them (IAS 28). This usually means <b>20–50%</b> of the votes. Below 20% with influence is still an associate.</p>
+<p>Signs of influence: a seat on the board, taking part in policy-making, material transactions between the companies, interchange of managers, sharing essential technical information.</p>
+<div class="tw"><table class="tbl">
+<tr><th>Holding / influence</th><th>Status</th><th>Group accounting</th></tr>
+<tr><td>more than 50% or control</td><td>subsidiary</td><td>full consolidation (IFRS 10)</td></tr>
+<tr><td>20–50%, significant influence</td><td>associate</td><td>equity method (IAS 28)</td></tr>
+<tr><td>less than 20%, no influence</td><td>trade investment</td><td>an investment</td></tr>
+</table></div>
+<div class="formula">Investment in associate = Cost + Share of post-acquisition profit − Dividends received</div>
+<div class="ex">Santo bought 25% of Piston for 60,000; Piston earned 24,000 and paid dividends of 6,000 → 60,000 + 6,000 − 1,500 = <b>64,500</b>.</div>
+<p class="note">Non-voting preference shares give neither control nor influence (Vali Co: Orange Co is a trade investment).</p>`},
+{h:'Consolidated SoFP: the steps', html:`<ol><li><b>Add 100%</b> of the parent’s and subsidiary’s assets and liabilities line by line, even if the holding is 70%.</li><li><b>Cancel</b> the parent’s investment in the subsidiary against the subsidiary’s share capital (and pre-acquisition reserves) → this gives goodwill.</li><li><b>Cancel</b> intra-group balances: one company’s receivable against the other’s payable.</li><li>Group share capital is the <b>parent’s only</b>.</li><li>Show the <b>NCI</b> (non-controlling interest) in equity.</li></ol>
+<div class="ex">Gold owns 70% of Silver: non-current assets = 90,000 + 40,000 = <b>130,000</b>, not 90,000 + 70% × 40,000.<br>Platinum and Gold: receivables 70,000 − 15,000 (Gold owes Platinum) + 30,000 = <b>85,000</b>.<br>Banana and Melon: payables 180,000 + 120,000 − 20,000 = <b>280,000</b>.</div>`},
+{h:'Goodwill', html:`<div class="formula">Goodwill = Consideration transferred + Fair value of NCI at acquisition − Net assets of subsidiary at acquisition<br>Net assets at acquisition = Share capital + Share premium + Retained earnings at acquisition + Fair value adjustments</div>
+<div class="ex">P Co bought 100% of S Co (share capital 40,000) for 60,000 → goodwill <b>20,000</b>.<br>ABC and XYZ: 100 + 12 − (200 − 90) = <b>2 million</b>.<br>Pandora: 4m of 5m shares for 10,000; NCI 1m × $2 = 2,000; net assets 7,500 → 10,000 + 2,000 − 7,500 = <b>4,500</b>.<br>Revision: 195 + 90 − 126 = <b>159 million</b>.</div>
+<p>Goodwill is an intangible non-current asset in the consolidated SoFP (IFRS 3).</p>`},
+{h:'NCI and group retained earnings', html:`<div class="formula">NCI at reporting date = FV of NCI at acquisition + NCI% × post-acquisition retained earnings of S<br>Group retained earnings = Parent RE + Parent% × (S RE now − S RE at acquisition)</div>
+<div class="tw"><table class="tbl">
+<tr><th>Sun Co (75% of Run Co) · consolidated SoFP 31.12.2020</th><th class="n">$</th></tr>
+<tr><td>Goodwill: 60,000 + 15,000 − (40,000 + 5,000)</td><td class="n">30,000</td></tr>
+<tr><td>Tangible assets 50,000 + 35,000</td><td class="n">85,000</td></tr>
+<tr><td>Current assets 45,000 + 40,000</td><td class="n">85,000</td></tr>
+<tr><td><b>Total assets</b></td><td class="n"><b>200,000</b></td></tr>
+<tr><td>Share capital (Sun only)</td><td class="n">80,000</td></tr>
+<tr><td>Retained earnings: 55,000 + 75% × (15,000 − 5,000)</td><td class="n">62,500</td></tr>
+<tr><td>NCI: 15,000 + 25% × 10,000</td><td class="n">17,500</td></tr>
+<tr><td>Current liabilities 20,000 + 20,000</td><td class="n">40,000</td></tr>
+<tr><td><b>Total equity and liabilities</b></td><td class="n"><b>200,000</b></td></tr>
+</table></div>
+<p class="note">The investment in Run Co (60,000) disappears: it is replaced by goodwill and Run’s net assets.</p>`},
+{h:'Consolidated statement of profit or loss', html:`<p>Add 100% of income and expenses line by line, then split the profit for the year between the owners of the parent and the NCI.</p>
+<div class="formula">NCI share of profit = NCI% × Profit for the year of S<br>Retained earnings b/f (group) = Parent b/f + Parent% × (S b/f − S RE at acquisition)</div>
+<div class="ex">P Co owns 75% of S Co: profit 21,000 + 8,000 = 29,000; NCI 25% × 8,000 = <b>2,000</b>; owners <b>27,000</b>; RE b/f 87,000 + 75% × 17,000 = 99,750; c/f <b>126,750</b>.<br>Planet owns 80% of Earth: profit 340; NCI 20% × 40 = 8; owners 332; b/f 460 + 80% × (106 − 56) = 500; c/f <b>832</b> ($’000).</div>
+<p><b>Intra-group sales</b>: revenue and cost of sales are reduced by the <b>whole</b> amount of the sales. The unrealised profit in closing inventory is removed from gross profit.</p>
+<div class="ex">Botir sold goods to Azim for 25,000 at a 25% mark-up; 10,000 was left at the year end → revenue −25,000; gross profit −10,000 × 25/125 = <b>2,000</b>.</div>`},
+{h:'Traps', html:`<div class="trap"><ul><li>A subsidiary is consolidated at <b>100%</b>; the other owners’ share is shown separately as NCI.</li><li>Group share capital is the parent’s only.</li><li>Goodwill uses retained earnings <b>at the date of acquisition</b>; group RE uses <b>post-acquisition</b> profit.</li><li>Intra-group balances and sales are cancelled in full, whatever the percentage.</li><li>Mark-up 25% → profit = 25/125 of the price; margin 25% → 25/100.</li></ul></div>`},
+{h:'Glossary', html:gl([['group','a parent and its subsidiaries'],['parent / subsidiary','controlling / controlled company'],['associate','a company under significant influence'],['significant influence','power to take part in decisions, without control'],['equity method','cost plus share of profits less dividends'],['consolidated financial statements','group accounts presented as one entity'],['non-controlling interest (NCI)','the part of a subsidiary not owned by the parent'],['consideration transferred','the price paid for the subsidiary'],['pre- / post-acquisition','before / after the purchase'],['intra-group','between companies in the same group'],['unrealised profit','profit on goods still held in the group']])}
+]};
+LESSONS_I18N.uz.groups = {
+lead:`Kompaniyalar guruhi: parent, subsidiary, associate. Hisobotni satrma-satr qo‘shish, guruh ichidagi moddalarni chiqarish va goodwill, NCI va group retained earnings ni hisoblash.`,
+sections:[
+{h:'Atamalar', html:`<p><b>Group</b> — ona kompaniya (<b>parent</b>) va u nazorat qiladigan kompaniyalar (<b>subsidiaries</b>). Misol: KFC va Taco Bell — Yum! Brands ning subsidiaries.</p>
+<p><b>Consolidation</b> — guruhning aktivlari, majburiyatlari va natijalarini <b>go‘yo bitta kompaniyadek</b> ko‘rsatish. IFRS 10 parent dan barcha subsidiaries, mahalliy va xorijiy, bo‘yicha <b>consolidated (group) financial statements</b> tayyorlashni talab qiladi.</p>`},
+{h:'Kompaniya qachon subsidiary bo‘ladi', html:`<p>Asosiysi — faqat aksiyalar ulushi emas, <b>nazorat</b>. Parent:</p>
+<ol type="a"><li>ovozlarning yarmidan ko‘piga egalik qiladi;</li><li>boshqa investorlar bilan kelishuv bo‘yicha ovozlarning yarmidan ko‘pini nazorat qiladi;</li><li>qonun yoki kelishuv bo‘yicha moliyaviy va operatsion siyosatni boshqarishi mumkin;</li><li>direktorlar kengashining ko‘pchiligini tayinlashi yoki olib tashlashi mumkin;</li><li>kengash yig‘ilishlarida ovozlarning ko‘pchiligiga ega.</li></ol>
+<div class="ex">British Tobacco Kent Co ning 45% iga egalik qiladi, lekin 5 direktordan 4 tasini tayinlaydi → Kent — <b>subsidiary</b> (d mezon).</div>`},
+{h:'Associate va ulushli ishtirok usuli', html:`<p><b>Associate</b> — investor <b>significant influence</b> ga ega bo‘lgan kompaniya: qarorlarda ishtirok eta oladi, lekin nazorat qilmaydi (IAS 28). Odatda bu ovozlarning <b>20–50%</b> i. 20% dan kam, lekin ta’sir bo‘lsa, bu ham associate.</p>
+<p>Ta’sir belgilari: direktorlar kengashidagi o‘rin, siyosatni ishlab chiqishda ishtirok, kompaniyalar o‘rtasidagi muhim bitimlar, menejerlar almashinuvi, muhim texnik ma’lumot berish.</p>
+<div class="tw"><table class="tbl">
+<tr><th>Ulush / ta’sir</th><th>Maqomi</th><th>Guruhda hisobga olish</th></tr>
+<tr><td>50% dan ko‘p yoki nazorat</td><td>subsidiary</td><td>to‘liq konsolidatsiya (IFRS 10)</td></tr>
+<tr><td>20–50%, significant influence</td><td>associate</td><td>equity method (IAS 28)</td></tr>
+<tr><td>20% dan kam, ta’sirsiz</td><td>trade investment</td><td>investitsiya</td></tr>
+</table></div>
+<div class="formula">Investment in associate = Cost + Share of post-acquisition profit − Dividends received</div>
+<div class="ex">Santo Piston ning 25% ini 60,000 ga sotib oldi; Piston 24,000 ishlab topdi va 6,000 dividend to‘ladi → 60,000 + 6,000 − 1,500 = <b>64,500</b>.</div>
+<p class="note">Ovoz huquqisiz preference shares na nazorat, na ta’sir beradi (Vali Co: Orange Co — trade investment).</p>`},
+{h:'Consolidated SoFP: tartib', html:`<ol><li>Ulush 70% bo‘lsa ham, parent va subsidiary aktivlari va majburiyatlarining <b>100% ini satrma-satr qo‘sh</b>.</li><li>Parent dagi investment in subsidiary ni subsidiary ning share capital (va pre-acquisition reserves) iga qarshi <b>chiqar</b> → goodwill hosil bo‘ladi.</li><li>Guruh ichidagi qarzlarni <b>chiqar</b>: bir kompaniyaning receivable ini boshqasining payable iga qarshi.</li><li>Guruhda share capital — <b>faqat parent niki</b>.</li><li><b>NCI</b> (non-controlling interest) ni equity da ko‘rsat.</li></ol>
+<div class="ex">Gold Silver ning 70% iga egalik qiladi: non-current assets = 90,000 + 40,000 = <b>130,000</b>, 90,000 + 70% × 40,000 emas.<br>Platinum va Gold: receivables 70,000 − 15,000 (Gold Platinum ga qarzdor) + 30,000 = <b>85,000</b>.<br>Banana va Melon: payables 180,000 + 120,000 − 20,000 = <b>280,000</b>.</div>`},
+{h:'Goodwill', html:`<div class="formula">Goodwill = Consideration transferred + Fair value of NCI at acquisition − Net assets of subsidiary at acquisition<br>Net assets at acquisition = Share capital + Share premium + Retained earnings at acquisition + Fair value adjustments</div>
+<div class="ex">P Co S Co ning 100% ini (share capital 40,000) 60,000 ga sotib oldi → goodwill <b>20,000</b>.<br>ABC va XYZ: 100 + 12 − (200 − 90) = <b>2 million</b>.<br>Pandora: 5m aksiyadan 4m i 10,000 ga; NCI 1m × $2 = 2,000; net assets 7,500 → 10,000 + 2,000 − 7,500 = <b>4,500</b>.<br>Reviziya: 195 + 90 − 126 = <b>159 million</b>.</div>
+<p>Goodwill — consolidated SoFP da intangible non-current asset (IFRS 3).</p>`},
+{h:'NCI va group retained earnings', html:`<div class="formula">NCI at reporting date = FV of NCI at acquisition + NCI% × post-acquisition retained earnings of S<br>Group retained earnings = Parent RE + Parent% × (S RE now − S RE at acquisition)</div>
+<div class="tw"><table class="tbl">
+<tr><th>Sun Co (75% of Run Co) · consolidated SoFP 31.12.2020</th><th class="n">$</th></tr>
+<tr><td>Goodwill: 60,000 + 15,000 − (40,000 + 5,000)</td><td class="n">30,000</td></tr>
+<tr><td>Tangible assets 50,000 + 35,000</td><td class="n">85,000</td></tr>
+<tr><td>Current assets 45,000 + 40,000</td><td class="n">85,000</td></tr>
+<tr><td><b>Total assets</b></td><td class="n"><b>200,000</b></td></tr>
+<tr><td>Share capital (faqat Sun)</td><td class="n">80,000</td></tr>
+<tr><td>Retained earnings: 55,000 + 75% × (15,000 − 5,000)</td><td class="n">62,500</td></tr>
+<tr><td>NCI: 15,000 + 25% × 10,000</td><td class="n">17,500</td></tr>
+<tr><td>Current liabilities 20,000 + 20,000</td><td class="n">40,000</td></tr>
+<tr><td><b>Total equity and liabilities</b></td><td class="n"><b>200,000</b></td></tr>
+</table></div>
+<p class="note">Investment in Run Co (60,000) yo‘qoladi: u goodwill va Run ning sof aktivlari bilan almashtiriladi.</p>`},
+{h:'Consolidated statement of profit or loss', html:`<p>Daromad va xarajatlarning 100% i satrma-satr qo‘shiladi, keyin profit for the year owners of the parent va NCI o‘rtasida taqsimlanadi.</p>
+<div class="formula">NCI share of profit = NCI% × Profit for the year of S<br>Retained earnings b/f (group) = Parent b/f + Parent% × (S b/f − S RE at acquisition)</div>
+<div class="ex">P Co S Co ning 75% iga egalik qiladi: profit 21,000 + 8,000 = 29,000; NCI 25% × 8,000 = <b>2,000</b>; owners <b>27,000</b>; RE b/f 87,000 + 75% × 17,000 = 99,750; c/f <b>126,750</b>.<br>Planet Earth ning 80% iga egalik qiladi: profit 340; NCI 20% × 40 = 8; owners 332; b/f 460 + 80% × (106 − 56) = 500; c/f <b>832</b> ($’000).</div>
+<p><b>Guruh ichidagi sotuvlar</b>: revenue va cost of sales sotuvlarning <b>butun</b> summasiga kamaytiriladi. Qolgan tovardagi sotilmagan foyda (unrealised profit) gross profit dan chiqariladi.</p>
+<div class="ex">Botir Azim ga 25% ustama bilan 25,000 lik tovar sotdi; yil oxirida 10,000 qoldi → revenue −25,000; gross profit −10,000 × 25/125 = <b>2,000</b>.</div>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul><li>Subsidiary <b>100%</b> konsolidatsiya qilinadi, boshqalarning ulushi alohida NCI sifatida ko‘rsatiladi.</li><li>Guruh share capital i — faqat parent niki.</li><li>Goodwill <b>sotib olingan sanadagi</b> retained earnings bo‘yicha, group RE esa <b>post-acquisition</b> foyda bo‘yicha hisoblanadi.</li><li>Guruh ichidagi qarzlar va sotuvlar foizdan qat’i nazar to‘liq chiqariladi.</li><li>Mark-up 25% → foyda = narxning 25/125 qismi; margin 25% → 25/100.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['group','kompaniyalar guruhi'],['parent / subsidiary','ona / sho‘ba kompaniya'],['associate','assotsiatsiyalangan kompaniya'],['significant influence','sezilarli ta’sir'],['equity method','ulushli ishtirok usuli'],['consolidated financial statements','konsolidatsiyalangan hisobot'],['non-controlling interest (NCI)','nazoratsiz ulush'],['consideration transferred','berilgan to‘lov (sotib olish narxi)'],['pre- / post-acquisition','sotib olishdan oldin / keyin'],['intra-group','guruh ichidagi'],['unrealised profit','sotilmagan (realizatsiya qilinmagan) foyda']])}
+]};
 </script>
 <script>/* Seeded question generators: the same seed always rebuilds the same question,
    so a generated question can be stored as "g:<generator>:<seed>" and shown again later. */
