@@ -2968,6 +2968,470 @@ sections:[
 <div class="trap"><ul><li>Allowance — <b>kredit</b> qoldiq, receivables dan ayiriladi; bu liability emas.</li><li>P&amp;L ga butun zaxira emas, faqat <b>o‘zgarish</b> tushadi.</li><li>Foiz umidsiz qarzlar hisobdan chiqarilgandan <b>keyin</b> hisoblanadi.</li><li>Hisobdan chiqarilgan qarzning qaytishi receivables ni tiklamaydi: Dr Cash / Cr Irrecoverable debts expense.</li></ul></div>`},
 {h:'Lug‘at', html:gl([['irrecoverable (bad) debt','umidsiz qarz'],['doubtful debt','shubhali qarz'],['allowance for receivables','shubhali qarzlar zaxirasi'],['write off','hisobdan chiqarish'],['ageing schedule','qarzdorlik muddatlari jadvali'],['debt recovered','hisobdan chiqarilgan qarzning qaytishi']])}
 ]};
+/* ===== accruals ===== */
+LESSONS_I18N.en.accruals = {
+lead:`Bonus topic from week 6. It is not in the midterm revision, so check with your lecturer whether it is in the test.`,
+leadF:`Week 6. It is part of Section A in the final (the revision has questions on water and heating bills), and in Section B it appears as an adjustment to the trial balance.`,
+sections:[
+{h:'The idea', html:`<p>Under the <b>accruals (matching)</b> concept, income and expenses are recognised in the period they relate to, not when the cash moves.</p>
+<div class="tw"><table class="tbl">
+<tr><th>Situation</th><th>In the balance sheet</th><th>Entry</th></tr>
+<tr><td><b>Accrued expense</b>: the expense was incurred but not paid</td><td>current liability</td><td>Dr Expense / Cr Accruals</td></tr>
+<tr><td><b>Prepayment</b>: paid for a future period</td><td>current asset</td><td>Dr Prepayments / Cr Expense</td></tr>
+<tr><td><b>Accrued income</b>: earned but the cash has not been received</td><td>current asset</td><td>Dr Accrued income / Cr Income</td></tr>
+<tr><td><b>Deferred income</b>: cash received in advance</td><td>current liability</td><td>Dr Income / Cr Deferred income</td></tr>
+</table></div>`},
+{h:'The expense formula', html:`<div class="formula">Expense = Paid − Opening accrual + Closing accrual + Opening prepayment − Closing prepayment</div>
+<div class="ex">Electricity: paid 5,000; owed 400 at the start and 600 at the end → 5,000 − 400 + 600 = <b>5,200</b>.<br>Rent of 12,000 for a year paid on 1 October; the year ends on 31 December → expense 3,000, prepayment 9,000.</div>
+<div class="trap"><ul><li>An accrual increases the expense and creates a liability; a prepayment reduces the expense and creates an asset.</li><li>If an accrual is missed → profit is <b>overstated</b> and liabilities are understated.</li></ul></div>`},
+{h:'Questions from the final revision', html:`<div class="ex"><b>Water (Ikram):</b> on 1 January a bill of 200 was unpaid, 800 was paid during the year, and 220 was unpaid at 31 December.<br>Expense = 800 − 200 (last year’s expense) + 220 (this year’s expense, not yet paid) = <b>820</b>.</div>
+<div class="ex"><b>Heating (Ikram):</b> paid 5,200, of which 740 is for next year (closing prepayment); at the start of the year there was a prepayment of 410 (this year’s expense).<br>Expense = 5,200 + 410 − 740 = <b>4,870</b>.</div>
+<p class="note">The revision gives the options 5,000 / 5,400 / 4,700 / 5,300 for the heating question: none of them equals 4,870. There is probably a typo in the question, so check with your lecturer. The method does not change.</p>`},
+{h:'Accrued and deferred income', html:`<div class="ex">Sub-letting: 6,000 earned in the year, 4,500 received → income <b>6,000</b>, accrued income (current asset) <b>1,500</b>.<br>Rent of 9,000 received on 1 October for 12 months; the year ends on 31 December → income for 3 months <b>2,250</b>, deferred income (current liability) <b>6,750</b>.</div>`},
+{h:'How adjustments reach the statements', html:`<div class="tw"><table class="tbl">
+<tr><th>Adjustment</th><th>Statement of profit or loss</th><th>Statement of financial position</th></tr>
+<tr><td>Accrual of 218 for motor expenses</td><td>expense +218</td><td>current liability 218</td></tr>
+<tr><td>Prepayment of 680 for rent</td><td>expense −680</td><td>current asset 680</td></tr>
+<tr><td>Loan interest 17% × 30,000, 3,000 paid</td><td>finance cost 5,100</td><td>accrual 2,100</td></tr>
+</table></div>
+<p>In Section B (trial balance + notes) these are the most common adjustments: remember to record each one <b>twice</b>, in both statements.</p>`}
+]};
+LESSONS_I18N.uz.accruals = {
+lead:`6-haftaning bonus mavzusi. Midterm reviziyasida yo‘q: testga kiradimi, o‘qituvchidan aniqlab ol.`,
+leadF:`6-hafta. Finalning Section A qismiga kiradi (reviziyada suv va isitish haqida masalalar bor), Section B da esa trial balance ga tuzatish sifatida uchraydi.`,
+sections:[
+{h:'G‘oya', html:`<p><b>Accruals (matching)</b> konsepsiyasiga ko‘ra xarajatlar va daromadlar pul harakat qilganda emas, ular tegishli bo‘lgan davrda tan olinadi.</p>
+<div class="tw"><table class="tbl">
+<tr><th>Vaziyat</th><th>Balansda</th><th>Provodka</th></tr>
+<tr><td><b>Accrued expense</b>: xarajat bo‘ldi, to‘lanmagan</td><td>current liability</td><td>Dr Expense / Cr Accruals</td></tr>
+<tr><td><b>Prepayment</b>: kelgusi davr uchun oldindan to‘langan</td><td>current asset</td><td>Dr Prepayments / Cr Expense</td></tr>
+<tr><td><b>Accrued income</b>: ishlab topildi, pul olinmagan</td><td>current asset</td><td>Dr Accrued income / Cr Income</td></tr>
+<tr><td><b>Deferred income</b>: pul oldindan olingan</td><td>current liability</td><td>Dr Income / Cr Deferred income</td></tr>
+</table></div>`},
+{h:'Xarajat formulasi', html:`<div class="formula">Expense = Paid − Opening accrual + Closing accrual + Opening prepayment − Closing prepayment</div>
+<div class="ex">Elektr: 5,000 to‘langan; boshida 400, oxirida 600 qarz → 5,000 − 400 + 600 = <b>5,200</b>.<br>Yillik 12,000 ijara 1 oktyabrda to‘langan; yil 31 dekabrda tugaydi → expense 3,000, prepayment 9,000.</div>
+<div class="trap"><ul><li>Accrual xarajatni oshiradi va majburiyat yaratadi; prepayment xarajatni kamaytiradi va aktiv yaratadi.</li><li>Accrual hisobga olinmasa → foyda <b>oshirib ko‘rsatiladi</b>, majburiyatlar kamaytiriladi.</li></ul></div>`},
+{h:'Final reviziyasidan masalalar', html:`<div class="ex"><b>Suv (Ikram):</b> 1 yanvarda 200 lik to‘lanmagan hisob bor edi, yil davomida 800 to‘landi, 31 dekabrda 220 to‘lanmagan.<br>Expense = 800 − 200 (o‘tgan yil xarajati) + 220 (shu yil xarajati, hali to‘lanmagan) = <b>820</b>.</div>
+<div class="ex"><b>Isitish (Ikram):</b> 5,200 to‘landi; shundan 740 — keyingi yil uchun (oxiridagi prepayment); yil boshida 410 oldindan to‘lov bor edi (bu shu yil xarajati).<br>Expense = 5,200 + 410 − 740 = <b>4,870</b>.</div>
+<p class="note">Reviziyada isitish masalasiga 5,000 / 5,400 / 4,700 / 5,300 variantlari berilgan: hech biri 4,870 ga teng emas. Ehtimol, shartda xato bor, o‘qituvchidan aniqlab ol. Usul bundan o‘zgarmaydi.</p>`},
+{h:'Hisoblangan va kechiktirilgan daromad', html:`<div class="ex">Subijara: yil davomida 6,000 ishlab topildi, 4,500 olindi → income <b>6,000</b>, accrued income (current asset) <b>1,500</b>.<br>1 oktyabrda 12 oy uchun 9,000 ijara olindi, yil 31 dekabrda tugaydi → 3 oylik income <b>2,250</b>, deferred income (current liability) <b>6,750</b>.</div>`},
+{h:'Tuzatishlar hisobotlarga qanday tushadi', html:`<div class="tw"><table class="tbl">
+<tr><th>Tuzatish</th><th>Statement of profit or loss</th><th>Statement of financial position</th></tr>
+<tr><td>Motor expenses bo‘yicha 218 accrual</td><td>xarajat +218</td><td>current liability 218</td></tr>
+<tr><td>Rent bo‘yicha 680 prepayment</td><td>xarajat −680</td><td>current asset 680</td></tr>
+<tr><td>Kredit foizi 17% × 30,000, 3,000 to‘langan</td><td>finance cost 5,100</td><td>accrual 2,100</td></tr>
+</table></div>
+<p>Section B da (trial balance + notes) bular eng ko‘p uchraydigan tuzatishlar: har birini <b>ikki marta</b>, ikkala hisobotga yozishni unutma.</p>`}
+]};
+
+/* ===== sopl ===== */
+LESSONS_I18N.en.sopl = {
+lead:`How to build the statement of profit or loss from the trial balance and year-end adjustments: cost of sales, gross profit, expenses and profit. A company adds the split of expenses, finance cost, tax and dividends.`,
+sections:[
+{h:'What this statement is for', html:`<p>The <b>statement of profit or loss</b> (income statement, P&amp;L) shows the result <b>for a period</b>: income minus expenses = profit (or loss). The balance sheet is a “snapshot” at a date; the P&amp;L is a “film” of the year.</p>
+<p>The statement has two parts: the <b>trading account</b> (sales minus cost of sales = gross profit) and everything below it: other income, expenses and net profit.</p>`},
+{h:'Format: sole trader', html:`<div class="tw"><table class="tbl">
+<tr><th>Statement of profit or loss for the year ended …</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Sales revenue</td><td></td><td class="n">X</td></tr>
+<tr><td>Less returns inwards (sales returns)</td><td></td><td class="n">(X)</td></tr>
+<tr><td><b>Net sales</b></td><td></td><td class="n">X</td></tr>
+<tr><td>Opening inventory</td><td class="n">X</td><td></td></tr>
+<tr><td>Purchases − returns outwards + carriage inwards</td><td class="n">X</td><td></td></tr>
+<tr><td>Less closing inventory</td><td class="n">(X)</td><td></td></tr>
+<tr><td><b>Cost of sales</b></td><td></td><td class="n">(X)</td></tr>
+<tr><td><b>Gross profit</b></td><td></td><td class="n">X</td></tr>
+<tr><td>Add other income: discounts received, rent receivable, commission</td><td></td><td class="n">X</td></tr>
+<tr><td>Less expenses: wages, rent, heating, depreciation, irrecoverable debts, carriage outwards, discounts allowed, loan interest …</td><td></td><td class="n">(X)</td></tr>
+<tr><td><b>Net profit for the year</b> → to capital</td><td></td><td class="n">X</td></tr>
+</table></div>
+<div class="formula">Cost of sales = Opening inventory + Purchases − Returns outwards + Carriage inwards − Closing inventory</div>`},
+{h:'What goes where', html:`<div class="tw"><table class="tbl">
+<tr><th>Item</th><th>Where it goes</th></tr>
+<tr><td>Returns inwards (from customers)</td><td>deducted from sales</td></tr>
+<tr><td>Returns outwards (to suppliers)</td><td>deducted from purchases</td></tr>
+<tr><td>Carriage inwards (delivery to us)</td><td>in cost of sales</td></tr>
+<tr><td>Carriage outwards (delivery to customers)</td><td>an expense (distribution)</td></tr>
+<tr><td>Discounts received</td><td>other income, after gross profit</td></tr>
+<tr><td>Discounts allowed</td><td>an expense</td></tr>
+<tr><td>Drawings</td><td><b>not an expense</b>: they reduce capital in the balance sheet</td></tr>
+<tr><td>Buying equipment, repaying a loan</td><td><b>not expenses</b>: they go to the balance sheet; only depreciation and interest go to P&amp;L</td></tr>
+<tr><td>Opening inventory in the trial balance</td><td>in cost of sales; closing inventory is given in the notes</td></tr>
+</table></div>`},
+{h:'Year-end adjustments', html:`<ul>
+<li><b>Closing inventory</b>: reduces cost of sales and becomes a current asset.</li>
+<li><b>Accrual</b> (expense not paid): expense +, current liability.</li>
+<li><b>Prepayment</b> (paid in advance): expense −, current asset.</li>
+<li><b>Depreciation</b>: straight-line is a % of <b>cost</b>; reducing balance is a % of <b>cost − accumulated depreciation</b>. Accumulated depreciation in the trial balance is at the <b>start</b> of the year; this year’s depreciation is added to it.</li>
+<li><b>Allowance for receivables</b>: the trial balance shows the old allowance; only the <b>change</b> goes to P&amp;L.</li>
+<li><b>Loan interest</b>: rate × loan; if the trial balance shows less, accrue the difference.</li>
+</ul>`},
+{h:'Example: Milena Yung (Seminar 8, question 1)', html:`<div class="tw"><table class="tbl">
+<tr><th>Milena Yung · SoPL for the year ended 30 November 2020</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Sales</td><td></td><td class="n">402,200</td></tr>
+<tr><td>Opening inventory</td><td class="n">50,000</td><td></td></tr>
+<tr><td>Purchases 250,000 − returns out 15,000</td><td class="n">235,000</td><td></td></tr>
+<tr><td>Closing inventory</td><td class="n">(42,000)</td><td></td></tr>
+<tr><td>Cost of sales</td><td></td><td class="n">(243,000)</td></tr>
+<tr><td><b>Gross profit</b></td><td></td><td class="n">159,200</td></tr>
+<tr><td>Discounts received</td><td></td><td class="n">4,000</td></tr>
+<tr><td>Wages 58,000 + accrual 800</td><td class="n">58,800</td><td></td></tr>
+<tr><td>Irrecoverable debts 4,600 + increase in allowance (2% × 38,000 − 500 = 260)</td><td class="n">4,860</td><td></td></tr>
+<tr><td>Loan interest (17% × 30,000)</td><td class="n">5,100</td><td></td></tr>
+<tr><td>Other operating expenses 17,700 − prepaid 300</td><td class="n">17,400</td><td></td></tr>
+<tr><td>Depreciation: property 1.5% × 120,000</td><td class="n">1,800</td><td></td></tr>
+<tr><td>Depreciation: equipment 25% × (80,000 − 38,000)</td><td class="n">10,500</td><td class="n">(98,460)</td></tr>
+<tr><td><b>Net profit for the year</b></td><td></td><td class="n"><b>64,740</b></td></tr>
+</table></div>`},
+{h:'Format: limited company', html:`<div class="tw"><table class="tbl">
+<tr><th>Statement of profit or loss (internal use)</th><th>What it contains</th></tr>
+<tr><td>Revenue</td><td>sales − returns inwards</td></tr>
+<tr><td>Cost of sales</td><td>as for a sole trader (+ carriage inwards)</td></tr>
+<tr><td><b>Gross profit</b></td><td></td></tr>
+<tr><td>Other income</td><td>commission received, discounts received, rent receivable</td></tr>
+<tr><td>Distribution costs</td><td>sales staff wages, delivery, advertising, part of motor expenses and depreciation</td></tr>
+<tr><td>Administrative expenses</td><td>office wages, directors’ remuneration, audit fee, office expenses, irrecoverable debts</td></tr>
+<tr><td><b>Operating profit</b></td><td>profit from operations (PBIT)</td></tr>
+<tr><td>Finance cost</td><td>debenture / loan interest</td></tr>
+<tr><td><b>Profit before tax</b></td><td></td></tr>
+<tr><td>Income tax expense</td><td>corporation tax; the unpaid part → tax payable</td></tr>
+<tr><td><b>Profit for the year</b></td><td></td></tr>
+<tr><td>Less dividends (preference + ordinary)</td><td>not an expense but a distribution of profit</td></tr>
+<tr><td>Retained profit for the year + retained earnings b/f = <b>c/f</b></td><td>→ to the balance sheet (equity)</td></tr>
+</table></div>
+<div class="formula">Preference dividend = % × nominal value of preference shares<br>Ordinary dividend 10% = 10% × nominal value of ordinary share capital</div>
+<p>Beta Max: 5% preference on 200,000 = <b>10,000</b>; ordinary 10% × 200,000 = <b>20,000</b> (the $0.50 nominal value per share does not matter: the % is applied to the share capital total).</p>`},
+{h:'Example: Village Drivers Co (Seminar 8, revision Section B)', html:`<div class="tw"><table class="tbl">
+<tr><th>Village Drivers Co · year ended 31 December 2020</th><th class="n">$</th></tr>
+<tr><td>Revenue: 449,110 − returns inwards 11,380</td><td class="n">437,730</td></tr>
+<tr><td>Cost of sales: 107,143 + 218,940 + carriage in 5,571 − 144,081</td><td class="n">(187,573)</td></tr>
+<tr><td><b>Gross profit</b></td><td class="n">250,157</td></tr>
+<tr><td>Other income: commissions 4,179 + discounts received 4,092</td><td class="n">8,271</td></tr>
+<tr><td>Distribution: wages 28,161 + motor ¾ × 16,400 (12,300) + general 8,061 + dep. motors ¾ × 8,000 (6,000) + dep. plant 3/5 × 35,000 (21,000)</td><td class="n">(75,522)</td></tr>
+<tr><td>Administrative: wages 74,500 + motor 4,100 + general 7,914 + directors 18,450 + dep. 2,000 + 14,000 + bad debts 3,050 + discounts allowed 5,164</td><td class="n">(129,178)</td></tr>
+<tr><td><b>Operating profit</b></td><td class="n">53,728</td></tr>
+<tr><td>Finance cost: debenture interest</td><td class="n">(10,000)</td></tr>
+<tr><td>Profit before tax</td><td class="n">43,728</td></tr>
+<tr><td>Income tax</td><td class="n">(14,150)</td></tr>
+<tr><td><b>Profit for the year</b></td><td class="n">29,578</td></tr>
+<tr><td>Dividends: preference 5,000 + ordinary 10,000</td><td class="n">(15,000)</td></tr>
+<tr><td>Retained profit 14,578 + b/f 19,343 = <b>retained earnings c/f</b></td><td class="n"><b>33,921</b></td></tr>
+</table></div>
+<p class="note">Discounts allowed are sometimes shown under distribution costs; this does not change operating profit or retained earnings.</p>`},
+{h:'Traps', html:`<div class="trap"><ul><li>Drawings and dividends are <b>not expenses</b>.</li><li>Carriage <b>inwards</b> goes to cost of sales; carriage <b>outwards</b> goes to expenses.</li><li>Opening inventory comes from the trial balance; closing inventory from the notes.</li><li>Accumulated depreciation in the trial balance is at the start of the year: for reducing balance, deduct it from cost first.</li><li>Only the change in the allowance goes to P&amp;L, not the whole allowance.</li><li>Check loan interest: rate × amount; accrue anything missing.</li></ul></div>`},
+{h:'Glossary', html:gl([['statement of profit or loss','income statement, P&amp;L'],['revenue / sales','income from selling goods or services'],['returns inwards / outwards','returns from customers / to suppliers'],['carriage inwards / outwards','delivery to us / to customers'],['cost of sales (COGS)','the cost of the goods sold'],['gross profit','sales minus cost of sales'],['distribution costs','selling and delivery expenses'],['administrative expenses','running the office and the company'],['finance cost','interest expense'],['profit before tax','profit after interest, before tax'],['retained earnings b/f, c/f','profits kept in the business at the start / end']])}
+]};
+LESSONS_I18N.uz.sopl = {
+lead:`Trial balance va yil oxiridagi tuzatishlardan foyda va zararlar hisobotini qanday tuzish: cost of sales, gross profit, xarajatlar va foyda. Kompaniyada xarajatlarni taqsimlash, finance cost, soliq va dividendlar qo‘shiladi.`,
+sections:[
+{h:'Bu hisobot nima uchun', html:`<p><b>Statement of profit or loss</b> (income statement, P&amp;L) <b>davr uchun</b> natijani ko‘rsatadi: daromadlar minus xarajatlar = foyda (yoki zarar). Balans — sanadagi «surat», P&amp;L esa yil davomidagi «film».</p>
+<p>Hisobot ikki qismga bo‘linadi: <b>trading account</b> (sotuvlar minus tannarx = gross profit) va undan pastdagi hamma narsa: boshqa daromadlar, xarajatlar va net profit.</p>`},
+{h:'Format: sole trader', html:`<div class="tw"><table class="tbl">
+<tr><th>Statement of profit or loss for the year ended …</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Sales revenue</td><td></td><td class="n">X</td></tr>
+<tr><td>Less returns inwards (sales returns)</td><td></td><td class="n">(X)</td></tr>
+<tr><td><b>Net sales</b></td><td></td><td class="n">X</td></tr>
+<tr><td>Opening inventory</td><td class="n">X</td><td></td></tr>
+<tr><td>Purchases − returns outwards + carriage inwards</td><td class="n">X</td><td></td></tr>
+<tr><td>Less closing inventory</td><td class="n">(X)</td><td></td></tr>
+<tr><td><b>Cost of sales</b></td><td></td><td class="n">(X)</td></tr>
+<tr><td><b>Gross profit</b></td><td></td><td class="n">X</td></tr>
+<tr><td>Add other income: discounts received, rent receivable, commission</td><td></td><td class="n">X</td></tr>
+<tr><td>Less expenses: wages, rent, heating, depreciation, irrecoverable debts, carriage outwards, discounts allowed, loan interest …</td><td></td><td class="n">(X)</td></tr>
+<tr><td><b>Net profit for the year</b> → kapitalga</td><td></td><td class="n">X</td></tr>
+</table></div>
+<div class="formula">Cost of sales = Opening inventory + Purchases − Returns outwards + Carriage inwards − Closing inventory</div>`},
+{h:'Nima qayerga', html:`<div class="tw"><table class="tbl">
+<tr><th>Modda</th><th>Qayerga</th></tr>
+<tr><td>Returns inwards (xaridorlardan qaytgan)</td><td>sales dan ayiriladi</td></tr>
+<tr><td>Returns outwards (yetkazib beruvchilarga qaytarilgan)</td><td>purchases dan ayiriladi</td></tr>
+<tr><td>Carriage inwards (bizgacha yetkazish)</td><td>cost of sales ga</td></tr>
+<tr><td>Carriage outwards (xaridorlarga yetkazish)</td><td>xarajat (distribution)</td></tr>
+<tr><td>Discounts received</td><td>boshqa daromad, gross profit dan keyin</td></tr>
+<tr><td>Discounts allowed</td><td>xarajat</td></tr>
+<tr><td>Drawings</td><td><b>xarajat emas</b>: balansda kapitalni kamaytiradi</td></tr>
+<tr><td>Uskuna sotib olish, kreditni qaytarish</td><td><b>xarajat emas</b>: balansga; P&amp;L ga faqat amortizatsiya va foizlar tushadi</td></tr>
+<tr><td>Trial balance dagi opening inventory</td><td>cost of sales ga; closing inventory notes da beriladi</td></tr>
+</table></div>`},
+{h:'Yil oxiridagi tuzatishlar', html:`<ul>
+<li><b>Closing inventory</b>: cost of sales ni kamaytiradi va current asset bo‘ladi.</li>
+<li><b>Accrual</b> (xarajat to‘lanmagan): xarajat +, current liability.</li>
+<li><b>Prepayment</b> (oldindan to‘langan): xarajat −, current asset.</li>
+<li><b>Depreciation</b>: straight-line — <b>cost</b> dan %; reducing balance — <b>cost − accumulated depreciation</b> dan %. Trial balance dagi accumulated depreciation yil <b>boshiga</b>, unga shu yilgi amortizatsiya qo‘shiladi.</li>
+<li><b>Allowance for receivables</b>: trial balance da eski zaxira; P&amp;L ga faqat <b>o‘zgarish</b> tushadi.</li>
+<li><b>Kredit foizlari</b>: stavka × kredit summasi; trial balance da kamroq bo‘lsa, farqni hisoblab qo‘sh (accrual).</li>
+</ul>`},
+{h:'Misol: Milena Yung (8-seminar, 1-masala)', html:`<div class="tw"><table class="tbl">
+<tr><th>Milena Yung · SoPL for the year ended 30 November 2020</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Sales</td><td></td><td class="n">402,200</td></tr>
+<tr><td>Opening inventory</td><td class="n">50,000</td><td></td></tr>
+<tr><td>Purchases 250,000 − returns out 15,000</td><td class="n">235,000</td><td></td></tr>
+<tr><td>Closing inventory</td><td class="n">(42,000)</td><td></td></tr>
+<tr><td>Cost of sales</td><td></td><td class="n">(243,000)</td></tr>
+<tr><td><b>Gross profit</b></td><td></td><td class="n">159,200</td></tr>
+<tr><td>Discounts received</td><td></td><td class="n">4,000</td></tr>
+<tr><td>Wages 58,000 + accrual 800</td><td class="n">58,800</td><td></td></tr>
+<tr><td>Irrecoverable debts 4,600 + zaxiraning oshishi (2% × 38,000 − 500 = 260)</td><td class="n">4,860</td><td></td></tr>
+<tr><td>Loan interest (17% × 30,000)</td><td class="n">5,100</td><td></td></tr>
+<tr><td>Other operating expenses 17,700 − prepaid 300</td><td class="n">17,400</td><td></td></tr>
+<tr><td>Depreciation: property 1.5% × 120,000</td><td class="n">1,800</td><td></td></tr>
+<tr><td>Depreciation: equipment 25% × (80,000 − 38,000)</td><td class="n">10,500</td><td class="n">(98,460)</td></tr>
+<tr><td><b>Net profit for the year</b></td><td></td><td class="n"><b>64,740</b></td></tr>
+</table></div>`},
+{h:'Format: kompaniya (limited company)', html:`<div class="tw"><table class="tbl">
+<tr><th>Statement of profit or loss (internal use)</th><th>Ichida nima bor</th></tr>
+<tr><td>Revenue</td><td>sales − returns inwards</td></tr>
+<tr><td>Cost of sales</td><td>sole trader dagidek (+ carriage inwards)</td></tr>
+<tr><td><b>Gross profit</b></td><td></td></tr>
+<tr><td>Other income</td><td>commission received, discounts received, rent receivable</td></tr>
+<tr><td>Distribution costs</td><td>sotuvchilar maoshi, yetkazib berish, reklama, motor expenses va amortizatsiyaning bir qismi</td></tr>
+<tr><td>Administrative expenses</td><td>ofis maoshi, directors’ remuneration, audit fee, ofis xarajatlari, irrecoverable debts</td></tr>
+<tr><td><b>Operating profit</b></td><td>profit from operations (PBIT)</td></tr>
+<tr><td>Finance cost</td><td>debenture / loan interest</td></tr>
+<tr><td><b>Profit before tax</b></td><td></td></tr>
+<tr><td>Income tax expense</td><td>corporation tax; to‘lanmagan qismi → tax payable</td></tr>
+<tr><td><b>Profit for the year</b></td><td></td></tr>
+<tr><td>Less dividends (preference + ordinary)</td><td>xarajat emas, foydani taqsimlash</td></tr>
+<tr><td>Retained profit for the year + retained earnings b/f = <b>c/f</b></td><td>→ balansga (equity)</td></tr>
+</table></div>
+<div class="formula">Preference dividend = % × nominal value of preference shares<br>Ordinary dividend 10% = 10% × nominal value of ordinary share capital</div>
+<p>Beta Max: 200,000 ga 5% preference = <b>10,000</b>; ordinary 10% × 200,000 = <b>20,000</b> ($0.50 nominal muhim emas: foiz share capital summasidan olinadi).</p>`},
+{h:'Misol: Village Drivers Co (8-seminar, reviziya Section B)', html:`<div class="tw"><table class="tbl">
+<tr><th>Village Drivers Co · year ended 31 December 2020</th><th class="n">$</th></tr>
+<tr><td>Revenue: 449,110 − returns inwards 11,380</td><td class="n">437,730</td></tr>
+<tr><td>Cost of sales: 107,143 + 218,940 + carriage in 5,571 − 144,081</td><td class="n">(187,573)</td></tr>
+<tr><td><b>Gross profit</b></td><td class="n">250,157</td></tr>
+<tr><td>Other income: commissions 4,179 + discounts received 4,092</td><td class="n">8,271</td></tr>
+<tr><td>Distribution: wages 28,161 + motor ¾ × 16,400 (12,300) + general 8,061 + dep. motors ¾ × 8,000 (6,000) + dep. plant 3/5 × 35,000 (21,000)</td><td class="n">(75,522)</td></tr>
+<tr><td>Administrative: wages 74,500 + motor 4,100 + general 7,914 + directors 18,450 + dep. 2,000 + 14,000 + bad debts 3,050 + discounts allowed 5,164</td><td class="n">(129,178)</td></tr>
+<tr><td><b>Operating profit</b></td><td class="n">53,728</td></tr>
+<tr><td>Finance cost: debenture interest</td><td class="n">(10,000)</td></tr>
+<tr><td>Profit before tax</td><td class="n">43,728</td></tr>
+<tr><td>Income tax</td><td class="n">(14,150)</td></tr>
+<tr><td><b>Profit for the year</b></td><td class="n">29,578</td></tr>
+<tr><td>Dividends: preference 5,000 + ordinary 10,000</td><td class="n">(15,000)</td></tr>
+<tr><td>Retained profit 14,578 + b/f 19,343 = <b>retained earnings c/f</b></td><td class="n"><b>33,921</b></td></tr>
+</table></div>
+<p class="note">Discounts allowed ba’zan distribution costs ga kiritiladi: bu operating profit va retained earnings ga ta’sir qilmaydi.</p>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul><li>Drawings va dividendlar — <b>xarajat emas</b>.</li><li>Carriage <b>inwards</b> — cost of sales ga, carriage <b>outwards</b> — xarajatlarga.</li><li>Opening inventory trial balance dan, closing — notes dan olinadi.</li><li>Trial balance dagi accumulated depreciation yil boshiga: reducing balance uchun avval uni cost dan ayir.</li><li>P&amp;L ga butun zaxira emas, faqat allowance o‘zgarishi tushadi.</li><li>Kredit foizlarini tekshir: stavka × summa; yetishmaganini hisoblab qo‘sh.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['statement of profit or loss','foyda va zararlar to‘g‘risidagi hisobot'],['revenue / sales','tushum'],['returns inwards / outwards','xaridorlardan / yetkazib beruvchilarga qaytarish'],['carriage inwards / outwards','bizgacha / xaridorlarga yetkazish'],['cost of sales (COGS)','sotish tannarxi'],['gross profit','yalpi foyda'],['distribution costs','sotish xarajatlari'],['administrative expenses','ma’muriy xarajatlar'],['finance cost','foiz xarajatlari'],['profit before tax','soliqqacha foyda'],['retained earnings b/f, c/f','taqsimlanmagan foyda boshida, oxirida']])}
+]};
+/* ===== sofp ===== */
+LESSONS_I18N.en.sofp = {
+lead:`The balance sheet at a date: assets = liabilities + capital. How to sort items into sections, what capital looks like for a sole trader and a company, and what goodwill and other intangible assets are.`,
+sections:[
+{h:'What it is', html:`<p>The <b>statement of financial position</b> (balance sheet) lists all the assets and liabilities of a business <b>at a particular date</b>: a “snapshot” of its financial position.</p>
+<div class="formula">Assets = Liabilities + Owner’s equity</div>
+<ul><li><b>Asset</b>: a resource controlled by the business as a result of past events, from which economic benefits are expected.</li><li><b>Liability</b>: a present obligation arising from past events that will lead to an outflow of resources.</li><li><b>Equity</b>: the residual: assets minus liabilities, the owners’ interest.</li></ul>`},
+{h:'Company format (Lecture 8)', html:`<div class="tw"><table class="tbl">
+<tr><th>Statement of financial position as at …</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td colspan="3"><b>Non-current assets</b></td></tr>
+<tr><td>Building (500,000 − 50,000)</td><td></td><td class="n">450,000</td></tr>
+<tr><td>Plant &amp; machinery (200,000 − 60,000)</td><td></td><td class="n">140,000</td></tr>
+<tr><td>Motor vehicles (80,000 − 24,000)</td><td></td><td class="n">56,000</td></tr>
+<tr><td>Goodwill (intangible)</td><td></td><td class="n">30,000</td></tr>
+<tr><td></td><td></td><td class="n">676,000</td></tr>
+<tr><td colspan="3"><b>Current assets</b></td></tr>
+<tr><td>Inventory</td><td class="n">75,000</td><td></td></tr>
+<tr><td>Trade receivables (90,000 − allowance 5,000)</td><td class="n">85,000</td><td></td></tr>
+<tr><td>Prepayments</td><td class="n">8,000</td><td></td></tr>
+<tr><td>Bank 42,000 · Cash 40,000</td><td class="n">82,000</td><td class="n">214,000</td></tr>
+<tr><td><b>Total assets</b></td><td></td><td class="n"><b>890,000</b></td></tr>
+<tr><td colspan="3"><b>Equity</b>: ordinary shares 400,000 · preference shares 100,000 · share premium 20,000 · revaluation surplus 30,000 · general reserve 15,000 · retained profit 75,000</td></tr>
+<tr><td></td><td></td><td class="n">640,000</td></tr>
+<tr><td><b>Non-current liabilities</b>: loan / debentures</td><td></td><td class="n">180,000</td></tr>
+<tr><td><b>Current liabilities</b>: trade payables 45,000 · accruals 10,000 · tax payable 12,000 · dividend payable 3,000</td><td></td><td class="n">70,000</td></tr>
+<tr><td><b>Total equity and liabilities</b></td><td></td><td class="n"><b>890,000</b></td></tr>
+</table></div>`},
+{h:'Sole trader’s capital', html:`<div class="formula">Closing capital = Opening capital + Profit for the year (− loss) + Capital introduced − Drawings</div>
+<div class="ex">Lecture 8: 50,000 + 5,000 − 2,000 = <b>53,000</b>; loans 10,000; current liabilities 1,500 → total equity and liabilities <b>64,500</b>.<br>Milena Yung: 121,300 + 64,740 − 24,000 = <b>162,040</b>.</div>
+<p class="note">Final revision (Section B, Maralene): “Opening balance + profit for the year − drawings” — use the <b>profit for the year</b> (net profit), not gross profit.</p>`},
+{h:'Current or non-current', html:`<div class="tw"><table class="tbl">
+<tr><th>Section</th><th>What goes in it</th></tr>
+<tr><td>Non-current assets</td><td>buildings, equipment, vehicles (at <b>carrying amount</b> = cost − accumulated depreciation); goodwill, patents, trademarks</td></tr>
+<tr><td>Current assets (within 12 months)</td><td>inventory (closing), trade receivables − allowance, prepayments, accrued income, bank, cash</td></tr>
+<tr><td>Non-current liabilities</td><td>long-term loans, debentures (redeemable in 5/10 years)</td></tr>
+<tr><td>Current liabilities</td><td>trade payables, accruals, <b>bank overdraft</b>, tax payable, dividends payable, deferred income</td></tr>
+</table></div>`},
+{h:'Company equity', html:`<ul>
+<li><b>Ordinary share capital</b>: the nominal value of shares issued. “60,000 of $0.50 shares” means $60,000 of share capital (120,000 shares).</li>
+<li><b>Preference share capital</b>: a fixed dividend (5% × nominal value), paid before ordinary dividends.</li>
+<li><b>Share premium</b>: the excess of the issue price over the nominal value.</li>
+<li><b>Revaluation surplus</b>: the increase from revaluing non-current assets.</li>
+<li><b>General reserve</b>: profit set aside by the directors’ decision.</li>
+<li><b>Retained earnings</b>: accumulated undistributed profit (c/f from the P&amp;L).</li>
+</ul>
+<div class="ex">Village Drivers: 60,000 + 50,000 + 13,600 + 45,000 + 33,921 = <b>202,521</b>. Current liabilities: creditors 37,106 + overdraft 10,329 + tax 14,150 + dividends 5,000 + 10,000 = <b>76,585</b>. Debentures 80,000 are non-current. Total 359,106.</div>`},
+{h:'Example: Milena Yung (Seminar 8)', html:`<div class="tw"><table class="tbl">
+<tr><th>Milena Yung · SoFP as at 30 November 2020</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Property (120,000 − 20,000 − 1,800)</td><td></td><td class="n">98,200</td></tr>
+<tr><td>Equipment (80,000 − 38,000 − 10,500)</td><td></td><td class="n">31,500</td></tr>
+<tr><td></td><td></td><td class="n">129,700</td></tr>
+<tr><td>Inventory</td><td class="n">42,000</td><td></td></tr>
+<tr><td>Trade receivables 38,000 − allowance 760</td><td class="n">37,240</td><td></td></tr>
+<tr><td>Prepayments</td><td class="n">300</td><td></td></tr>
+<tr><td>Bank 19,300 + cash 300</td><td class="n">19,600</td><td class="n">99,140</td></tr>
+<tr><td><b>Total assets</b></td><td></td><td class="n"><b>228,840</b></td></tr>
+<tr><td>Capital 121,300 + profit 64,740 − drawings 24,000</td><td></td><td class="n">162,040</td></tr>
+<tr><td>17% loan (non-current)</td><td></td><td class="n">30,000</td></tr>
+<tr><td>Trade payables 36,000 + accruals 800</td><td></td><td class="n">36,800</td></tr>
+<tr><td><b>Total capital and liabilities</b></td><td></td><td class="n"><b>228,840</b></td></tr>
+</table></div>`},
+{h:'Intangible assets', html:`<p><b>Goodwill</b> is the excess of the price paid for a business over the fair value of its identifiable net assets (IAS 38). It arises <b>only when another business is bought</b> and reflects the expectation of above-normal profits. It is a non-current asset.</p>
+<p>A business’s own reputation or valuable staff (internally generated goodwill) are <b>not recognised</b> in the balance sheet.</p>
+<ul><li><b>Patent</b>: the exclusive right to make, sell or control a product or process for a period.</li><li><b>Copyright</b>: the right to reproduce and sell a work.</li><li><b>Franchise, licence</b>: the right to sell goods or services on the terms of another company or the government.</li><li><b>Trademark</b>: rights to a brand: a name, word, symbol or jingle.</li></ul>`},
+{h:'Accounting software (Workshop 8, Zoho Books)', html:`<p>A <b>purchase order</b> is raised by the buyer <b>before</b> delivery; it is an order. A <b>bill</b> (invoice) is raised by the seller <b>after</b> delivery; it is the amount to pay. When the bill is entered, inventory (or an expense) and trade payables go up. After payment, payables and bank go down. A credit sale increases receivables and sales; when the customer pays, receivables are replaced by bank.</p>`},
+{h:'Traps', html:`<div class="trap"><ul><li>A bank overdraft is a current liability, not “negative cash”.</li><li>The allowance is deducted from receivables; accumulated depreciation from cost.</li><li>Debentures repayable in 5–10 years are non-current.</li><li>Tax payable and dividends payable (in the course format) are current liabilities.</li><li>Sole trader’s capital: + profit for the year, − drawings.</li></ul></div>`},
+{h:'Glossary', html:gl([['statement of financial position','balance sheet'],['non-current / current assets','long-term / short-term assets'],['carrying amount','cost less accumulated depreciation'],['trade receivables / payables','amounts owed to us / by us for trade'],['bank overdraft','a negative bank balance; a liability'],['debentures','long-term loan notes'],['share capital / share premium','nominal value of shares / amount paid above it'],['general reserve','profits set aside by the directors'],['retained earnings','accumulated profits not paid out'],['net current assets','CA − CL (working capital)'],['goodwill','the extra paid for a business over its net assets'],['intangible assets','non-physical assets']])}
+]};
+LESSONS_I18N.uz.sofp = {
+lead:`Sanadagi balans: aktivlar = majburiyatlar + kapital. Moddalarni bo‘limlarga qanday taqsimlash, sole trader va kompaniyada kapital qanday ko‘rinadi, goodwill va boshqa nomoddiy aktivlar nima.`,
+sections:[
+{h:'Bu nima', html:`<p><b>Statement of financial position</b> (balance sheet) — biznesning barcha aktivlari va majburiyatlari ro‘yxati <b>ma’lum sanaga</b>, moliyaviy holatning «surati».</p>
+<div class="formula">Assets = Liabilities + Owner’s equity</div>
+<ul><li><b>Asset</b> — o‘tgan hodisalar natijasida biznes nazorat qiladigan va iqtisodiy foyda kutiladigan resurs.</li><li><b>Liability</b> — o‘tgan hodisalardan kelib chiqadigan, resurslarning chiqib ketishiga olib keladigan joriy majburiyat.</li><li><b>Equity</b> — qoldiq: aktivlar minus majburiyatlar, egalarning ulushi.</li></ul>`},
+{h:'Kompaniya formati (8-ma’ruza)', html:`<div class="tw"><table class="tbl">
+<tr><th>Statement of financial position as at …</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td colspan="3"><b>Non-current assets</b></td></tr>
+<tr><td>Building (500,000 − 50,000)</td><td></td><td class="n">450,000</td></tr>
+<tr><td>Plant &amp; machinery (200,000 − 60,000)</td><td></td><td class="n">140,000</td></tr>
+<tr><td>Motor vehicles (80,000 − 24,000)</td><td></td><td class="n">56,000</td></tr>
+<tr><td>Goodwill (intangible)</td><td></td><td class="n">30,000</td></tr>
+<tr><td></td><td></td><td class="n">676,000</td></tr>
+<tr><td colspan="3"><b>Current assets</b></td></tr>
+<tr><td>Inventory</td><td class="n">75,000</td><td></td></tr>
+<tr><td>Trade receivables (90,000 − allowance 5,000)</td><td class="n">85,000</td><td></td></tr>
+<tr><td>Prepayments</td><td class="n">8,000</td><td></td></tr>
+<tr><td>Bank 42,000 · Cash 40,000</td><td class="n">82,000</td><td class="n">214,000</td></tr>
+<tr><td><b>Total assets</b></td><td></td><td class="n"><b>890,000</b></td></tr>
+<tr><td colspan="3"><b>Equity</b>: ordinary shares 400,000 · preference shares 100,000 · share premium 20,000 · revaluation surplus 30,000 · general reserve 15,000 · retained profit 75,000</td></tr>
+<tr><td></td><td></td><td class="n">640,000</td></tr>
+<tr><td><b>Non-current liabilities</b>: loan / debentures</td><td></td><td class="n">180,000</td></tr>
+<tr><td><b>Current liabilities</b>: trade payables 45,000 · accruals 10,000 · tax payable 12,000 · dividend payable 3,000</td><td></td><td class="n">70,000</td></tr>
+<tr><td><b>Total equity and liabilities</b></td><td></td><td class="n"><b>890,000</b></td></tr>
+</table></div>`},
+{h:'Sole trader kapitali', html:`<div class="formula">Closing capital = Opening capital + Profit for the year (− loss) + Capital introduced − Drawings</div>
+<div class="ex">8-ma’ruza: 50,000 + 5,000 − 2,000 = <b>53,000</b>; loans 10,000; current liabilities 1,500 → total equity and liabilities <b>64,500</b>.<br>Milena Yung: 121,300 + 64,740 − 24,000 = <b>162,040</b>.</div>
+<p class="note">Final reviziyasi (Section B, Maralene): «Opening balance + profit for the year − drawings» — aynan <b>profit for the year</b> (net profit), gross profit emas.</p>`},
+{h:'Current yoki non-current', html:`<div class="tw"><table class="tbl">
+<tr><th>Bo‘lim</th><th>Unga nima kiradi</th></tr>
+<tr><td>Non-current assets</td><td>binolar, uskunalar, transport (<b>carrying amount</b> bo‘yicha = cost − accumulated depreciation); goodwill, patents, trademarks</td></tr>
+<tr><td>Current assets (12 oy ichida)</td><td>inventory (closing), trade receivables − allowance, prepayments, accrued income, bank, cash</td></tr>
+<tr><td>Non-current liabilities</td><td>uzoq muddatli kreditlar, debentures (redeemable in 5/10 years)</td></tr>
+<tr><td>Current liabilities</td><td>trade payables, accruals, <b>bank overdraft</b>, tax payable, dividends payable, deferred income</td></tr>
+</table></div>`},
+{h:'Kompaniya kapitali (equity)', html:`<ul>
+<li><b>Ordinary share capital</b> — chiqarilgan aksiyalarning nominal qiymati. «60,000 of $0.50 shares» — bu $60,000 share capital (120,000 aksiya).</li>
+<li><b>Preference share capital</b> — belgilangan dividend (5% × nominal), ordinary dan oldin to‘lanadi.</li>
+<li><b>Share premium</b> — chiqarish narxining nominaldan ortig‘i.</li>
+<li><b>Revaluation surplus</b> — asosiy vositalarni qayta baholashdan oshish.</li>
+<li><b>General reserve</b> — direktorlar qarori bilan ajratilgan foyda.</li>
+<li><b>Retained earnings</b> — jamg‘arilgan taqsimlanmagan foyda (P&amp;L dan c/f).</li>
+</ul>
+<div class="ex">Village Drivers: 60,000 + 50,000 + 13,600 + 45,000 + 33,921 = <b>202,521</b>. Current liabilities: creditors 37,106 + overdraft 10,329 + tax 14,150 + dividends 5,000 + 10,000 = <b>76,585</b>. Debentures 80,000 — non-current. Jami 359,106.</div>`},
+{h:'Misol: Milena Yung (8-seminar)', html:`<div class="tw"><table class="tbl">
+<tr><th>Milena Yung · SoFP as at 30 November 2020</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Property (120,000 − 20,000 − 1,800)</td><td></td><td class="n">98,200</td></tr>
+<tr><td>Equipment (80,000 − 38,000 − 10,500)</td><td></td><td class="n">31,500</td></tr>
+<tr><td></td><td></td><td class="n">129,700</td></tr>
+<tr><td>Inventory</td><td class="n">42,000</td><td></td></tr>
+<tr><td>Trade receivables 38,000 − allowance 760</td><td class="n">37,240</td><td></td></tr>
+<tr><td>Prepayments</td><td class="n">300</td><td></td></tr>
+<tr><td>Bank 19,300 + cash 300</td><td class="n">19,600</td><td class="n">99,140</td></tr>
+<tr><td><b>Total assets</b></td><td></td><td class="n"><b>228,840</b></td></tr>
+<tr><td>Capital 121,300 + profit 64,740 − drawings 24,000</td><td></td><td class="n">162,040</td></tr>
+<tr><td>17% loan (non-current)</td><td></td><td class="n">30,000</td></tr>
+<tr><td>Trade payables 36,000 + accruals 800</td><td></td><td class="n">36,800</td></tr>
+<tr><td><b>Total capital and liabilities</b></td><td></td><td class="n"><b>228,840</b></td></tr>
+</table></div>`},
+{h:'Nomoddiy aktivlar (intangibles)', html:`<p><b>Goodwill</b> — biznes uchun to‘langan narxning uning aniqlanadigan sof aktivlari adolatli qiymatidan ortig‘i (IAS 38). U <b>faqat boshqa biznesni sotib olganda</b> paydo bo‘ladi va odatdagidan yuqori foyda kutilishini aks ettiradi. Non-current asset.</p>
+<p>O‘z obro‘si yoki qimmatli xodimlar (internally generated goodwill) balansda <b>tan olinmaydi</b>.</p>
+<ul><li><b>Patent</b> — mahsulot yoki jarayonni ma’lum muddat ishlab chiqarish, sotish yoki nazorat qilishning mutlaq huquqi.</li><li><b>Copyright</b> — asarni ko‘paytirish va sotish huquqi.</li><li><b>Franchise, licence</b> — boshqa kompaniya yoki davlat shartlari asosida tovar yoki xizmatlarni sotish huquqi.</li><li><b>Trademark</b> — brendga huquqlar: nom, so‘z, belgi, jingl.</li></ul>`},
+{h:'Buxgalteriya dasturi (Workshop 8, Zoho Books)', html:`<p><b>Purchase order</b> ni xaridor yetkazib berishdan <b>oldin</b> yozadi, bu buyurtma. <b>Bill</b> (invoice) ni sotuvchi yetkazib berishdan <b>keyin</b> yozadi, bu to‘lanadigan summa. Bill kiritilganda inventory (yoki xarajat) va trade payables oshadi. To‘lovdan keyin payables va bank kamayadi. Kreditga sotuv: receivables va sales oshadi; to‘lovdan keyin receivables bank ga almashadi.</p>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul><li>Bank overdraft — current liability, «minus cash» emas.</li><li>Allowance receivables dan, accumulated depreciation esa cost dan ayiriladi.</li><li>5–10 yilda qaytariladigan debentures — non-current.</li><li>Tax payable va dividends payable (kurs formatida) — current liabilities.</li><li>Sole trader kapitali: + profit for the year, − drawings.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['statement of financial position','balans'],['non-current / current assets','uzoq muddatli / joriy aktivlar'],['carrying amount','balans qiymati'],['trade receivables / payables','debitorlik / kreditorlik qarzi'],['bank overdraft','overdraft'],['debentures','obligatsiyalar (uzoq muddatli qarz)'],['share capital / share premium','ustav kapitali / emissiya daromadi'],['general reserve','umumiy zaxira'],['retained earnings','taqsimlanmagan foyda'],['net current assets','sof joriy aktivlar (CA − CL)'],['goodwill','gudvil (ishbilarmonlik obro‘si)'],['intangible assets','nomoddiy aktivlar']])}
+]};
+
+/* ===== ratios ===== */
+LESSONS_I18N.en.ratios = {
+lead:`Ratios show the relationship between items in the accounts. Four groups: profitability, liquidity, efficiency and gearing. In the exam a calculation is not enough: you also have to explain what a rise or fall means.`,
+sections:[
+{h:'Profitability', html:`<div class="formula">ROCE = Operating profit (PBIT) ÷ Capital employed × 100<br>Capital employed = Equity + Non-current liabilities (= Total assets − Current liabilities)<br>Gross profit margin = Gross profit ÷ Sales × 100<br>Net profit margin = Net profit ÷ Sales × 100<br>Return on assets = Net income ÷ Average total assets × 100<br>Return on ordinary equity = (Net income − Preference dividends) ÷ Average ordinary equity × 100</div>
+<div class="ex">Mickey: 470 ÷ (2,170 + 200) = <b>19.8%</b>. Donald: 174 ÷ (276 + 600) = <b>19.9%</b>: ROCE is almost the same.</div>`},
+{h:'Liquidity', html:`<div class="formula">Current ratio = Current assets ÷ Current liabilities   (x : 1)<br>Quick (acid-test) ratio = (Current assets − Inventory) ÷ Current liabilities<br>Lecture: (Cash + Short-term investments + Net receivables) ÷ Current liabilities</div>
+<div class="ex">Mickey: 1,360 ÷ 760 = <b>1.79 : 1</b>; quick (1,360 − 420) ÷ 760 = <b>1.24</b>.<br>Donald: 1,020 ÷ 1,040 = <b>0.98 : 1</b>; quick (1,020 − 340) ÷ 1,040 = <b>0.65</b>: possible liquidity problems, large overdraft.</div>
+<p>Quality (lecture): a current ratio of 2.96 : 1 means there is €2.96 of current assets for every €1 of current liabilities. Norms depend on the industry.</p>`},
+{h:'Efficiency', html:`<div class="formula">Receivables days = Trade receivables ÷ Credit sales × 365   (no credit sales → total sales)<br>Receivables turnover = Net credit sales ÷ Average net receivables   (times)<br>Payables days = Trade payables ÷ Purchases × 365   (no purchases → cost of sales)<br>Purchases = Cost of sales − Opening inventory + Closing inventory<br>Inventory turnover = Cost of sales ÷ Average inventory   (times)<br>Inventory days = Average inventory ÷ Cost of sales × 365<br>Asset turnover = Sales ÷ Total assets (lecture: ÷ average assets)</div>
+<div class="ex">Mickey: receivables 900 ÷ 2,150 × 365 = <b>153 days</b>; payables 360 ÷ 1,430 × 365 = <b>92 days</b>; inventory 1,430 ÷ 420 = <b>3.4 times</b> (107 days).<br>Revision: purchases = 32,500 − 6,000 + 3,800 = 30,300; payables days = 4,750 ÷ 30,300 × 365 = <b>57 days</b>.</div>
+<p class="note">If both opening and closing inventory are given, use the average: (opening + closing) ÷ 2. If only one balance sheet is given, use closing inventory.</p>`},
+{h:'Gearing (solvency)', html:`<div class="formula">Gearing = Long-term debt ÷ (Equity + Long-term debt) × 100<br>Debt to total assets = Total liabilities ÷ Total assets × 100<br>Interest cover = Operating profit (PBIT) ÷ Interest expense   (times)<br>Times interest earned (lecture) = (Income before tax + Interest) ÷ Interest</div>
+<div class="ex">Donald: gearing 600 ÷ (276 + 600) = <b>68.5%</b> (high), interest cover 174 ÷ 60 = <b>2.9 times</b>.<br>Mickey: gearing 200 ÷ 2,370 = <b>8.4%</b>, interest cover 470 ÷ 20 = <b>23.5 times</b>.</div>`},
+{h:'Mickey and Donald: all the ratios (Seminar 8)', html:`<div class="tw"><table class="tbl">
+<tr><th>Ratio</th><th class="n">Mickey</th><th class="n">Donald</th></tr>
+<tr><td>ROCE</td><td class="n">19.8%</td><td class="n">19.9%</td></tr>
+<tr><td>Current ratio</td><td class="n">1.79</td><td class="n">0.98</td></tr>
+<tr><td>Quick ratio</td><td class="n">1.24</td><td class="n">0.65</td></tr>
+<tr><td>Receivables days</td><td class="n">153</td><td class="n">164</td></tr>
+<tr><td>Payables days (COS)</td><td class="n">92</td><td class="n">127</td></tr>
+<tr><td>Interest cover</td><td class="n">23.5</td><td class="n">2.9</td></tr>
+<tr><td>Inventory turnover / days</td><td class="n">3.4 / 107</td><td class="n">3.4 / 108</td></tr>
+<tr><td>Asset turnover (sales ÷ total assets)</td><td class="n">0.69</td><td class="n">0.79</td></tr>
+<tr><td>Total debt ÷ total assets</td><td class="n">31%</td><td class="n">86%</td></tr>
+<tr><td>Gearing</td><td class="n">8.4%</td><td class="n">68.5%</td></tr>
+</table></div>
+<p>Conclusion: profitability is the same, but Donald has weaker liquidity (quick ratio 0.65, overdraft), high gearing and low interest cover, so it is riskier. Donald uses its assets better (asset turnover).</p>`},
+{h:'How to explain changes', html:`<div class="tw"><table class="tbl">
+<tr><th>What we see</th><th>Possible reasons</th></tr>
+<tr><td>Gross margin falls</td><td>prices cut to win volume (Ocean: 33.4% → 29.5%), purchase costs rose, a different sales mix</td></tr>
+<tr><td>Gross margin rises</td><td>higher prices, cheaper purchases; errors: <b>last year’s closing inventory understated</b> (= this year’s opening)</td></tr>
+<tr><td>Receivables days rise</td><td>weak credit control, customers given more time</td></tr>
+<tr><td>Payables days rise</td><td>cash difficulties or better terms from suppliers</td></tr>
+<tr><td>Inventory turnover falls</td><td>goods selling slowly, obsolescence, overstocking</td></tr>
+<tr><td>Gearing rises</td><td>new loans or debentures: more financial risk for shareholders</td></tr>
+</table></div>
+<p class="note">Higher sales volume on its own does <b>not change</b> the gross margin percentage.</p>`},
+{h:'Traps', html:`<div class="trap"><ul><li>ROCE: profit <b>before interest and tax</b>, capital <b>including</b> long-term debt.</li><li>Quick ratio: without inventory.</li><li>Payables days are based on purchases; if not given, on cost of sales.</li><li>Units: % for margins and ROCE, “times” for turnover and interest cover, “days” for periods, x : 1 for current and quick ratios.</li><li>Paying a creditor from the bank when the current ratio is above 1 <b>raises</b> it: both parts fall by the same amount.</li></ul></div>`},
+{h:'Glossary', html:gl([['ratio analysis','comparing figures to judge performance'],['profitability','ability to make profit'],['liquidity','ability to pay short-term debts'],['solvency','ability to pay long-term debts'],['ROCE','return on capital employed'],['capital employed','equity plus long-term debt'],['acid-test (quick) ratio','liquid assets ÷ current liabilities'],['collection period','how long customers take to pay'],['gearing','share of long-term debt in the finance'],['interest cover','how many times profit covers interest']])}
+]};
+LESSONS_I18N.uz.ratios = {
+lead:`Koeffitsiyentlar hisobot moddalari orasidagi bog‘liqlikni ko‘rsatadi. To‘rt guruh: foydalilik, likvidlik, aylanuvchanlik va qarz yuki. Imtihonda hisoblash yetarli emas: o‘sish yoki pasayish nimani anglatishini ham tushuntirish kerak.`,
+sections:[
+{h:'Foydalilik (profitability)', html:`<div class="formula">ROCE = Operating profit (PBIT) ÷ Capital employed × 100<br>Capital employed = Equity + Non-current liabilities (= Total assets − Current liabilities)<br>Gross profit margin = Gross profit ÷ Sales × 100<br>Net profit margin = Net profit ÷ Sales × 100<br>Return on assets = Net income ÷ Average total assets × 100<br>Return on ordinary equity = (Net income − Preference dividends) ÷ Average ordinary equity × 100</div>
+<div class="ex">Mickey: 470 ÷ (2,170 + 200) = <b>19.8%</b>. Donald: 174 ÷ (276 + 600) = <b>19.9%</b>: ROCE deyarli bir xil.</div>`},
+{h:'Likvidlik (liquidity)', html:`<div class="formula">Current ratio = Current assets ÷ Current liabilities   (x : 1)<br>Quick (acid-test) ratio = (Current assets − Inventory) ÷ Current liabilities<br>Ma’ruza: (Cash + Short-term investments + Net receivables) ÷ Current liabilities</div>
+<div class="ex">Mickey: 1,360 ÷ 760 = <b>1.79 : 1</b>; quick (1,360 − 420) ÷ 760 = <b>1.24</b>.<br>Donald: 1,020 ÷ 1,040 = <b>0.98 : 1</b>; quick (1,020 − 340) ÷ 1,040 = <b>0.65</b>: likvidlik bilan muammolar bo‘lishi mumkin, katta overdraft.</div>
+<p>Quality (ma’ruza): current ratio 2.96 : 1 — har €1 qisqa muddatli majburiyatga €2.96 joriy aktiv to‘g‘ri keladi. Me’yorlar sohaga bog‘liq.</p>`},
+{h:'Aylanuvchanlik (efficiency)', html:`<div class="formula">Receivables days = Trade receivables ÷ Credit sales × 365   (credit sales yo‘q → total sales)<br>Receivables turnover = Net credit sales ÷ Average net receivables   (marta)<br>Payables days = Trade payables ÷ Purchases × 365   (purchases yo‘q → cost of sales)<br>Purchases = Cost of sales − Opening inventory + Closing inventory<br>Inventory turnover = Cost of sales ÷ Average inventory   (marta)<br>Inventory days = Average inventory ÷ Cost of sales × 365<br>Asset turnover = Sales ÷ Total assets (ma’ruza: ÷ average assets)</div>
+<div class="ex">Mickey: receivables 900 ÷ 2,150 × 365 = <b>153 kun</b>; payables 360 ÷ 1,430 × 365 = <b>92 kun</b>; inventory 1,430 ÷ 420 = <b>3.4 marta</b> (107 kun).<br>Reviziya: purchases = 32,500 − 6,000 + 3,800 = 30,300; payables days = 4,750 ÷ 30,300 × 365 = <b>57 kun</b>.</div>
+<p class="note">Opening va closing inventory berilgan bo‘lsa, o‘rtachasini ol: (opening + closing) ÷ 2. Bitta balans berilgan bo‘lsa, oxiridagi inventory ni ol.</p>`},
+{h:'Qarz yuki (solvency)', html:`<div class="formula">Gearing = Long-term debt ÷ (Equity + Long-term debt) × 100<br>Debt to total assets = Total liabilities ÷ Total assets × 100<br>Interest cover = Operating profit (PBIT) ÷ Interest expense   (marta)<br>Times interest earned (ma’ruza) = (Income before tax + Interest) ÷ Interest</div>
+<div class="ex">Donald: gearing 600 ÷ (276 + 600) = <b>68.5%</b> (yuqori), interest cover 174 ÷ 60 = <b>2.9 marta</b>.<br>Mickey: gearing 200 ÷ 2,370 = <b>8.4%</b>, interest cover 470 ÷ 20 = <b>23.5 marta</b>.</div>`},
+{h:'Mickey va Donald: barcha koeffitsiyentlar (8-seminar)', html:`<div class="tw"><table class="tbl">
+<tr><th>Ratio</th><th class="n">Mickey</th><th class="n">Donald</th></tr>
+<tr><td>ROCE</td><td class="n">19.8%</td><td class="n">19.9%</td></tr>
+<tr><td>Current ratio</td><td class="n">1.79</td><td class="n">0.98</td></tr>
+<tr><td>Quick ratio</td><td class="n">1.24</td><td class="n">0.65</td></tr>
+<tr><td>Receivables days</td><td class="n">153</td><td class="n">164</td></tr>
+<tr><td>Payables days (COS)</td><td class="n">92</td><td class="n">127</td></tr>
+<tr><td>Interest cover</td><td class="n">23.5</td><td class="n">2.9</td></tr>
+<tr><td>Inventory turnover / days</td><td class="n">3.4 / 107</td><td class="n">3.4 / 108</td></tr>
+<tr><td>Asset turnover (sales ÷ total assets)</td><td class="n">0.69</td><td class="n">0.79</td></tr>
+<tr><td>Total debt ÷ total assets</td><td class="n">31%</td><td class="n">86%</td></tr>
+<tr><td>Gearing</td><td class="n">8.4%</td><td class="n">68.5%</td></tr>
+</table></div>
+<p>Xulosa: foydalilik bir xil, lekin Donald da likvidlik yomonroq (quick ratio 0.65, overdraft), gearing yuqori va interest cover past, shuning uchun u xavfliroq. Donald aktivlardan yaxshiroq foydalanadi (asset turnover).</p>`},
+{h:'O‘zgarishlarni qanday tushuntirish', html:`<div class="tw"><table class="tbl">
+<tr><th>Nimani ko‘ramiz</th><th>Ehtimoliy sabablar</th></tr>
+<tr><td>Gross margin tushadi</td><td>hajm uchun narxlar pasaytirilgan (Ocean: 33.4% → 29.5%), xaridlar qimmatlashgan, assortiment boshqa</td></tr>
+<tr><td>Gross margin oshadi</td><td>narxlar oshgan, xaridlar arzonroq; xatolar: <b>o‘tgan yilgi closing inventory kamaytirib ko‘rsatilgan</b> (= shu yilgi opening)</td></tr>
+<tr><td>Receivables days oshadi</td><td>kredit nazorati zaif, xaridorlarga ko‘proq vaqt beriladi</td></tr>
+<tr><td>Payables days oshadi</td><td>pul bilan qiyinchilik yoki yetkazib beruvchilardan yaxshiroq shartlar</td></tr>
+<tr><td>Inventory turnover tushadi</td><td>tovar sekin sotiladi, eskirish, ortiqcha zaxira</td></tr>
+<tr><td>Gearing oshadi</td><td>kreditlar yoki debentures olingan: aksiyadorlar uchun moliyaviy risk ko‘proq</td></tr>
+</table></div>
+<p class="note">Sotuv hajmining o‘sishi o‘z-o‘zidan gross margin foizini <b>o‘zgartirmaydi</b>.</p>`},
+{h:'Tuzoqlar', html:`<div class="trap"><ul><li>ROCE: foyda <b>foiz va soliqdan oldin</b>, kapital uzoq muddatli qarz <b>bilan birga</b>.</li><li>Quick ratio: inventory siz.</li><li>Payables days purchases dan hisoblanadi; ular bo‘lmasa, cost of sales dan.</li><li>Birliklar: marja va ROCE uchun %, turnover va interest cover uchun «marta», muddatlar uchun «kun», current va quick uchun x : 1.</li><li>Current ratio 1 dan katta bo‘lganda kreditorga bankdan to‘lash uni <b>oshiradi</b>: ikkala qism bir xil summaga kamayadi.</li></ul></div>`},
+{h:'Lug‘at', html:gl([['ratio analysis','koeffitsiyentlar tahlili'],['profitability','foydalilik'],['liquidity','likvidlik'],['solvency','to‘lov qobiliyati (uzoq muddatli)'],['ROCE','jalb qilingan kapital rentabelligi'],['capital employed','jalb qilingan kapital'],['acid-test (quick) ratio','tezkor likvidlik koeffitsiyenti'],['collection period','debitorlik qarzini undirish muddati'],['gearing','moliyaviy richag (qarz ulushi)'],['interest cover','foizlarni qoplash']])}
+]};
 </script>
 <script>/* Seeded question generators: the same seed always rebuilds the same question,
    so a generated question can be stored as "g:<generator>:<seed>" and shown again later. */
